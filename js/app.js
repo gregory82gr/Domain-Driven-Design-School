@@ -246,7 +246,7 @@
     const lastId = progress.last && DDD.patterns[progress.last] ? progress.last : null;
     const lessons = DDD.sections.filter(s => s.id !== 'labs').flatMap(s => groupIds(s.id)), labs = groupIds('labs');
     const levels = DDD.sections.filter(x => x.id !== 'labs');
-    const allReady = DDD.sections.every(x => { const st = sectionStats(x); return st.available === st.total; });
+    const allReady = DDD.sections.every(x => { const st = sectionStats(x); return st.steps === st.total; });
     main.append(
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, 'Domain-Driven Design \u00B7 C# and .NET 10 \u00B7 Works offline'),

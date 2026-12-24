@@ -16,7 +16,7 @@
 
   DDD.registerPattern(Object.assign({}, base, {
     id: 'lab-nexus', kind: 'labproject', name: 'NEXUS-1: the project',
-    tagline: 'Turn a static class that anybody can change into a model that guards itself.',
+    tagline: 'Eight sprints: from a static class that anybody can change to separate contexts that work together and lose nothing.',
     project: {
       story: `<p>NEXUS-1 is a demonstrator of a power plant console. When alarms arrive in a flood, engineers open an investigation: they collect evidence, score possible causes, rule some of them out and sign a verdict.</p>
 <p>The part that supports them is one static class, <code>NexusConsole</code>, with about 70 lines. Two screens and a nightly import use it. It has never crashed. It has also closed cases without evidence, ranked a 7% cause above a 66% one, and lost the reasons why causes were ruled out.</p>
@@ -28,7 +28,7 @@
         ['You', 'A C# developer who has read the lessons and doesn\u2019t trust static state.']
       ],
       start: `<p>One file, one static class, public dictionaries. Nine tests describe what it does today. Four of them have names that begin with <code>Known_bug</code>: they pin down behavior that everybody knows is wrong. You will turn them around one by one, on purpose and at the right moment.</p>`,
-      figure: { title: 'From here to there', w: 510, h: 420, svg: before, parts: {
+      figure: { title: 'The first three sprints', w: 510, h: 420, svg: before, parts: {
         callers: ['Three callers', 'They keep calling NexusConsole during the whole project. You change what is behind it.'],
         old: ['NexusConsole', 'Where you start. After sprint 1 it is only a thin front that passes calls on.'],
         desk: ['DiagnosticsDesk', 'Born in sprint 1. After sprint 3 it decides nothing. It finds the case, asks it, and writes the audit line.'],
@@ -40,12 +40,17 @@
 <li>Run both test projects before you change anything. One is green, the other is red.</li>
 <li>Work in small steps and run <code>Nexus.Tests</code> after each one.</li>
 <li>You are done when both are green and you can explain every decision on the Reflect tab.</li>
-</ol>`,
+</ol>
+<p>The first three sprints build the heart of the model. Sprints 4 to 6 add events, a database and borders. The last two connect the contexts. You can stop after each sprint and have something complete.</p>`,
       shock: `<ul>
 <li><b>Sprint 1:</b> you write tests for behavior that is wrong, and you must not repair it yet.</li>
 <li><b>Sprint 2:</b> four lines of validation, and suddenly you have to decide what a number <em>means</em>.</li>
 <li><b>Sprint 3:</b> some tests fail because they were right about the old world. You have to decide which ones to change.</li>
 <li><b>Sprint 4:</b> 47 alarms arrive, and the most difficult part is <em>not</em> to name a cause.</li>
+<li><b>Sprint 5:</b> two people do everything right, and the result is still wrong.</li>
+<li><b>Sprint 6:</b> no rule changes, and yet it is the largest change of all.</li>
+<li><b>Sprint 7:</b> you pull the plug in the worst millisecond, on purpose.</li>
+<li><b>Sprint 8:</b> the most important event is the one that nobody sends.</li>
 </ul>`
     }
   }));

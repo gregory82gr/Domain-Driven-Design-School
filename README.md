@@ -4,14 +4,14 @@ An offline-ready web app that teaches **Domain-Driven Design in C#** with one ex
 
 **Open it:** https://gregory82gr.github.io/Domain-Driven-Design-School/
 
-Pages marked "Coming soon" show the road ahead.
+35 lessons in six levels and a C# project in eight sprints.
 
 | Part | What you get |
 | --- | --- |
 | **Overviews** | How object-oriented design and DDD differ and what each is for, when not to use DDD, and what is known about DDD in critical systems, with sources and limits |
-| **Lessons** | *One incident, two truths* (bounded contexts), *Value objects*, *The aggregate*. Every idea three times: picture it, see it, name it. Then practice and a quiz |
+| **Lessons** | Six levels: why DDD, strategic design, tactical design in C#, from model to application, between contexts, evolving systems. Every idea three times: picture it, see it, name it. Then practice and a quiz. A box in every lesson says what the idea offers in critical systems, and where its limits are |
 | **Fine distinctions** | Pairs of concepts that are easy to confuse, each with the question that tells them apart and examples to try |
-| **C# project** | Real .NET 10 code in [`labs/`](labs) with tests that are red until you finish. Every solution is the start of the next sprint |
+| **C# project** | Real .NET 10 code in [`labs/`](labs) with tests that are red until you finish. Every solution is the start of the next sprint. Aggregates, domain events, EF Core, separate contexts, outbox and inbox, a process manager |
 
 NEXUS-1 is an example for teaching. It doesn't control or protect a real plant, and all its data is invented.
 
@@ -36,7 +36,7 @@ tools/check-labs.sh              # starters: Tests green, Spec red; solutions: a
 
 - `js/catalog.js`: every section and page, also the planned ones. After adding a page, run `node tools/build-pages.mjs`.
 - `js/theory.js`: the overviews. `js/distinctions.js`: the fine distinctions. `js/glossary.js`, `js/help.js`.
-- `js/lessons/`, `js/practice/`: one file for each lesson. `js/labs/nexus.js`: the texts of the sprints.
+- `js/lessons/`, `js/practice/`: one file for each lesson. `js/labs/nexus*.js`: the texts of the sprints.
 - `js/labs/code-nexus.js`: generated from `labs/` by `node tools/build-labs.mjs`.
 - `sw.js`: offline support. Add new files to `ASSETS` and raise `VERSION` with every change.
 
