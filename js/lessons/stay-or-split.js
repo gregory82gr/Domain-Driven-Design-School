@@ -77,7 +77,8 @@
 <tr><td data-label="Question">Can one part fail alone?</td><td data-label="One program">rarely</td><td data-label="Services"><b>yes</b>, if the others can live without it</td></tr>
 </tbody></table></div>` },
           name: `<p>Look at the bold answers. One program wins the first four lines, and services win the last three. So the question is never “which one is better?”, but “do we need the last three so much that we give up the first four?”.</p>
-<p>Martin Fowler noticed that almost all the successful stories he had heard about microservices began with a monolith that became too big. His advice is called <a href="https://martinfowler.com/bliki/MonolithFirst.html" target="_blank" rel="noopener"><dfn>monolith first</dfn></a>. In DDD there is one more reason for it: at the beginning you know the least about your borders.</p>`
+<p>Martin Fowler noticed that almost all the successful stories he had heard about microservices began with a monolith that became too big. His advice is called <a href="https://martinfowler.com/bliki/MonolithFirst.html" target="_blank" rel="noopener"><dfn>monolith first</dfn></a>. One of his reasons fits DDD exactly: services need stable borders, and even experienced architects rarely get them right at the beginning.</p>
+<p>He also states the limits himself: there were still few examples to learn from, and not everybody he asked agreed. So take it as good advice, and not as a proven law.</p>`
         },
         {
           title: 'Name the pain, then try the cheapest answer',
@@ -125,11 +126,11 @@
           picture: '<p>Some people move from the village to the city, and others move back. Both can be right.</p>',
           see: { html: `<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Who</th><th>What hurt</th><th>What they did</th></tr></thead><tbody>
 <tr><td data-label="Who"><a href="https://www.allthingsdistributed.com/2022/11/amazon-1998-distributed-computing-manifesto.html" target="_blank" rel="noopener">Amazon, 1998</a></td><td data-label="What hurt">shared databases had become the bottleneck for new work</td><td data-label="What they did">an internal paper proposed services between the applications and their data</td></tr>
-<tr><td data-label="Who"><a href="https://about.netflix.com/en/news/completing-the-netflix-cloud-migration" target="_blank" rel="noopener">Netflix, 2008 to 2016</a></td><td data-label="What hurt">a serious corruption of a database</td><td data-label="What they did">a move to the cloud in seven years, from one monolith to hundreds of services</td></tr>
-<tr><td data-label="Who"><a href="https://www.infoq.com/news/2023/05/prime-ec2-ecs-saves-costs" target="_blank" rel="noopener">Prime Video, 2023</a></td><td data-label="What hurt">one tool for checking video quality was expensive and hard to scale</td><td data-label="What they did">put its parts back together, and reported 90% lower costs for this tool</td></tr>
+<tr><td data-label="Who"><a href="https://about.netflix.com/en/news/completing-the-netflix-cloud-migration" target="_blank" rel="noopener">Netflix, 2008 to 2016</a></td><td data-label="What hurt">a corrupted database stopped the DVD deliveries for three days, and single databases could bring everything down</td><td data-label="What they did">a move to the cloud in seven years. Along with it, one monolith became hundreds of services</td></tr>
+<tr><td data-label="Who"><a href="https://www.infoq.com/news/2023/05/prime-ec2-ecs-saves-costs" target="_blank" rel="noopener">Prime Video, 2023</a></td><td data-label="What hurt">one tool for checking video quality was expensive and hard to scale</td><td data-label="What they did">put its parts back into one process, and reported 90% lower running costs for this tool (from a report by InfoQ)</td></tr>
 </tbody></table></div>` },
-          name: `<p>In all three stories there is a <b>pain with a name</b>, and it isn’t the size of the code. The third one was one tool and not the whole of Prime Video, so it doesn’t prove that monoliths win. It shows that going back is a normal decision.</p>
-<p>Be careful with examples from very large companies. They solved the problems of hundreds of teams. If you have one team, you would buy the solution without having the problem.</p>`
+          name: `<p>In all three stories there is a <b>pain with a name</b>, and it isn’t the size of the code. Look at the details, because these stories are often told too simply. Netflix moved to the cloud in order to survive failures, and the services came with that move. The third story is about one tool and not the whole of Prime Video, so it doesn’t prove that monoliths win. It shows that going back is possible.</p>
+<p>Be careful with examples from very large companies. These are three stories told by the companies themselves, and no comparison under equal conditions. If you have one team and moderate traffic, you may buy their solution without having their problem.</p>`
         },
         {
           title: 'Write it down, and look again',
