@@ -79,7 +79,7 @@ DDD.sections = [
     ] }]
   },
   {
-    id: 'labs', title: 'The C# project', nav: 'Project', subtitle: 'NEXUS-1 diagnostics, sprint by sprint', color: 'teal',
+    id: 'labs', title: 'The C# projects', nav: 'Project', subtitle: 'NEXUS-1 and a bank, sprint by sprint', color: 'teal',
     blurb: 'You inherit C# code that works and hurts, with tests that fail. Every solution is the start of the next sprint.',
     groups: [{ name: 'NEXUS-1 diagnostics', patterns: [
       ['lab-nexus', 'NEXUS-1: the project', 'Turn a static class that anybody can change into a model that guards itself.'],
@@ -91,6 +91,14 @@ DDD.sections = [
       ['nexus-6', 'Sprint 6: Separate contexts', 'Projects with boundaries that a test guards.'],
       ['nexus-7', 'Sprint 7: Messages that don\u2019t get lost', 'Integration events with an outbox and an inbox.'],
       ['nexus-8', 'Sprint 8: From alarm to compliance', 'A process manager with deadlines.']
+    ] }, { name: 'Alcyone Bank', patterns: [
+      ['lab-bank', 'Alcyone Bank: the project', 'Build the core of a small bank in which money can\u2019t appear or disappear.'],
+      ['bank-1', 'Bank 1: Money that adds up', 'Money, Currency and Iban replace decimals and strings.'],
+      ['bank-2', 'Bank 2: Balance or available?', 'An Account that knows what is promised and what can be spent.'],
+      ['bank-3', 'Bank 3: The books that always balance', 'Double-entry bookkeeping as a context of its own.'],
+      ['bank-4', 'Bank 4: The answer that doesn\u2019t come', 'Payments to other banks: yes, no, and not known yet.'],
+      ['bank-5', 'Bank 5: Two taps, one payment', 'Databases, repeated requests and a power cut at any moment.'],
+      ['bank-6', 'Bank 6: One program or five services?', 'Put a wire between two contexts, see the price, and decide.']
     ] }]
   }
 ];

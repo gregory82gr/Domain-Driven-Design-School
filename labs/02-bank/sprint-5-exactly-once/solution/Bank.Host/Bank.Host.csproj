@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Connects the contexts. The only project that knows all of them. -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Accounts/Bank.Accounts.csproj" />
+    <ProjectReference Include="../Bank.Ledger/Bank.Ledger.csproj" />
+    <ProjectReference Include="../Bank.Payments/Bank.Payments.csproj" />
+    <ProjectReference Include="../Bank.Accounts.Storage/Bank.Accounts.Storage.csproj" />
+    <ProjectReference Include="../Bank.Ledger.Storage/Bank.Ledger.Storage.csproj" />
+    <ProjectReference Include="../Bank.Payments.Storage/Bank.Payments.Storage.csproj" />
+    <ProjectReference Include="../Bank.Network/Bank.Network.csproj" />
+  </ItemGroup>
+</Project>

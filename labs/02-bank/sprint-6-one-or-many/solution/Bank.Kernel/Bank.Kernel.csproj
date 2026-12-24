@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The little that all contexts share. Every addition needs the agreement of everybody. -->
+</Project>

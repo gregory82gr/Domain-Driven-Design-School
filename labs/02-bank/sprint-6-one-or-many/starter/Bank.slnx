@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="Bank.Accounts/Bank.Accounts.csproj" />
+  <Project Path="Bank.Accounts.Storage/Bank.Accounts.Storage.csproj" />
+  <Project Path="Bank.Host/Bank.Host.csproj" />
+  <Project Path="Bank.Kernel/Bank.Kernel.csproj" />
+  <Project Path="Bank.Ledger/Bank.Ledger.csproj" />
+  <Project Path="Bank.Ledger.Storage/Bank.Ledger.Storage.csproj" />
+  <Project Path="Bank.Network/Bank.Network.csproj" />
+  <Project Path="Bank.Payments/Bank.Payments.csproj" />
+  <Project Path="Bank.Payments.Storage/Bank.Payments.Storage.csproj" />
+  <Project Path="Bank.Spec/Bank.Spec.csproj" />
+  <Project Path="Bank.Tests/Bank.Tests.csproj" />
+</Solution>

@@ -256,7 +256,7 @@
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/two-truths' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
           h('a', { class: 'btn btn-lg', href: '#/why' }, 'OOD and DDD: what each is for'),
           h('a', { class: 'btn btn-lg', href: '#/distinctions' }, 'Fine distinctions'),
-          h('a', { class: 'btn btn-lg', href: '#/labs' }, 'C# project'),
+          h('a', { class: 'btn btn-lg', href: '#/labs' }, 'C# projects'),
           h('button', { type: 'button', class: 'btn btn-lg', 'data-install': '', 'aria-haspopup': 'dialog' }, '\u21E9 Install for offline use')),
         h('p', { class: 'muted small hero-help' }, 'You need to read C#. You don\u2019t need to know DDD or anything about power plants. For levels 3 and 4 it helps if you have used EF Core once. New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), '.')),
       h('div', { class: 'card news-card c-cyan' },
@@ -267,7 +267,7 @@
           h('h2', null, 'Start here'), h('p', { class: 'muted' }, 'Follow the levels in order. Some lessons end with a button that takes you to the project, to use what you have learned. Each step opens the next page you haven\u2019t completed.'),
           h('ol', { class: 'path-steps' },
             ...levels.map((s, i) => pathStep(i + 1, s.title, s.subtitle, s.id, groupIds(s.id))),
-            pathStep(levels.length + 1, 'The project', 'Real .NET code with failing tests. Do each sprint when a lesson sends you there, or all of them at the end.', 'labs', labs)))),
+            pathStep(levels.length + 1, 'The projects', 'Real .NET code with failing tests. NEXUS-1 goes with the lessons. The bank is for afterwards.', 'labs', labs)))),
       h('h2', { class: 'group-title' }, 'The whole school'),
       h('section', { class: 'cards sections' }, ...DDD.sections.map(sec => {
         const st = sectionStats(sec);
@@ -324,7 +324,7 @@
     }
   }
 
-  const listTitle = sec => (sec.id === 'labs' ? 'The project' : 'The lessons');
+  const listTitle = sec => (sec.id === 'labs' ? 'The projects' : 'The lessons');
 
   function theoryBlock(b, id) {
     const body = h('div');

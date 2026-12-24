@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Context: payments to other banks. What was promised, what was sent, and what came back? -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Kernel/Bank.Kernel.csproj" />
+  </ItemGroup>
+</Project>
