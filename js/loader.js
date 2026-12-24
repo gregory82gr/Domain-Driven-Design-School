@@ -21,6 +21,7 @@ window.DDD = window.DDD || {};
     switch (r.view) {
       case 'pattern': return pageFiles(r.pattern);
       case 'test': return pagesOf(r.section).flatMap(pageFiles).filter(f => !f.startsWith('practice'));
+      case 'critical': return Object.keys(DDD.pageFiles).filter(id => DDD.pageFiles[id].section !== 'labs').flatMap(pageFiles).filter(f => !f.startsWith('practice'));
       case 'section': return ['figures', 'umlkit', 'lesson', 'theory', ...(r.section === 'labs' ? ['labs/overview'] : [])];
       case 'distinctions': return ['distinctions'];
       case 'help': return ['help'];

@@ -22,7 +22,7 @@ DDD.practice['domain-events'] = [
       ['The application saves the case', 'The change is only in memory so far.'],
       ['The application takes the events from the case', 'Now it is a fact.'],
       ['The handlers react', 'The news is on its way.']],
-    after: 'Find the gap: what if the power fails after the fourth step? Level 4 has the answer.'
+    after: 'Find the gap: what if the power fails after the fourth step? The lesson about the outbox has the answer.'
   },
   {
     kind: 'gaps', title: 'Tell the listeners',

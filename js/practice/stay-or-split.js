@@ -1,4 +1,4 @@
-/* Practice steps: Stay or split? The format is described in js/practice.js. */
+/* Practice steps: Monolith or microservices. The format is described in js/practice.js. */
 DDD.practice['stay-or-split'] = [
   {
     kind: 'sort', title: 'More copies, second process, service?',

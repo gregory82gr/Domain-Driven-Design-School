@@ -1,4 +1,4 @@
-/* Practice steps: Core, supporting, generic. The format is described in js/practice.js. */
+/* Practice steps: Subdomains and core domain. The format is described in js/practice.js. */
 DDD.practice.subdomains = [
   {
     kind: 'sort', title: 'A company that repairs elevators',

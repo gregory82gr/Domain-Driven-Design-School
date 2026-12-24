@@ -1,4 +1,4 @@
-/* Practice steps: Schema or bounded context? The format is described in js/practice.js. */
+/* Practice steps: Schema or bounded context. The format is described in js/practice.js. */
 DDD.practice['schema-or-context'] = [
   {
     kind: 'sort', title: 'How many contexts?',

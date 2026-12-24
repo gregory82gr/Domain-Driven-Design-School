@@ -1,4 +1,4 @@
-/* Lesson: Entities and identity. */
+/* Lesson: Entities. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -44,7 +44,7 @@
 
   DDD.registerPattern({
     id: 'entities', section: 'tactical', kind: 'lesson', category: 'Building blocks', minutes: 20,
-    name: 'Entities and identity',
+    name: 'Entities',
     tagline: 'A pump gets new parts, a new place and a new name, and is still the same pump. Or is it? Learn to ask what stays the same.',
     lesson: {
       why: `<p>In June, RCP-1B is replaced. The operators see a trend that continues as if nothing had happened. The mechanics see a new pump with zero hours. The database has one row called “pump”, and both teams overwrite each other’s data.</p>

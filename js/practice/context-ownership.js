@@ -1,4 +1,4 @@
-/* Practice steps: Who owns the truth? The format is described in js/practice.js. */
+/* Practice steps: Source of truth. The format is described in js/practice.js. */
 DDD.practice['context-ownership'] = [
   {
     kind: 'sort', title: 'Fact, copy or conclusion?',

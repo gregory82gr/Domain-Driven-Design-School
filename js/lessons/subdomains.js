@@ -1,4 +1,4 @@
-/* Lesson: Core, supporting, generic. */
+/* Lesson: Subdomains and core domain. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -57,8 +57,8 @@
   });
 
   DDD.registerPattern({
-    id: 'subdomains', section: 'strategic', kind: 'lesson', category: 'Priorities', minutes: 15,
-    name: 'Core, supporting, generic',
+    id: 'subdomains', section: 'strategic', kind: 'lesson', category: 'Language and domain', minutes: 15,
+    name: 'Subdomains and core domain',
     tagline: 'You can’t do everything equally well. Decide where your best work goes, and be proud of what you don’t build.',
     lesson: {
       why: `<p>The team of NEXUS-1 is proud of its permission system: roles, groups, inheritance, a language for rules. It took eight months. The diagnosis of incidents, which is the reason for the whole system, was written by a trainee in the last three weeks.</p>
@@ -159,7 +159,7 @@ public sealed class CauseRanking
         'What is core depends on the purpose of the organization, and can change.',
         'Core is not the same as critical. Ask both questions.'
       ],
-      next: 'bounded-contexts'
+      next: 'distillation'
     },
     quiz: [
       { q: 'What makes a subdomain core?', options: ['Many tables refer to it', 'We want to be better at it than others', 'It was written first', 'It would be dangerous if it failed'], answer: 1, explain: 'Tables, age and danger are other questions. Core is about what makes you special.' },

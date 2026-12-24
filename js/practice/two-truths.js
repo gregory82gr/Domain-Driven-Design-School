@@ -1,4 +1,4 @@
-/* Practice steps: One incident, two truths. The format is described in js/practice.js. */
+/* Practice steps: DDD in one example. The format is described in js/practice.js. */
 DDD.practice['two-truths'] = [
   {
     kind: 'sort', title: 'Which context owns it?',

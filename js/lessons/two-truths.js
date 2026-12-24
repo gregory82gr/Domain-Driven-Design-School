@@ -1,4 +1,4 @@
-/* Lesson: One incident, two truths. The figures are those of the NEXUS-1 demonstrator (EVT-2026-0418). */
+/* Lesson: DDD in one example. The figures are those of the NEXUS-1 demonstrator (EVT-2026-0418). */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -81,7 +81,7 @@
 
   DDD.registerPattern({
     id: 'two-truths', section: 'why', kind: 'lesson', category: 'Foundations', minutes: 15,
-    name: 'One incident, two truths',
+    name: 'DDD in one example',
     tagline: 'Two screens of one system name two different causes. Find out why, and why better classes won\u2019t repair it.',
     lesson: {
       why: `<p>NEXUS-1 is a teaching demonstrator of a power plant console. One day the engineer on duty opens incident <b>EVT-2026-0418</b> on two screens. One says that a worn bearing caused it. The other says that it was a slow valve. Which part should be repaired tonight?</p>
@@ -174,7 +174,7 @@ namespace Nexus.IncidentAnalysis
         }
     }
 }`,
-      codeNote: 'There is no property called <code>PrimaryCause</code> any more. Inside one program this direct translation is fine. Between separate programs, the verdict would travel as a message; that is Level 4.',
+      codeNote: 'There is no property called <code>PrimaryCause</code> any more. Inside one program this direct translation is fine. Between separate programs, the verdict would travel as a message; technical design shows how.',
       myths: [
         ['\u201CGood object-oriented design would have prevented this.\u201D', 'OOD helps you build each class well. Here both classes were built well. What was missing is a conversation about a word. <a href="#/why">OOD and DDD, side by side</a>.'],
         ['\u201CTwo models of one thing are duplication.\u201D', 'Duplication is one piece of <b>knowledge</b> in two places. Damage and origin are two pieces of knowledge that happened to share a name.'],

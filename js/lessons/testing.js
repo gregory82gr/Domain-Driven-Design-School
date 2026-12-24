@@ -1,4 +1,4 @@
-/* Lesson: Tests that speak the language. */
+/* Lesson: Testing the domain model. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -40,8 +40,8 @@
   });
 
   DDD.registerPattern({
-    id: 'testing', section: 'application', kind: 'lesson', category: 'Tests', minutes: 15,
-    name: 'Tests that speak the language',
+    id: 'testing', section: 'technical', kind: 'lesson', category: 'Testing', minutes: 15,
+    name: 'Testing the domain model',
     tagline: 'A good test reads like a rule. When it is red, you know which promise was broken.',
     lesson: {
       why: `<p>The team has 900 tests, and nobody loves them. Whoever renames a method has 60 red tests. Whoever forgets a rule has none. The tests repeat how the code works, instead of saying what it promises.</p>
@@ -154,7 +154,7 @@ public sealed class An_alarm_flood
         'Many tests for the model, a few with a real database, a few for the shape.',
         'See each test red once.'
       ],
-      next: 'context-relationships',
+      next: 'integration-events',
       sprint: 'nexus-6'
     },
     quiz: [

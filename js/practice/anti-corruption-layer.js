@@ -1,4 +1,4 @@
-/* Practice steps: The anti-corruption layer. The format is described in js/practice.js. */
+/* Practice steps: Anti-corruption layer. The format is described in js/practice.js. */
 DDD.practice['anti-corruption-layer'] = [
   {
     kind: 'sort', title: 'Does it belong in the layer?',

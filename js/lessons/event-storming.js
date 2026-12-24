@@ -134,7 +134,7 @@ public static class ReportPolicy
         'Person, command, aggregate, event, policy: this pattern tells almost every story.',
         'Where the speaker and the words change, look for a border.'
       ],
-      next: 'context-ownership'
+      next: 'large-scale-structure'
     },
     quiz: [
       { q: 'Which note is a well-written domain event?', options: ['Close case', 'Hypothesis rejected', 'Investigation', 'Row saved'], answer: 1, explain: 'It is in the past tense, and an expert cares about it. The others are a command, a topic and a technical detail.' },

@@ -1,4 +1,4 @@
-/* Practice steps: How big is an aggregate? The format is described in js/practice.js. */
+/* Practice steps: Aggregate boundaries. The format is described in js/practice.js. */
 DDD.practice['aggregate-size'] = [
   {
     kind: 'sort', title: 'Inside or outside?',

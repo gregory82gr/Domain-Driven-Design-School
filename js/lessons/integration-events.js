@@ -44,7 +44,7 @@
   };
 
   DDD.registerPattern({
-    id: 'integration-events', section: 'contexts', kind: 'lesson', category: 'Messages', minutes: 20,
+    id: 'integration-events', section: 'technical', kind: 'lesson', category: 'Messages between contexts', minutes: 20,
     name: 'Integration events',
     tagline: 'Inside you speak freely. What you tell other contexts is a contract, and it deserves its own words.',
     lesson: {

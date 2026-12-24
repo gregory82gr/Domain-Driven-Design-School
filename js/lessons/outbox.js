@@ -46,7 +46,7 @@
   });
 
   DDD.registerPattern({
-    id: 'outbox', section: 'contexts', kind: 'lesson', category: 'Messages', minutes: 20,
+    id: 'outbox', section: 'technical', kind: 'lesson', category: 'Messages between contexts', minutes: 20,
     name: 'Outbox',
     tagline: 'Save the change and its message together in your own database. Sending can wait, forgetting can’t happen.',
     lesson: {

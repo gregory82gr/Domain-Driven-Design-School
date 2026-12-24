@@ -1,4 +1,4 @@
-/* Practice steps: Read models. The format is described in js/practice.js. */
+/* Practice steps: CQRS and read models. The format is described in js/practice.js. */
 DDD.practice['read-models'] = [
   {
     kind: 'sort', title: 'CQS or CQRS?',

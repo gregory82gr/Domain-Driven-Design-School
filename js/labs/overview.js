@@ -25,14 +25,14 @@ DDD.theory.labs = [
     html: `<p>The <a href="https://dotnet.microsoft.com/download" target="_blank" rel="noopener">.NET 10 SDK</a>, git and any editor. Sprint 5 uses EF Core, so it helps if you have worked with it once.</p>
 <p>You can do a sprint of NEXUS-1 as soon as you have read up to the lesson in this table. The <a href="#/labs/lab-bank">page of the bank</a> has a table of its own.</p>
 <div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Sprint</th><th>Read up to</th></tr></thead><tbody>
-<tr><td data-label="Sprint">1</td><td data-label="Read up to"><a href="#/why/two-truths">One incident, two truths</a></td></tr>
+<tr><td data-label="Sprint">1</td><td data-label="Read up to"><a href="#/why/two-truths">DDD in one example</a></td></tr>
 <tr><td data-label="Sprint">2</td><td data-label="Read up to"><a href="#/tactical/value-objects">Value objects</a></td></tr>
-<tr><td data-label="Sprint">3</td><td data-label="Read up to"><a href="#/tactical/root-cause-case">The aggregate</a></td></tr>
+<tr><td data-label="Sprint">3</td><td data-label="Read up to"><a href="#/tactical/root-cause-case">Aggregates</a></td></tr>
 <tr><td data-label="Sprint">4</td><td data-label="Read up to"><a href="#/tactical/specifications">Specifications</a></td></tr>
-<tr><td data-label="Sprint">5</td><td data-label="Read up to"><a href="#/application/read-models">Read models</a></td></tr>
-<tr><td data-label="Sprint">6</td><td data-label="Read up to"><a href="#/application/testing">Tests that speak the language</a></td></tr>
-<tr><td data-label="Sprint">7</td><td data-label="Read up to"><a href="#/contexts/inbox">Inbox</a></td></tr>
-<tr><td data-label="Sprint">8</td><td data-label="Read up to"><a href="#/contexts/contract-versions">Contracts that change</a></td></tr>
+<tr><td data-label="Sprint">5</td><td data-label="Read up to"><a href="#/technical/read-models">CQRS and read models</a></td></tr>
+<tr><td data-label="Sprint">6</td><td data-label="Read up to"><a href="#/technical/testing">Testing the domain model</a></td></tr>
+<tr><td data-label="Sprint">7</td><td data-label="Read up to"><a href="#/technical/inbox">Inbox</a></td></tr>
+<tr><td data-label="Sprint">8</td><td data-label="Read up to"><a href="#/technical/process-manager">Process managers and sagas</a></td></tr>
 </tbody></table></div>`
   }
 ];

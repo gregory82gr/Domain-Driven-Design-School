@@ -4,17 +4,19 @@ window.DDD = window.DDD || {};
 DDD.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
 <p><b>DDD School</b> teaches Domain-Driven Design in C# with one example that grows: NEXUS-1, a demonstrator of a power plant console. It is free, works offline and keeps your progress only on this device.</p>
-<p>You should be able to read C#: classes, interfaces, lists. You don\u2019t need to know DDD or power plants. Levels 3 and 4 also use a database: there it helps if you have used EF Core once.</p>
+<p>You should be able to read C#: classes, interfaces, lists. You don\u2019t need to know DDD or power plants. Technical design also uses a database: there it helps if you have used EF Core once.</p>
 <h3>A good first path (6 to 9 hours)</h3>
 <ol class="path">
   <li><a href="#/why"><b>Overview</b></a>: how DDD differs from object-oriented design, what each one is for, and what is known about DDD in critical systems.</li>
-  <li><a href="#/why/two-truths"><b>One incident, two truths</b></a>: why two correct programs can contradict each other.</li>
+  <li><a href="#/why/not-a-luxury"><b>Why DDD is not a luxury</b></a>: what a project can\u2019t skip, and what it may leave out.</li>
+  <li><a href="#/why/two-truths"><b>DDD in one example</b></a>: why two correct programs can contradict each other.</li>
+  <li><a href="#/why/three-designs"><b>Strategic, tactical and technical design</b></a>: the difference, and which question belongs to which.</li>
   <li><a href="#/labs/nexus-1"><b>Sprint 1</b></a>: a safety net for the code you inherit.</li>
   <li><a href="#/tactical/value-objects"><b>Value objects</b></a>, then <a href="#/labs/nexus-2"><b>sprint 2</b></a>.</li>
-  <li><a href="#/tactical/entities"><b>Entities</b></a> and <a href="#/tactical/root-cause-case"><b>the aggregate</b></a>, then <a href="#/labs/nexus-3"><b>sprint 3</b></a>.</li>
+  <li><a href="#/tactical/entities"><b>Entities</b></a> and <a href="#/tactical/root-cause-case"><b>aggregates</b></a>, then <a href="#/labs/nexus-3"><b>sprint 3</b></a>.</li>
   <li><a href="#/distinctions"><b>Fine distinctions</b></a>: whenever two words look the same to you.</li>
 </ol>
-<p>After that, follow the levels from top to bottom. Each lesson links to the next one. When you have learned enough for a sprint, the lesson also links to the project.</p>
+<p>After that, follow the parts from top to bottom. Each lesson links to the next one. When you have learned enough for a sprint, the lesson also links to the project.</p>
 <h3>Studying one lesson (about 20 minutes, plus practice)</h3>
 <ol>
   <li>Read <b>Learn</b>, and play with every tool. Guess first, then press.</li>
@@ -24,10 +26,12 @@ DDD.help = [
 
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
-  <li><b>Sections</b>: seven levels, from the reason for DDD to the C# projects. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them.</li>
+  <li><b>Parts</b>: Why DDD, then strategic, tactical and technical design, then the C# projects. The chapters in the menu have the established names of DDD. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them.</li>
   <li><b>Overview</b>: the first page of a section explains its big ideas. The one of <a href="#/why">Why DDD</a> compares DDD with object-oriented design.</li>
+  <li><b>All DDD concepts</b>: <a href="#/concepts">every standard term</a> on one page, with its lesson or its entry in the glossary.</li>
+  <li><b>Companion</b>: this mark means that a pattern, such as outbox or saga, is often used with DDD but comes from <a href="#/technical">somewhere else</a>.</li>
   <li><b>Fine distinctions</b>: <a href="#/distinctions">pairs of concepts</a> that are easy to confuse. The ones that belong to a lesson also appear inside it.</li>
-  <li><b>In critical systems</b>: a box in every lesson about what the idea offers there, and where its limits are.</li>
+  <li><b>In critical systems</b>: a box in every lesson about what the idea offers there, and where its limits are. <a href="#/critical">All of them on one page</a>.</li>
   <li><b>Mixed test</b>: ten random questions from the quizzes of a section, when it has enough of them.</li>
   <li><b>Top bar</b>: search, glossary, help for the page you are on, About, and dark mode.</li>
 </ul>` },

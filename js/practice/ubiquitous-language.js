@@ -1,4 +1,4 @@
-/* Practice steps: One language with the experts. The format is described in js/practice.js. */
+/* Practice steps: Ubiquitous language. The format is described in js/practice.js. */
 DDD.practice['ubiquitous-language'] = [
   {
     kind: 'sort', title: 'Whose word is it?',

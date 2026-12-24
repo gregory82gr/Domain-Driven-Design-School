@@ -1,4 +1,4 @@
-/* Practice steps: The aggregate RootCauseCase. The format is described in js/practice.js. */
+/* Practice steps: Aggregates. The format is described in js/practice.js. */
 DDD.practice['root-cause-case'] = [
   {
     kind: 'sort', title: 'Asking or setting?',

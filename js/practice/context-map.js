@@ -1,4 +1,4 @@
-/* Practice steps: Drawing a context map. The format is described in js/practice.js. */
+/* Practice steps: Context maps. The format is described in js/practice.js. */
 DDD.practice['context-map'] = [
   {
     kind: 'sort', title: 'Which relationship is it?',

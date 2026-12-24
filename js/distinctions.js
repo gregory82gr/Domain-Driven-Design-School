@@ -38,7 +38,7 @@ DDD.distinctions = [
       ['The habits of an experienced operator', 'isA', 'They belong to the world. We may choose to model some of them.']]
   },
   {
-    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: ['when-ddd'],
+    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: ['three-designs', 'when-ddd'],
     ask: 'Does it draw a border, or does it build something inside one?',
     isA: 'Finds the parts of the business, where each meaning holds, and how the parts work together.',
     isB: 'Builds the model inside one boundary, with value objects, entities, aggregates and events.',
@@ -47,6 +47,28 @@ DDD.distinctions = [
       ['\u201CIncident Analysis and Diagnostics should have separate models.\u201D', 'isA', 'It decides where a meaning ends.'],
       ['\u201CA confidence score should be a value object.\u201D', 'isB', 'It is a building block inside one model.'],
       ['\u201CWe buy the login system. We build the diagnosis ourselves.\u201D', 'isA', 'It decides where the effort goes.']]
+  },
+  {
+    id: 'tactical-technical', cat: 'big', a: 'Tactical design', b: 'Technical design', pages: ['three-designs', 'solution-structure'],
+    ask: 'Would an expert of the domain have an opinion about it?',
+    isA: 'Gives form to the rules of the business: which objects exist, and what they refuse.',
+    isB: 'Keeps the model running: storage, messages, tests, deployment. The rules stay the same if you change it.',
+    cost: 'Technical patterns look like progress. A team can have an outbox and event sourcing, and still nobody knows where the rule about evidence is.',
+    cases: [
+      ['\u201CA case can\u2019t close without evidence.\u201D', 'isA', 'The expert will correct you if you get it wrong.'],
+      ['\u201CWe save the message in the same transaction as the case.\u201D', 'isB', 'The expert only expects that nothing gets lost.'],
+      ['\u201CThe case is the root, and nobody changes a hypothesis directly.\u201D', 'isA', 'It protects a rule about investigations.']]
+  },
+  {
+    id: 'root-foreign-key', cat: 'model', a: 'Aggregate root', b: 'Parent table', pages: ['aggregate-roots'],
+    ask: 'Does it check rules for the others, or do the others only point at it?',
+    isA: 'The object through which every change of the group has to pass.',
+    isB: 'A table whose key appears in other tables. It says how rows are connected.',
+    cost: 'If every parent table becomes a root, <code>Unit</code> ends up as the root of the whole plant, and everybody waits for everybody.',
+    cases: [
+      ['<code>Cases.UnitId</code> refers to <code>Units</code>', 'isB', 'A unit has cases, but it checks nothing for them.'],
+      ['Every new hypothesis goes through <code>RootCauseCase.Score</code>', 'isA', 'The case can refuse it.'],
+      ['Deleting a unit deletes its rows in <code>Cases</code>', 'isB', 'A rule of the database about rows. Would an expert ever delete a unit?']]
   },
   {
     id: 'essential-accidental', cat: 'big', a: 'Essential complexity', b: 'Accidental complexity', pages: ['when-ddd'],
@@ -94,6 +116,50 @@ DDD.distinctions = [
       ['The user of the reports may only read <code>compliance</code>', 'isB', 'A permission for a group of tables. It can protect the border of a context, if there is one.'],
       ['Only the code of Diagnostics may decide how a case is closed', 'isA', 'It is about who owns a rule. The tables follow later.'],
       ['Alarms and Diagnostics both keep their tables in <code>dbo</code>, and each writes only to its own', 'isA', 'Two borders of meaning in one schema. The border is real, although the database doesn\u2019t show it.']]
+  },
+  {
+    id: 'context-module', cat: 'boundary', a: 'Bounded context', b: 'Module', pages: ['modules', 'modular-monolith'],
+    ask: 'Can the same word mean something else on the other side?',
+    isA: 'The border of a model. Outside, the same word may mean something else.',
+    isB: 'A chapter inside one model. All chapters use the words in the same sense.',
+    cost: 'If you treat modules as contexts, you translate between things that mean the same. If you treat contexts as modules, one word gets three meanings.',
+    cases: [
+      ['Investigations and Floods, both with the same \u201Cunit\u201D', 'isB', 'Two chapters of the context Diagnostics.'],
+      ['\u201CUnit\u201D is a reactor here and a unit of measurement there', 'isA', 'The meaning changes, so there is a border.'],
+      ['The namespace <code>PowerBudget</code> next to <code>Contacts</code> in one model of a satellite', 'isB', 'It orders the model and doesn\u2019t divide its language.']]
+  },
+  {
+    id: 'core-mechanism', cat: 'boundary', a: 'Core domain', b: 'Cohesive mechanism', pages: ['distillation'],
+    ask: 'Is it a judgment of your business, or a known method that anybody could look up?',
+    isA: 'The knowledge that makes the difference for you.',
+    isB: 'A difficult \u201Chow\u201D: an algorithm, a calculation, a search.',
+    cost: 'Your best people polish an algorithm that a library already has, and the real rules wait.',
+    cases: [
+      ['Which causes an engineer should check first', 'isA', 'This judgment is why NEXUS-1 exists.'],
+      ['Finding all paths in a graph', 'isB', 'It is in every textbook.'],
+      ['When the risk of a collision is worth the fuel', 'isA', 'A decision with rules of this mission.']]
+  },
+  {
+    id: 'responsibility-technical-layers', cat: 'boundary', a: 'Responsibility layers', b: 'Layers of an architecture', pages: ['large-scale-structure'],
+    ask: 'Is the domain divided, or the technology?',
+    isA: 'Divide the domain of a large system: what we have, what happens, what we conclude, what we want.',
+    isB: 'Divide a program: user interface, application, model, infrastructure.',
+    cost: 'People put business policies into the user interface layer, because both are called \u201Cthe top layer\u201D.',
+    cases: [
+      ['Decision support refers to operations, and never the other way round', 'isA', 'Both are parts of the business.'],
+      ['The model knows nothing about the database', 'isB', 'It separates rules from technology.'],
+      ['Alarms of today are one layer, the pumps another one', 'isA', 'What happens, and what the plant has.']]
+  },
+  {
+    id: 'clean-insight', cat: 'big', a: 'Cleaning up code', b: 'Deeper insight', pages: ['model-driven-design'],
+    ask: 'Would an expert notice the change?',
+    isA: 'The same model, expressed more clearly in code.',
+    isB: 'A better model, because you have understood something.',
+    cost: 'A team can clean up for years, and the complicated rule stays complicated, because an idea is missing.',
+    cases: [
+      ['A long method is divided into four', 'isA', 'An expert sees no difference.'],
+      ['Four conditions become the concept \u201Calarm flood\u201D', 'isB', 'The operators say: yes, that is our word.'],
+      ['A transfer gets a life of its own', 'isB', 'New questions can be asked.']]
   },
   {
     id: 'context-aggregate', cat: 'boundary', a: 'Bounded context', b: 'Aggregate', pages: ['aggregate-size', 'modular-monolith'],
@@ -174,7 +240,7 @@ DDD.distinctions = [
       ['\u201CThis must be reported within 30 days\u201D, decided by Compliance', 'isA', 'It is a conclusion of its own rules, so Compliance owns it.']]
   },
   {
-    id: 'port-adapter', cat: 'boundary', a: 'Port', b: 'Adapter', pages: ['solution-structure', 'anti-corruption-layer'],
+    id: 'port-adapter', cat: 'boundary', a: 'Port', b: 'Adapter', pages: ['solution-structure'],
     ask: 'Does it say what is needed, or how it is done?',
     isA: 'An interface in the words of the model.',
     isB: 'A class that fulfills it with a certain technology.',
@@ -292,7 +358,7 @@ DDD.distinctions = [
       ['A row of the nightly import with the text \u201C66,0\u201D', 'isB', 'It becomes a <code>ConfidenceScore</code> only after it has been read and checked.']]
   },
   {
-    id: 'aggregate-root', cat: 'model', a: 'Aggregate', b: 'Aggregate root', pages: ['root-cause-case', 'aggregate-size'],
+    id: 'aggregate-root', cat: 'model', a: 'Aggregate', b: 'Aggregate root', pages: ['root-cause-case', 'aggregate-roots'],
     ask: 'Do you mean the whole house, or its front door?',
     isA: 'The whole group: the case with its evidence, its hypotheses and its verdict.',
     isB: 'The one entity of the group that others may talk to: <code>RootCauseCase</code>.',
@@ -369,7 +435,7 @@ DDD.distinctions = [
       ['<code>ConfidenceScore.FromPercent(66)</code>', 'isA', 'The name says how the number is meant.']]
   },
   {
-    id: 'repository-dao', cat: 'model', a: 'Repository', b: 'Table access', pages: ['ef-core'],
+    id: 'repository-dao', cat: 'model', a: 'Repository', b: 'Table access', pages: ['repositories'],
     ask: 'Does a whole aggregate come out, or rows?',
     isA: 'A collection of whole aggregates: find one, add one.',
     isB: 'Methods for reading and writing a table (often called DAO).',
@@ -402,7 +468,7 @@ DDD.distinctions = [
   },
   /* ---------- rules ---------- */
   {
-    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case', 'specifications', 'application-services'],
+    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'invariants', 'specifications', 'application-services'],
     ask: 'Can you check it by looking at the input alone, or do you need to know the state of the object?',
     isA: 'Asks: does this input make sense at all? It runs at the border, and wrong input is normal there.',
     isB: 'A rule that must be true for the object, always. If it is ever broken, the program has a bug.',
@@ -457,7 +523,7 @@ DDD.distinctions = [
       ['A deadline starts after a case is closed', 'isB', 'If it begins a moment later, nobody is hurt.']]
   },
   {
-    id: 'spec-invariant', cat: 'rules', a: 'Specification', b: 'Invariant', pages: ['specifications'],
+    id: 'spec-invariant', cat: 'rules', a: 'Specification', b: 'Invariant', pages: ['specifications', 'invariants'],
     ask: 'If the answer is no, is something wrong?',
     isA: 'A question about an object: does it meet the condition?',
     isB: 'A condition for existing at all. The change is refused.',
@@ -554,7 +620,7 @@ DDD.distinctions = [
       ['\u201CWe found a gap: nobody knows what happens without a verdict.\u201D', 'isA', 'Finding gaps is what the wall is for.']]
   },
   {
-    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming', 'specifications', 'domain-events', 'process-manager'],
+    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['invariants', 'event-storming', 'specifications', 'domain-events', 'process-manager'],
     ask: 'Is it a reaction after something happened, or a condition that always holds?',
     isA: '\u201CWhenever this happens, do that.\u201D The next step may come a little later.',
     isB: '\u201CThis is never otherwise.\u201D It is true in every saved state.',

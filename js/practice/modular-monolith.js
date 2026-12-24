@@ -1,4 +1,4 @@
-/* Practice steps: The modular monolith. The format is described in js/practice.js. */
+/* Practice steps: Modular monolith. The format is described in js/practice.js. */
 DDD.practice['modular-monolith'] = [
   {
     kind: 'sort', title: 'What helps?',

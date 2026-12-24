@@ -1,4 +1,4 @@
-/* Lesson: Drawing a context map. */
+/* Lesson: Context maps. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -47,8 +47,8 @@
   });
 
   DDD.registerPattern({
-    id: 'context-map', section: 'strategic', kind: 'lesson', category: 'Borders', minutes: 20,
-    name: 'Drawing a context map',
+    id: 'context-map', section: 'strategic', kind: 'lesson', category: 'Context mapping', minutes: 20,
+    name: 'Context maps',
     tagline: 'The contexts are clear. Now show how they depend on each other, and who feels a change, on a single page.',
     lesson: {
       why: `<p>The signal team renames <code>FT-7</code> to <code>FT-007</code>, to make the names neat. It is a small change with a good review. On Monday the alarms are silent, Diagnostics finds no evidence, and three teams search for the error in their own code.</p>
@@ -102,7 +102,7 @@
 <tr><td data-label="Relationship"><b>Separate ways</b></td><td data-label="Plain words">No connection. It isn’t worth it.</td><td data-label="In NEXUS-1">the cafeteria plan</td></tr>
 </tbody></table></div>` },
           name: `<p>These are <b>relationships between teams</b> first, and code second. A shared kernel between teams that don’t talk is a time bomb. Conforming is no shame when the other side is a law or a giant.</p>
-<p>Level 4 has a lesson of its own for these relationships. For the map it is enough to write the name on the line.</p>`
+<p>The next lesson looks at each of these relationships. For the map it is enough to write the name on the line.</p>`
         }
       ],
       critical: `<p>In Lutz’s study of <a href="https://www.academia.edu/845001/Analyzing_software_requirements_errors_in_safety_critical_embedded_systems" target="_blank" rel="noopener">Voyager and Galileo</a>, the most frequent cause of safety-related <b>interface</b> faults was communication between teams: 93% on Voyager and 72% on Galileo. The faults were not in the difficult algorithms. They were between people who each understood their own part.</p>
@@ -146,7 +146,7 @@ public sealed class ContextMap(params Relation[] relations)
         'Inside a border you change freely. What crosses it is a contract.',
         'Draw what is there, including the ugly places.'
       ],
-      next: 'event-storming'
+      next: 'context-relationships'
     },
     quiz: [
       { q: 'What does “upstream” mean on a context map?', options: ['It sends more data than the other', 'It was built first', 'Its decisions influence the other', 'It is the core domain'], answer: 2, explain: 'It is about influence: if it changes its model, the downstream context has to follow.' },

@@ -71,7 +71,7 @@
             keep: 'A domain service is a good exception and a bad habit.'
           },
           see: { widget: 'dsAnemic' },
-          name: `<p>Rules move into services because it is comfortable: a service can reach everything. The result is the <dfn>anemic model</dfn> that you met in the first level.</p>
+          name: `<p>Rules move into services because it is comfortable: a service can reach everything. The result is the <dfn>anemic model</dfn> that you met in <a href="#/why/scattered-rules">Domain model</a>.</p>
 <p>Test: could you turn the method into a method of one of its parameters, without giving that object anything new? Then do it.</p>`
         },
         {

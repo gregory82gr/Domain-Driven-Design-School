@@ -1,82 +1,116 @@
 /* The catalog: every section, group and page of the school, in teaching order. A page that is listed here
-   but has no file yet is shown as "Coming soon". Pages: [id, name, what you will learn]. */
+   but has no file yet is shown as "Coming soon". Pages: [id, name, what you will learn, story, terms].
+   The name is the established DDD term, so that a reader finds it in the menu. The story is the example that the lesson tells.
+   Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
 DDD.appInfo = { version: '0.1', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {
-    id: 'why', title: 'Why DDD', nav: 'Why', subtitle: 'Level 0 \u00B7 The problem before the solution', color: 'indigo',
+    id: 'why', title: 'Why DDD', nav: 'Why', subtitle: 'The problem before the solution', color: 'indigo',
     blurb: 'What Domain-Driven Design is for, how it differs from object-oriented design, and when you are better off without it.',
-    groups: [{ name: 'Lessons', patterns: [
-      ['two-truths', 'One incident, two truths', 'Why two correct programs can contradict each other, and what a bounded context is.'],
-      ['scattered-rules', 'Rules with no home', 'How business rules end up in screens, jobs and queries, and what a domain model is.'],
-      ['when-ddd', 'When not to use DDD', 'How to recognize software that is better served by something simpler.']
-    ] }]
+    groups: [
+      { name: 'Foundations', patterns: [
+        ['not-a-luxury', 'Why DDD is not a luxury', 'What a project can\u2019t skip, what it may leave out, and what is really known about it.', '\u201CWhen we have time\u201D', { 'Domain-Driven Design': 'ddd' }],
+        ['two-truths', 'DDD in one example', 'Why two correct programs can contradict each other, and what a bounded context is.', 'One incident, two truths', { 'Domain': 'domain' }],
+        ['scattered-rules', 'Domain model', 'How business rules end up in screens, jobs and queries, and what a domain model is.', 'Rules with no home', { 'Rich model': 'rich-model', 'Business rule': 'business-rule', 'Transaction script': 'transaction-script' }],
+        ['three-designs', 'Strategic, tactical and technical design', 'How the three kinds of design differ, who answers which question, and what happens when one is missing.', 'Three questions about one wish', { 'Strategic design': 'strategic-design', 'Tactical design': 'tactical-design', 'Technical design': 'technical-design' }],
+        ['model-driven-design', 'Model-driven design', 'Why the model you talk about and the code that runs should be one thing.', 'The diagram that lied', { 'Hands-on modelers': 'hands-on-modelers', 'Refactoring toward deeper insight': 'deeper-insight', 'Continuous integration': 'continuous-integration' }],
+        ['when-ddd', 'When to use DDD', 'How to recognize software that is better served by something simpler.', 'When not to use DDD', { 'Essential complexity': 'essential-complexity', 'CRUD': 'crud' }]
+      ] }
+    ]
   },
   {
-    id: 'strategic', title: 'Strategic design', nav: 'Strategy', subtitle: 'Level 1 \u00B7 Words, meanings and boundaries', color: 'violet',
-    blurb: 'Before any class: which words the business uses, where each meaning holds, and where to put the effort.',
-    groups: [{ name: 'Lessons', patterns: [
-      ['ubiquitous-language', 'One language with the experts', 'How to find the words of the domain and use them in the code.'],
-      ['subdomains', 'Core, supporting, generic', 'How to decide which part of the system deserves the best work.'],
-      ['bounded-contexts', 'Three meanings of Unit', 'How to choose a boundary, and three meanings of the word Unit.'],
-      ['context-map', 'Drawing a context map', 'How to draw who depends on whom, and who decides.'],
-      ['event-storming', 'Event storming', 'How to discover a domain together with the people who know it.'],
-      ['context-ownership', 'Who owns the truth?', 'How to give every fact one owner and let the others refer to it.'],
-      ['schema-or-context', 'Schema or bounded context?', 'For people who know databases: why a group of tables is not a border of meaning.']
-    ] }]
+    id: 'strategic', title: 'Strategic design', nav: 'Strategic', subtitle: 'Words, meanings and boundaries', color: 'violet',
+    blurb: 'Before any class: which words the business uses, where each meaning holds, and how the parts work together.',
+    groups: [
+      { name: 'Language and domain', patterns: [
+        ['ubiquitous-language', 'Ubiquitous language', 'How to find the words of the domain and use them in the code.', 'One language with the experts', { 'Domain expert': 'domain-expert', 'Homonym': 'homonym' }],
+        ['subdomains', 'Subdomains and core domain', 'How to decide which part of the system deserves the best work.', 'Core, supporting, generic', { 'Core domain': 'core-domain', 'Supporting subdomain': 'supporting-subdomain', 'Generic subdomain': 'generic-subdomain' }],
+        ['distillation', 'Distillation', 'How to bring out the core domain, so that everybody can see it.', 'Where is our core?', { 'Domain vision statement': 'domain-vision-statement', 'Highlighted core': 'highlighted-core', 'Segregated core': 'segregated-core', 'Cohesive mechanism': 'cohesive-mechanism', 'Abstract core': 'abstract-core' }]
+      ] },
+      { name: 'Bounded contexts', patterns: [
+        ['bounded-contexts', 'Bounded contexts', 'How to choose a boundary, and three meanings of the word Unit.', 'Three meanings of Unit'],
+        ['context-ownership', 'Source of truth', 'How to give every fact one owner and let the others refer to it.', 'Who owns the truth?'],
+        ['schema-or-context', 'Schema or bounded context?', 'For people who know databases: why a group of tables is not a border of meaning.', '', { 'Database schema': 'db-schema' }]
+      ] },
+      { name: 'Context mapping', patterns: [
+        ['context-map', 'Context maps', 'How to draw who depends on whom, and who decides.', 'Drawing a context map', { 'Upstream and downstream': 'upstream-downstream', 'Contract': 'contract' }],
+        ['context-relationships', 'Context relationships', 'How the relationship of two teams changes what you can promise.', 'Relationships between teams', { 'Partnership': 'partnership', 'Shared kernel': 'shared-kernel', 'Customer/supplier': 'customer-supplier', 'Conformist': 'conformist', 'Open host service': 'open-host-service', 'Published language': 'published-language', 'Separate ways': 'separate-ways' }],
+        ['anti-corruption-layer', 'Anti-corruption layer', 'How to use another model without letting its words in.', 'A guard for your words']
+      ] },
+      { name: 'Discovery', patterns: [
+        ['event-storming', 'Event storming', 'How to discover a domain together with the people who know it.', '', { 'Hot spot': 'hot-spot', 'Policy': 'policy' }]
+      ] },
+      { name: 'The system as a whole', patterns: [
+        ['large-scale-structure', 'Large-scale structure', 'How a few simple rules can give a very large system a shape, and why you should wait with them.', 'Forty modules and no overview', { 'Responsibility layers': 'responsibility-layers', 'Knowledge level': 'knowledge-level', 'System metaphor': 'system-metaphor', 'Pluggable component framework': 'pluggable-component-framework', 'Evolving order': 'evolving-order' }]
+      ] }
+    ]
   },
   {
-    id: 'tactical', title: 'Tactical design in C#', nav: 'Tactics', subtitle: 'Level 2 \u00B7 A model that keeps its own rules', color: 'green',
-    blurb: 'Value objects, entities, aggregates and events: the building blocks of a model inside one boundary, in modern C#.',
-    groups: [{ name: 'Lessons', patterns: [
-      ['value-objects', 'Value objects', 'How to give a string or a decimal a meaning, a rule and a name.'],
-      ['entities', 'Entities and identity', 'How something can change completely and still be the same thing.'],
-      ['root-cause-case', 'The aggregate: a case that guards itself', 'How one object keeps the rules of a whole group, and how to test it.'],
-      ['aggregate-size', 'How big is an aggregate?', 'How to find the smallest boundary that still keeps the rules.'],
-      ['domain-events', 'Domain events', 'How a model announces what happened, without knowing who listens.'],
-      ['domain-services', 'Domain services', 'Where a rule goes when it belongs to no single object.'],
-      ['factories', 'Factories', 'How to create something that is valid from its first moment.'],
-      ['specifications', 'Specifications', 'How to name a condition and use it in more than one place.']
-    ] }]
+    id: 'tactical', title: 'Tactical design', nav: 'Tactical', subtitle: 'A model that keeps its own rules', color: 'green',
+    blurb: 'Value objects, entities, aggregates, events and repositories: the building blocks of a model inside one boundary, in modern C#.',
+    groups: [
+      { name: 'Building blocks', patterns: [
+        ['value-objects', 'Value objects', 'How to give a string or a decimal a meaning, a rule and a name.', '', { 'Immutable': 'immutable', 'Equality by value': 'value-equality', 'Primitive obsession': 'primitive-obsession' }],
+        ['entities', 'Entities', 'How something can change completely and still be the same thing.', 'What stays the same?', { 'Identity': 'identity', 'Life cycle': 'life-cycle' }]
+      ] },
+      { name: 'Aggregates', patterns: [
+        ['root-cause-case', 'Aggregates', 'How one object keeps the rules of a whole group, and how to test it.', 'A case that guards itself', { 'Command': 'command' }],
+        ['invariants', 'Invariants', 'How to find the rules that are always true, and keep them so.', 'The house with four doors', { 'Invariant': 'invariant', 'Precondition': 'precondition', 'Postcondition': 'postcondition', 'Design by Contract': 'design-by-contract' }],
+        ['aggregate-roots', 'Aggregate roots', 'Why a group of objects has one door, how to choose it, and how to keep the windows closed.', 'One door for the whole house', { 'Aggregate root': 'aggregate-root', 'Local identity': 'local-identity', 'Encapsulation': 'encapsulation' }],
+        ['aggregate-size', 'Aggregate boundaries', 'How to find the smallest boundary that still keeps the rules.', 'How big is an aggregate?', { 'Consistency boundary': 'consistency-boundary', 'Reference by identity': 'reference-by-id' }]
+      ] },
+      { name: 'Behavior', patterns: [
+        ['domain-events', 'Domain events', 'How a model announces what happened, without knowing who listens.', '', { 'Event handler': 'event-handler' }],
+        ['domain-services', 'Domain services', 'Where a rule goes when it belongs to no single object.', '', { 'Anemic model': 'anemic-model' }]
+      ] },
+      { name: 'Creating and finding', patterns: [
+        ['factories', 'Factories', 'How to create something that is valid from its first moment.', '', { 'Reconstitution': 'reconstitution' }],
+        ['repositories', 'Repositories', 'How to get whole aggregates and give them back, without a word about the database.', 'A shelf of whole cases', { 'Generic repository': 'generic-repository' }],
+        ['specifications', 'Specifications', 'How to name a condition and use it in more than one place.']
+      ] },
+      { name: 'Shaping the model', patterns: [
+        ['modules', 'Modules', 'How to divide a model into chapters that tell the story of the domain.', 'Folders that tell a story', { 'Module': 'module', 'High cohesion, low coupling': 'cohesion-coupling' }],
+        ['supple-design', 'Supple design', 'How to make a model easy to use correctly and pleasant to change.', 'Ask without fear', { 'Intention-revealing interface': 'intention-revealing-interface', 'Side-effect-free function': 'side-effect-free-function', 'Assertion': 'assertion', 'Closure of operations': 'closure-of-operations', 'Standalone class': 'standalone-class', 'Conceptual contours': 'conceptual-contours', 'Declarative design': 'declarative-design' }]
+      ] }
+    ]
   },
   {
-    id: 'application', title: 'From model to application', nav: 'App', subtitle: 'Level 3 \u00B7 Use cases, storage and tests', color: 'sky',
-    blurb: 'A model needs an application around it: use cases, a database that doesn\u2019t bend it, and tests that speak its language.',
-    groups: [{ name: 'Lessons', patterns: [
-      ['solution-structure', 'Projects and dependencies', 'How to keep the model free of frameworks, and let a test guard it.'],
-      ['application-services', 'Application services', 'How to run a use case without deciding business rules in it.'],
-      ['ef-core', 'EF Core without bending the model', 'How to store aggregates and value objects as they are.'],
-      ['concurrency', 'Two people, one case', 'How to notice that somebody else changed the same aggregate.'],
-      ['read-models', 'Read models', 'How to answer the questions of a screen without the domain model.'],
-      ['testing', 'Tests that speak the language', 'How to write tests that an expert can read.']
-    ] }]
-  },
-  {
-    id: 'contexts', title: 'Between contexts', nav: 'Bridge', subtitle: 'Level 4 \u00B7 Translation, messages and time', color: 'amber',
-    blurb: 'Models with different meanings still have to work together: contracts, reliable messages and long processes.',
-    groups: [{ name: 'Lessons', patterns: [
-      ['context-relationships', 'Relationships between teams', 'How upstream, downstream and partnership change what you can promise.'],
-      ['anti-corruption-layer', 'The anti-corruption layer', 'How to use another model without letting its words in.'],
-      ['integration-events', 'Integration events', 'How to tell another context what happened, in a contract that can last.'],
-      ['outbox', 'Outbox', 'How to save a change and its message, or neither.'],
-      ['inbox', 'Inbox', 'How to survive a message that arrives twice.'],
-      ['eventual-consistency', 'A moment of disagreement', 'How to decide what may be late, and for how long.'],
-      ['process-manager', 'Process managers', 'How to follow a process that takes hours and may go wrong.'],
-      ['contract-versions', 'Contracts that change', 'How to change a message while others still read the old one.']
-    ] }]
-  },
-  {
-    id: 'evolving', title: 'Evolving systems', nav: 'Evolve', subtitle: 'Level 5 \u00B7 From the system you have', color: 'rose',
-    blurb: 'Nobody starts from zero: how to bring a model into old code, and when to split a system.',
-    groups: [{ name: 'Lessons', patterns: [
-      ['legacy', 'DDD in old code', 'How to grow a model inside a system that has to keep running.'],
-      ['modular-monolith', 'The modular monolith', 'How to have boundaries without a network between them.'],
-      ['context-to-service', 'When a context becomes a service', 'How to decide with reasons, not with fashion.'],
-      ['stay-or-split', 'Stay or split?', 'One program or services: how to name the pain, try the cheapest answer and know the price.'],
-      ['event-sourcing', 'Event sourcing', 'How to store what happened instead of how things are.']
-    ] }]
+    id: 'technical', title: 'Technical design', nav: 'Technical', subtitle: 'The software around the model', color: 'sky',
+    blurb: 'A model needs a program around it: architecture, storage, tests, reliable messages, and a way to grow without breaking.',
+    groups: [
+      { name: 'Architecture', patterns: [
+        ['solution-structure', 'Layers, ports and adapters', 'How to keep the model free of frameworks, and let a test guard it.', 'Projects and dependencies', { 'Layered architecture': 'layered-architecture', 'Hexagonal architecture': 'hexagonal-architecture', 'Dependency inversion': 'dependency-inversion' }],
+        ['application-services', 'Application services', 'How to run a use case without deciding business rules in it.', '', { 'Use case': 'use-case' }]
+      ] },
+      { name: 'Persistence', patterns: [
+        ['ef-core', 'Persistence with EF Core', 'How to store aggregates and value objects as they are.', 'EF Core without bending the model', { 'Unit of work': 'unit-of-work' }],
+        ['concurrency', 'Optimistic concurrency', 'How to notice that somebody else changed the same aggregate.', 'Two people, one case', { 'Transaction': 'transaction', 'Lost update': 'lost-update' }],
+        ['read-models', 'CQRS and read models', 'How to answer the questions of a screen without the domain model.', '', { 'Projection': 'projection' }]
+      ] },
+      { name: 'Testing', patterns: [
+        ['testing', 'Testing the domain model', 'How to write tests that an expert can read.', 'Tests that speak the language', { 'Specification test': 'specification-test', 'Test double': 'test-double' }]
+      ] },
+      { name: 'Messages between contexts', patterns: [
+        ['integration-events', 'Integration events', 'How to tell another context what happened, in a contract that can last.'],
+        ['outbox', 'Outbox', 'How to save a change and its message, or neither.', '', { 'Dual write': 'dual-write', 'At least once': 'at-least-once' }],
+        ['inbox', 'Inbox', 'How to survive a message that arrives twice.', '', { 'Idempotent': 'idempotent' }],
+        ['contract-versions', 'Contract versioning', 'How to change a message while others still read the old one.', 'Contracts that change', { 'Tolerant reader': 'tolerant-reader', 'Upcaster': 'upcaster' }]
+      ] },
+      { name: 'Time and history', patterns: [
+        ['eventual-consistency', 'Eventual consistency', 'How to decide what may be late, and for how long.', 'A moment of disagreement', { 'Compensation': 'compensation' }],
+        ['process-manager', 'Process managers and sagas', 'How to follow a process that takes hours and may go wrong.', '', { 'Saga': 'saga', 'Choreography': 'choreography' }],
+        ['event-sourcing', 'Event sourcing', 'How to store what happened instead of how things are.', '', { 'Event stream': 'event-stream', 'Replay': 'replay' }]
+      ] },
+      { name: 'Evolving a system', patterns: [
+        ['legacy', 'DDD in legacy systems', 'How to grow a model inside a system that has to keep running.', 'DDD in old code', { 'Bubble context': 'bubble-context', 'Strangler fig': 'strangler-fig' }],
+        ['modular-monolith', 'Modular monolith', 'How to have boundaries without a network between them.', 'Two switches', { 'Big ball of mud': 'big-ball-of-mud' }],
+        ['context-to-service', 'Microservices', 'How to decide with reasons, not with fashion.', 'When a context becomes a service', { 'Deployment unit': 'deployment-unit' }],
+        ['stay-or-split', 'Monolith or microservices?', 'One program or services: how to name the pain, try the cheapest answer and know the price.', 'Stay or split?', { 'Monolith first': 'monolith-first' }]
+      ] }
+    ]
   },
   {
     id: 'labs', title: 'The C# projects', nav: 'Project', subtitle: 'NEXUS-1 and a bank, sprint by sprint', color: 'teal',
@@ -107,10 +141,43 @@ DDD.sections = [
 DDD.patterns = {};
 DDD.registerPattern = function (def) { DDD.patterns[def.id] = def; };
 
+/* Sections that the technical part replaced: links to them were shared, so they keep working (see parse() in app.js). */
+DDD.movedSections = { application: 'technical', contexts: 'technical', evolving: 'technical' };
+
+/* Lessons about patterns that DDD systems often use but that are not part of DDD as Eric Evans described it: where they come from. */
+DDD.companions = {
+  'event-storming': 'A workshop by Alberto Brandolini. It grew up in the DDD community, after the book of Eric Evans.',
+  concurrency: 'A pattern for databases in general. Martin Fowler\u2019s book on enterprise applications (2002) calls it Optimistic Offline Lock.',
+  'read-models': 'CQRS became known through Greg Young. It builds on Bertrand Meyer\u2019s separation of commands and queries.',
+  'integration-events': 'A pattern for messages between systems. What DDD adds is the question which words may cross the border.',
+  outbox: 'A pattern for reliable messages between systems. It is useful with or without DDD.',
+  inbox: 'A way to build the Idempotent Receiver of Hohpe and Woolf (Enterprise Integration Patterns, 2003).',
+  'contract-versions': 'A subject of every system that sends messages. DDD gives you a reason to keep the contract apart from the model.',
+  'eventual-consistency': 'An idea from distributed databases. DDD uses it between aggregates and between contexts.',
+  'process-manager': 'Sagas come from a database paper by Garcia-Molina and Salem (1987), the process manager from Hohpe and Woolf (2003). DDD systems use them to coordinate work between aggregates and contexts.',
+  'event-sourcing': 'Described by Martin Fowler in 2005 and spread in the DDD community by Greg Young. You can do DDD without it.',
+  'context-to-service': 'A style for running software, described by James Lewis and Martin Fowler in 2014. A bounded context can become a service, and it doesn\u2019t have to.'
+};
+
+/* Where some concepts of DDD itself have their roots. Shown under the title of the lesson. Years are checked against sources;
+   the table is in the overview of Why DDD ("Where the ideas come from"). */
+DDD.origins = {
+  'model-driven-design': 'Eric Evans, 2003. The idea that a program is a model of a part of the world is as old as Simula (1967).',
+  'scattered-rules': 'Martin Fowler described Domain Model and Transaction Script as patterns in 2002. Evans built his whole approach on the first one in 2003.',
+  'bounded-contexts': 'Eric Evans, 2003. This is one of the ideas that DDD really added.',
+  'value-objects': 'Fowler listed Value Object as a pattern in 2002. Evans made it a building block of the model in 2003.',
+  invariants: 'Older than DDD: Hoare\u2019s rules for data (1972) and Meyer\u2019s Design by Contract (from 1986). Evans uses them to draw the border of an aggregate.',
+  'domain-events': 'Not in Evans\u2019s book of 2003 as a pattern. He added it to his DDD Reference later.',
+  repositories: 'In Fowler\u2019s book of 2002 and in Evans\u2019s book of 2003. For Evans, there is one for each aggregate that needs it.',
+  modules: 'David Parnas asked in 1972 how to divide a program into modules. DDD adds that their names belong to the language of the domain.',
+  'supple-design': 'Evans, 2003. Assertions come from Design by Contract, and questions without side effects from Meyer\u2019s separation of commands and queries.',
+  'solution-structure': 'Evans describes a layered architecture. Ports and adapters come from Alistair Cockburn (2005).'
+};
+
 DDD.findCatalogEntry = function (id) {
   for (const s of DDD.sections)
     for (const g of s.groups)
       for (const p of g.patterns)
-        if (p[0] === id) return { section: s, group: g, id: p[0], name: p[1], intent: p[2] };
+        if (p[0] === id) return { section: s, group: g, id: p[0], name: p[1], intent: p[2], story: p[3] || '', terms: p[4] || {} };
   return null;
 };

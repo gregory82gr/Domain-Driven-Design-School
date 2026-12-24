@@ -1,4 +1,4 @@
-/* Practice steps: Process managers. The format is described in js/practice.js. */
+/* Practice steps: Process managers and sagas. The format is described in js/practice.js. */
 DDD.practice['process-manager'] = [
   {
     kind: 'sort', title: 'Policy or process?',

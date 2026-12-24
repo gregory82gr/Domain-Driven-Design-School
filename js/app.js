@@ -56,12 +56,15 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 
   /* ---------- sidebar ---------- */
-  // Every section and every group in it starts collapsed on load; what the reader opens stays open while they navigate.
+  // Every section starts collapsed on load; what the reader opens stays open while they navigate. Inside a section of lessons
+  // the chapters are plain headings, so that opening it shows all its concepts by name. Each project of the Labs opens on its own.
   const openSecs = new Set(), openGroups = new Set();
   const keepOpen = (details, set, key) => details.addEventListener('toggle', () => { if (details.open) set.add(key); else set.delete(key); });
   function renderSidebar(route) {
     sidebar.innerHTML = '';
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'),
+      h('a', { class: 'side-link home' + (route.view === 'concepts' ? ' active' : ''), href: '#/concepts' }, 'All DDD concepts'),
+      h('a', { class: 'side-link home' + (route.view === 'critical' ? ' active' : ''), href: '#/critical' }, 'DDD in critical systems'),
       h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'));
     for (const sec of DDD.sections) {
       const st = sectionStats(sec);
@@ -71,10 +74,13 @@
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
       if (hasTest(sec)) d.append(h('a', { class: 'side-link overview' + (route.view === 'test' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/test` }, 'Mixed test', testPassed(sec.id) ? h('span', { class: 'tick', 'aria-label': 'passed' }, '\u2713') : null));
       for (const g of sec.groups) {
-        const key = sec.id + '/' + g.name;
-        const box = h('details', { class: 'side-group', open: openGroups.has(key) });
-        keepOpen(box, openGroups, key);
-        box.append(h('summary', { class: g.patterns.some(([id]) => id === route.pattern) ? 'current' : '' }, h('span', null, g.name)));
+        const key = sec.id + '/' + g.name, current = g.patterns.some(([id]) => id === route.pattern) ? ' current' : '';
+        let box;
+        if (sec.id === 'labs') {
+          box = h('details', { class: 'side-group', open: openGroups.has(key) });
+          keepOpen(box, openGroups, key);
+          box.append(h('summary', { class: current.trim() }, h('span', null, g.name)));
+        } else box = h('div', { class: 'side-chapter', role: 'group', 'aria-label': g.name }, sec.groups.length > 1 ? h('div', { class: 'side-chapter-name' + current, 'aria-hidden': 'true' }, g.name) : null);
         for (const [id, name] of g.patterns) {
           if (available(id)) box.append(h('a', { class: 'side-link' + (route.pattern === id ? ' active' : ''), href: `#/${sec.id}/${id}` }, name, isDone(id) ? h('span', { class: 'tick', 'aria-label': 'completed' }, '\u2713') : null));
           else box.append(h('span', { class: 'side-link soon', title: 'Coming soon' }, name));
@@ -137,10 +143,16 @@
     if (parts[0] === 'help') return { view: 'help', anchor: parts[1] || null };
     if (parts[0] === 'about') return { view: 'about' };
     if (parts[0] === 'index') return { view: 'index' };
+    if (parts[0] === 'concepts') return { view: 'concepts' };
+    if (parts[0] === 'history') return { view: 'section', section: 'why', anchor: 'th-where-the-ideas-come-from' };
+    if (parts[0] === 'critical') return { view: 'critical' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
-    const sec = DDD.sections.find(s => s.id === parts[0]);
+    // A page may have moved to another section since a link to it was shared: its id decides, not the section in the link.
+    const secId = Object.hasOwn(DDD.movedSections, parts[0]) ? DDD.movedSections[parts[0]] : parts[0];
+    let sec = DDD.sections.find(s => s.id === secId);
     if (!sec) return { view: 'home' };
+    if (parts[1] && available(parts[1])) sec = DDD.findCatalogEntry(parts[1]).section;
     if (parts[1] === 'test' && hasTest(sec)) return { view: 'test', section: sec.id };
     if (!parts[1]) return { view: 'section', section: sec.id };
     if (!available(parts[1])) return { view: 'section', section: sec.id };
@@ -153,7 +165,7 @@
   function pageTitle(r) {
     const sec = DDD.sections.find(s => s.id === r.section);
     const name = r.view === 'pattern' ? `${DDD.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'test' ? `${sec.title} mixed test`
-      : { index: 'Index', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+      : { index: 'Index', concepts: 'All DDD concepts', critical: 'DDD in critical systems', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'DDD School';
   }
 
@@ -186,6 +198,9 @@
 
   function route() {
     const r = parse();
+    // An old link gets its new address, so that bookmarks and copied links are right from now on.
+    const [, first, rest] = location.hash.match(/^#\/([^/]+)(.*)$/) || [];
+    if (r.section && first !== r.section && first !== 'history') history.replaceState(null, '', `#/${r.section}${rest}`);
     const key = [r.view, r.section, r.pattern].join('/');
     const mine = ++visit;
     failed = false;
@@ -208,6 +223,8 @@
     else if (r.view === 'distinctions') viewDistinctions();
     else if (r.view === 'about') viewAbout();
     else if (r.view === 'index') DDD.search.viewIndex(main, { isDone });
+    else if (r.view === 'concepts') viewConcepts();
+    else if (r.view === 'critical') viewCritical();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DDD.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
@@ -245,7 +262,7 @@
   function viewHome() {
     const lastId = progress.last && DDD.patterns[progress.last] ? progress.last : null;
     const lessons = DDD.sections.filter(s => s.id !== 'labs').flatMap(s => groupIds(s.id)), labs = groupIds('labs');
-    const levels = DDD.sections.filter(x => x.id !== 'labs');
+    const parts = DDD.sections.filter(x => x.id !== 'labs');
     const allReady = DDD.sections.every(x => { const st = sectionStats(x); return st.steps === st.total; });
     main.append(
       h('section', { class: 'hero' },
@@ -253,27 +270,30 @@
         h('h1', null, 'Learn DDD by ', h('span', { class: 'grad' }, 'repairing a system that contradicts itself')),
         h('p', { class: 'lead' }, 'NEXUS-1 is a demonstrator of a power plant console. Two of its screens name two different causes for the same incident. You will find out why, give every word one meaning, and move the rules into C# code that can\u2019t be talked out of them.'),
         h('div', { class: 'hero-actions' },
-          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/two-truths' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
+          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/not-a-luxury' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
           h('a', { class: 'btn btn-lg', href: '#/why' }, 'OOD and DDD: what each is for'),
           h('a', { class: 'btn btn-lg', href: '#/distinctions' }, 'Fine distinctions'),
           h('a', { class: 'btn btn-lg', href: '#/labs' }, 'C# projects'),
           h('button', { type: 'button', class: 'btn btn-lg', 'data-install': '', 'aria-haspopup': 'dialog' }, '\u21E9 Install for offline use')),
-        h('p', { class: 'muted small hero-help' }, 'You need to read C#. You don\u2019t need to know DDD or anything about power plants. For levels 3 and 4 it helps if you have used EF Core once. New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), '.')),
+        h('p', { class: 'muted small hero-help' }, 'You need to read C#. You don\u2019t need to know DDD or anything about power plants. For technical design it helps if you have used EF Core once. New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), '.')),
       h('div', { class: 'card news-card c-cyan' },
         h('span', { class: 'pill news-pill' }, 'What is ready'),
         h('span', null, `${lessons.length} lessons and ${labs.length} project sprints.${allReady ? '' : ' The pages marked \u201CComing soon\u201D show the road ahead.'}`)),
       h('section', { class: 'paths', 'aria-label': 'Start here' },
         h('div', { class: 'panel path c-indigo' },
-          h('h2', null, 'Start here'), h('p', { class: 'muted' }, 'Follow the levels in order. Some lessons end with a button that takes you to the project, to use what you have learned. Each step opens the next page you haven\u2019t completed.'),
+          h('h2', null, 'Start here'), h('p', { class: 'muted' }, 'Follow the parts in order. Some lessons end with a button that takes you to the project, to use what you have learned. Each step opens the next page you haven\u2019t completed.'),
           h('ol', { class: 'path-steps' },
-            ...levels.map((s, i) => pathStep(i + 1, s.title, s.subtitle, s.id, groupIds(s.id))),
-            pathStep(levels.length + 1, 'The projects', 'Real .NET code with failing tests. NEXUS-1 goes with the lessons. The bank is for afterwards.', 'labs', labs)))),
-      h('h2', { class: 'group-title' }, 'The whole school'),
+            ...parts.map((s, i) => pathStep(i + 1, s.title, s.subtitle, s.id, groupIds(s.id))),
+            pathStep(parts.length + 1, 'The projects', 'Real .NET code with failing tests. NEXUS-1 goes with the lessons. The bank is for afterwards.', 'labs', labs)))),
+      h('h2', { class: 'group-title' }, 'The concepts of DDD'),
+      h('p', { class: 'muted' }, 'Go straight to the one you need. More terms, such as shared kernel or knowledge level, are on ', h('a', { href: '#/concepts' }, 'All DDD concepts'), '.'),
       h('section', { class: 'cards sections' }, ...DDD.sections.map(sec => {
         const st = sectionStats(sec);
-        return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
-          h('div', { class: 'sec-card-top' }, h('h2', null, sec.title), h('span', { class: 'pill' }, st.available ? `${st.available} ready` : 'Coming soon')),
+        const shown = sec.groups.map(g => [g.name, sec.id === 'labs' ? g.patterns.filter(([id]) => available(id) && DDD.patterns[id].kind === 'labproject') : g.patterns]).filter(([, ps]) => ps.length);
+        return h('div', { class: 'card sec-card c-' + sec.color },
+          h('div', { class: 'sec-card-top' }, h('h2', null, h('a', { href: `#/${sec.id}` }, sec.title)), h('span', { class: 'pill' }, st.available ? `${st.available} ready` : 'Coming soon')),
           h('p', null, sec.subtitle),
+          h('ul', { class: 'sec-card-list' }, ...shown.flatMap(([, ps]) => ps.map(([id, name]) => h('li', null, available(id) ? h('a', { href: `#/${sec.id}/${id}` }, name, isDone(id) ? h('span', { class: 'tick', 'aria-label': 'completed' }, ' \u2713') : null) : name)))),
           h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': st.total, 'aria-valuenow': st.done, 'aria-label': `${sec.title} progress` }, h('span', { style: `width:${(st.done / st.total) * 100}%` })),
           h('small', null, `${st.pages} completed`));
       })),
@@ -288,11 +308,46 @@
 
   const feature = (icon, title, text) => h('div', { class: 'feature' }, h('div', { class: 'feature-icon', 'aria-hidden': 'true' }, icon), h('h3', null, title), h('p', null, text));
 
+  /* Every established term of DDD, by part and chapter, with the lesson that explains it. */
+  function viewConcepts() {
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'All DDD concepts')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'All DDD concepts'),
+        h('p', { class: 'lead' }, 'The standard terms, by the part of design they belong to. A name in bold is a lesson. The words under it are explained in the glossary.'),
+        h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/technical' }, 'Where each one comes from'), '. The ideas of DDD itself have a ', h('a', { href: '#/history' }, 'history'), ' too.')),
+      ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
+        h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)), h('p', { class: 'muted' }, sec.subtitle),
+        h('div', { class: 'concept-grid' }, ...sec.groups.map(g => h('div', null, h('h3', null, g.name),
+          h('ul', null, ...g.patterns.map(([id, name]) => {
+            const terms = Object.entries(DDD.findCatalogEntry(id).terms);
+            return h('li', null, available(id) ? h('a', { class: 'concept-link', href: `#/${sec.id}/${id}` }, name) : h('span', { class: 'muted' }, name), DDD.companions[id] ? h('span', { class: 'pill companion' }, 'Companion') : null,
+              terms.length ? h('div', { class: 'concept-terms' }, ...terms.flatMap(([word, term], i) => [i ? ' \u00B7 ' : '', h('a', { href: '#/glossary/' + term }, word)])) : null);
+          }))))))));
+  }
+
+  /* The "In critical systems" boxes of all lessons on one page. */
+  function viewCritical() {
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'DDD in critical systems')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'DDD in critical systems'),
+        h('p', { class: 'lead' }, 'Nuclear plants, aircraft, satellites, banks: what each concept offers there, and where its limit is. Every lesson has such a box. Here they are together.')),
+      h('section', { class: 'panel prose critical' }, h('h2', null, 'Read this first'),
+        h('p', null, 'What you find here are reasoned arguments, not measured results. It is well documented that misunderstood requirements cause serious faults, and DDD works on exactly that. We found no study that measures if DDD makes a system safer.'),
+        h('p', null, 'DDD doesn\u2019t replace hazard analysis, standards such as DO-178C, or formal methods. It fits best in the software around a safety function. The studies are in the ', h('a', { href: '#/why' }, 'overview of Why DDD'), '.')),
+      ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
+        h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)),
+        ...sec.groups.flatMap(g => g.patterns).filter(([id]) => (DDD.patterns[id].lesson || {}).critical).map(([id, name]) => h('details', { class: 'crit-item' },
+          h('summary', null, name),
+          h('div', { class: 'prose', html: DDD.patterns[id].lesson.critical }),
+          h('p', null, h('a', { href: `#/${sec.id}/${id}` }, 'Open the lesson \u2192')))))));
+  }
+
   const badgeClass = p => 'badge-cat cat-' + p.category.toLowerCase().replace(/[^a-z]+/g, '-');
   function patternCard(p) {
     const done = isDone(p.id);
     return h('a', { class: 'card pat-card', href: `#/${p.section}/${p.id}` },
       h('span', { class: badgeClass(p) }, p.category),
+      DDD.companions[p.id] ? h('span', { class: 'pill companion' }, 'Companion') : null,
       h('h3', null, p.name, done ? h('span', { class: 'tick' }, ' \u2713') : null),
       h('p', null, p.tagline));
   }
@@ -364,7 +419,7 @@
   /* ---------- help & glossary ---------- */
   function jumpTo(anchor) {
     if (!anchor) { window.scrollTo(0, 0); return; }
-    const el = document.getElementById('h-' + anchor) || document.getElementById('g-' + anchor);
+    const el = document.getElementById('h-' + anchor) || document.getElementById('g-' + anchor) || document.getElementById(anchor);
     if (!el) return;
     if (el.tagName === 'DETAILS') el.open = true;
     requestAnimationFrame(() => {
@@ -379,7 +434,7 @@
     if (r.section === 'labs') return 'labs';
     if (r.view === 'test') return 'quiz';
     if (r.view === 'pattern') return { practice: 'practice', quiz: 'quiz' }[r.tab] || 'learn';
-    if (r.view === 'section') return 'organize';
+    if (r.view === 'section' || r.view === 'concepts' || r.view === 'critical') return 'organize';
     if (r.view === 'index') return 'search';
     if (r.view === 'glossary' || r.view === 'distinctions') return r.view;
     return 'start';
@@ -551,8 +606,11 @@
       h('header', { class: 'pattern-head' },
         h('span', { class: badgeClass(p) }, p.category),
         h('h1', null, p.name),
+        cat.story ? h('p', { class: 'story' }, cat.story) : null,
         h('p', { class: 'lead' }, p.tagline),
-        cat.intent.replace(/\.$/, '') === p.tagline.replace(/\.$/, '') ? null : h('p', { class: 'intent' }, h('b', null, p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : 'You will learn: '), cat.intent)),
+        cat.intent.replace(/\.$/, '') === p.tagline.replace(/\.$/, '') ? null : h('p', { class: 'intent' }, h('b', null, p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : 'You will learn: '), cat.intent),
+        DDD.companions[p.id] ? h('p', { class: 'origin small' }, h('span', { class: 'pill companion' }, 'Companion'), ' ', DDD.companions[p.id])
+          : DDD.origins[p.id] ? h('p', { class: 'origin small' }, h('b', null, 'Where it comes from: '), DDD.origins[p.id], ' ', h('a', { href: '#/history' }, 'The whole history')) : null),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },

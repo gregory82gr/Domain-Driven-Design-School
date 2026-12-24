@@ -49,11 +49,11 @@
 <li>Then tick the boxes in <b>Reflect</b>, honestly.</li>
 </ol>
 <div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Sprint</th><th>Lessons that help</th></tr></thead><tbody>
-<tr><td data-label="Sprint">1 and 2</td><td data-label="Lessons that help">up to <a href="#/tactical/aggregate-size">How big is an aggregate?</a></td></tr>
+<tr><td data-label="Sprint">1 and 2</td><td data-label="Lessons that help">up to <a href="#/tactical/aggregate-size">Aggregate boundaries</a></td></tr>
 <tr><td data-label="Sprint">3</td><td data-label="Lessons that help"><a href="#/tactical/domain-events">Domain events</a> and <a href="#/strategic/schema-or-context">Schema or bounded context?</a></td></tr>
-<tr><td data-label="Sprint">4</td><td data-label="Lessons that help"><a href="#/contexts/anti-corruption-layer">The anti-corruption layer</a></td></tr>
-<tr><td data-label="Sprint">5</td><td data-label="Lessons that help"><a href="#/application/concurrency">Two people, one case</a>, <a href="#/contexts/outbox">Outbox</a> and <a href="#/contexts/inbox">Inbox</a></td></tr>
-<tr><td data-label="Sprint">6</td><td data-label="Lessons that help"><a href="#/evolving/stay-or-split">Stay or split?</a></td></tr>
+<tr><td data-label="Sprint">4</td><td data-label="Lessons that help"><a href="#/strategic/anti-corruption-layer">Anti-corruption layer</a></td></tr>
+<tr><td data-label="Sprint">5</td><td data-label="Lessons that help"><a href="#/technical/concurrency">Optimistic concurrency</a>, <a href="#/technical/outbox">Outbox</a> and <a href="#/technical/inbox">Inbox</a></td></tr>
+<tr><td data-label="Sprint">6</td><td data-label="Lessons that help"><a href="#/technical/stay-or-split">Monolith or microservices?</a></td></tr>
 </tbody></table></div>`,
       shock: `<ul>
 <li>In sprint 2 you find out that “How much money do I have?” has two correct answers.</li>

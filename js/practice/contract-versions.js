@@ -1,4 +1,4 @@
-/* Practice steps: Contracts that change. The format is described in js/practice.js. */
+/* Practice steps: Contract versioning. The format is described in js/practice.js. */
 DDD.practice['contract-versions'] = [
   {
     kind: 'order', title: 'Move the bridge',

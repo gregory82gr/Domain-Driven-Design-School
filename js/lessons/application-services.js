@@ -45,7 +45,7 @@
   });
 
   DDD.registerPattern({
-    id: 'application-services', section: 'application', kind: 'lesson', category: 'Use cases', minutes: 15,
+    id: 'application-services', section: 'technical', kind: 'lesson', category: 'Architecture', minutes: 15,
     name: 'Application services',
     tagline: 'Load, ask, save, tell. The class that runs a use case should be almost boring, and that is a compliment.',
     lesson: {

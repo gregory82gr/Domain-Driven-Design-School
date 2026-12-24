@@ -1,4 +1,4 @@
-/* Practice steps: When not to use DDD. The format is described in js/practice.js. */
+/* Practice steps: When to use DDD. The format is described in js/practice.js. */
 DDD.practice['when-ddd'] = [
   {
     kind: 'sort', title: 'In the problem, or added by us?',

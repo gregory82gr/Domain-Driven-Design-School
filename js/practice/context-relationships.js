@@ -1,4 +1,4 @@
-/* Practice steps: Relationships between teams. The format is described in js/practice.js. */
+/* Practice steps: Context relationships. The format is described in js/practice.js. */
 DDD.practice['context-relationships'] = [
   {
     kind: 'sort', title: 'What would you do?',

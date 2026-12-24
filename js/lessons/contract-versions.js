@@ -1,4 +1,4 @@
-/* Lesson: Contracts that change. */
+/* Lesson: Contract versioning. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -43,8 +43,8 @@
   });
 
   DDD.registerPattern({
-    id: 'contract-versions', section: 'contexts', kind: 'lesson', category: 'Contracts', minutes: 15,
-    name: 'Contracts that change',
+    id: 'contract-versions', section: 'technical', kind: 'lesson', category: 'Messages between contexts', minutes: 15,
+    name: 'Contract versioning',
     tagline: 'A message is still being read when its sender has long moved on. Change it so that nobody falls over.',
     lesson: {
       why: `<p>“We just quickly rename a field.” All tests in Diagnostics are green. On Monday, the reports to the authority contain empty components, 40 old messages from the weekend are stuck, and the auditor can’t open the archive of last year any more.</p>
@@ -131,8 +131,7 @@ public static class CauseEstablishedReader
         'Expand, move, contract.',
         'Old messages are translated at the door.'
       ],
-      next: 'legacy',
-      sprint: 'nexus-8'
+      next: 'eventual-consistency',
     },
     quiz: [
       { q: 'Which change is the most dangerous?', options: ['A new optional field', 'Another order of the fields', 'The same field with a new meaning', 'A longer name for the program'], answer: 2, explain: 'Nothing crashes, and nobody notices. The deadlines are simply wrong.' },

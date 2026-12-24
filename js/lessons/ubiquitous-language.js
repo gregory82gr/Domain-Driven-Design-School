@@ -1,4 +1,4 @@
-/* Lesson: One language with the experts. */
+/* Lesson: Ubiquitous language. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -52,8 +52,8 @@
   });
 
   DDD.registerPattern({
-    id: 'ubiquitous-language', section: 'strategic', kind: 'lesson', category: 'Language', minutes: 20,
-    name: 'One language with the experts',
+    id: 'ubiquitous-language', section: 'strategic', kind: 'lesson', category: 'Language and domain', minutes: 20,
+    name: 'Ubiquitous language',
     tagline: 'Most misunderstandings are translations. Learn to hear the words of the domain and to use exactly those in your code.',
     lesson: {
       why: `<p>In NEXUS-1 an engineer rules out a cause, and the program deletes it. Nobody made a mistake that a test or a code review could find. The meaning was lost on the way, one friendly translation at a time.</p>

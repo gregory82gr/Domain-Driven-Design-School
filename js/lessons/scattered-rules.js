@@ -1,4 +1,4 @@
-/* Lesson: Rules with no home. */
+/* Lesson: Domain model. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -58,7 +58,7 @@
 
   DDD.registerPattern({
     id: 'scattered-rules', section: 'why', kind: 'lesson', category: 'Foundations', minutes: 15,
-    name: 'Rules with no home',
+    name: 'Domain model',
     tagline: 'One business rule, five copies, one change. Find out what a domain model really is and what it saves you.',
     lesson: {
       why: `<p>The experts of NEXUS-1 change one sentence: “evidence must come from <b>two</b> different signals”. The estimate is an hour. Three weeks later, some cases still close with one signal, and nobody can say why.</p>
@@ -151,14 +151,14 @@ public sealed class Investigation
         'A domain model is ideas together with their rules, not a set of tables.',
         'One place decides. Others may help, but they are not responsible.'
       ],
-      next: 'when-ddd'
+      next: 'three-designs'
     },
     quiz: [
       { q: 'Why is it so hard to find all the copies of a business rule?', options: ['Because C# has no search', 'Because they don’t look alike', 'Because they are always in the database', 'Because rules are kept secret'], answer: 1, explain: 'One copy is an if, another is SQL, a third uses a different field name. They share knowledge, not text.' },
       { q: 'Which of these is a business rule?', options: ['Retry when the database is busy', 'Show at most 200 rows', 'Store dates in UTC', 'Nobody rules out a cause without a reason'], answer: 3, explain: 'It would also be true in a plant that works with paper. The others come from our tools.' },
       { q: 'What makes a model more than data?', options: ['It contains the rules about the data', 'It has more classes', 'It is stored in its own database', 'It is drawn in UML'], answer: 0, explain: 'If the rules are somewhere else, the classes are only a form with fields.' },
       { q: 'The screen grays out the button when there is no evidence. Is that wrong?', options: ['Yes, a rule may never appear twice', 'No, and it makes the check in the model unnecessary', 'No, as long as the model decides', 'Yes, screens must not contain any if'], answer: 2, explain: 'It is a helpful check. If it is out of date, the user is surprised, but no wrong case is stored.' },
-      { q: 'When is a simple script for each request a good choice?', options: ['When the rules are few and rarely shared', 'When the system is critical', 'Never, it is an anti-pattern', 'When there are many teams'], answer: 0, explain: 'A model pays for itself when many use cases share many rules. The next lesson is about exactly this.' }
+      { q: 'When is a simple script for each request a good choice?', options: ['When the rules are few and rarely shared', 'When the system is critical', 'Never, it is an anti-pattern', 'When there are many teams'], answer: 0, explain: 'A model pays for itself when many use cases share many rules. The lesson When to use DDD is about exactly this.' }
     ]
   });
 })();

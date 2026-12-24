@@ -45,7 +45,7 @@
   });
 
   DDD.registerPattern({
-    id: 'specifications', section: 'tactical', kind: 'lesson', category: 'Behavior', minutes: 15,
+    id: 'specifications', section: 'tactical', kind: 'lesson', category: 'Creating and finding', minutes: 15,
     name: 'Specifications',
     tagline: 'A condition with a name can be discussed, tested, combined and used in more than one place. But not every if deserves one.',
     lesson: {
@@ -154,7 +154,7 @@ public static class Usage
         'Searching needs an expression that EF Core can translate.',
         'A specification asks. An invariant forbids.'
       ],
-      next: 'solution-structure',
+      next: 'modules',
       sprint: 'nexus-4'
     },
     quiz: [

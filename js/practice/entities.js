@@ -1,4 +1,4 @@
-/* Practice steps: Entities and identity. The format is described in js/practice.js. */
+/* Practice steps: Entities. The format is described in js/practice.js. */
 DDD.practice.entities = [
   {
     kind: 'sort', title: 'Do we follow it?',

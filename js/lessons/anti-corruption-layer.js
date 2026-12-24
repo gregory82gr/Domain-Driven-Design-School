@@ -1,4 +1,4 @@
-/* Lesson: The anti-corruption layer. */
+/* Lesson: Anti-corruption layer. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -66,13 +66,13 @@
   };
 
   DDD.registerPattern({
-    id: 'anti-corruption-layer', section: 'contexts', kind: 'lesson', category: 'Translation', minutes: 20,
-    name: 'The anti-corruption layer',
+    id: 'anti-corruption-layer', section: 'strategic', kind: 'lesson', category: 'Context mapping', minutes: 20,
+    name: 'Anti-corruption layer',
     tagline: 'Use the old system, but don’t let its words, codes and tricks move in with you.',
     lesson: {
       why: `<p>The alarm system in the plant is from 1997. It works, and nobody will replace it soon. In its export, <code>PRIO = 7</code> means that a sensor is being repaired, because at that time no other field was free. Within two years, <code>if (prio == 7)</code> is written in 23 places of <b>your</b> new system. A new engineer asks: “What is priority seven?” And somebody explains it to them as if it were physics.</p>
 <p>Foreign words are polite guests. They come alone, and they stay forever.</p>`,
-      before: ['context-relationships', 'value-objects'],
+      before: ['context-relationships'],
       concepts: [
         {
           title: 'How words move in',
@@ -111,7 +111,7 @@
           title: 'Where does it live?',
           picture: '<p>You put up the mosquito net on your own window, and not on the mosquito.</p>',
           see: { figure: fig },
-          name: `<p>The layer belongs to the <b>downstream</b> team, in its infrastructure. The model defines what it wants to get (a port), and the layer fulfills it. In sprint 7, <code>ComplianceInbox</code> is a very small layer: “cause established” becomes a “reported cause”.</p>`
+          name: `<p>The layer belongs to the <b>downstream</b> team, in its infrastructure. The model defines what it wants to get (an interface, also called a port), and the layer fulfills it. In sprint 7 of the project, <code>ComplianceInbox</code> is a very small layer: “cause established” becomes a “reported cause”.</p>`
         }
       ],
       critical: `<p>In September 1999, NASA lost the Mars Climate Orbiter. A file contained impulse in pound-force seconds, and the reading software <a href="https://www.dcs.gla.ac.uk/~johnson/Mars/MCO_report.pdf" target="_blank" rel="noopener">assumed newton-seconds</a>. A layer whose types carry units and whose door asks for the unit makes such an assumption <b>visible</b>. It becomes one line that somebody can read and test.</p>
@@ -169,7 +169,7 @@ public sealed class OldAlarmTranslator(IReadOnlyDictionary<string, string> tagNa
         'Never invent a value. Refuse it or name the gap.',
         'The layer belongs to the team that it protects.'
       ],
-      next: 'integration-events'
+      next: 'event-storming'
     },
     quiz: [
       { q: 'What does an anti-corruption layer protect?', options: ['The network against attacks', 'Your model against foreign meanings', 'The old system against changes', 'The database against wrong SQL'], answer: 1, explain: 'It translates, so that your model keeps its own words.' },

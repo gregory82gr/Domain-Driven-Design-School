@@ -143,6 +143,9 @@ h1, h2, h3 { line-height: 1.2; }
 .side-sec .side-group > summary:hover { background: var(--bg-soft); }
 .side-sec .side-group > summary.current { color: var(--accent); }
 .side-group > .side-link { margin-left: 14px; }
+.side-chapter-name { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 10px 3px; }
+.side-chapter-name.current { color: var(--accent); }
+.side-chapter > .side-link { margin-left: 8px; }
 .tick { color: var(--ok); font-weight: 800; }
 .scrim { display: none; }
 
@@ -201,6 +204,23 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .sec-card p { color: var(--muted); margin: 8px 0 14px; }
 .sec-card-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .sec-card small { color: var(--muted); }
+.sec-card h2 a { color: inherit; text-decoration: none; }
+.sec-card h2 a:hover { text-decoration: underline; }
+.sec-card { display: flex; flex-direction: column; }
+.sec-card .meter { margin-top: auto; }
+.sec-card-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.sec-card-list a { display: block; padding: 4px 0; text-decoration: none; }
+.sec-card-list a:hover { text-decoration: underline; }
+/* A pattern that DDD borrows, and the page with all concepts */
+.pill.companion { background: var(--bg-soft); color: var(--muted); font-size: .7rem; }
+.pattern-head .story { margin: -4px 0 8px; color: var(--muted); font-style: italic; }
+.concept-grid { display: grid; gap: 4px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.concept-grid h3 { margin: 14px 0 4px; font-size: .95rem; color: var(--muted); }
+.concept-grid ul { list-style: none; margin: 0; padding: 0; }
+.concept-grid li { padding: 6px 0; }
+.concept-link { font-weight: 700; margin-right: 8px; }
+.concept-terms { font-size: .86rem; line-height: 1.6; }
+.concept-terms a { color: var(--muted); }
 .c-rose { --sec: #e11d48; } .c-indigo { --sec: #6366f1; } .c-teal { --sec: #14b8a6; } .c-amber { --sec: #f59e0b; } .c-sky { --sec: #0ea5e9; }
 .pill { font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--bg-soft); color: var(--muted); white-space: nowrap; }
 .meter { height: 8px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; margin-bottom: 6px; }
@@ -966,6 +986,10 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .word-btn.yes { border-style: solid; font-weight: 700; }
 .word-btn.no { text-decoration: line-through; opacity: .75; }
 .wrap-btn { white-space: normal; text-align: left; }
+.mq-card, .mq-card * { overflow-wrap: anywhere; }
 
 label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0; }
 .stage pre.code { min-height: 0; margin: 10px 0; padding: 12px; }
+.crit-item { border-top: 1px solid var(--line, #d5d9e2); }
+.crit-item > summary { padding: .65rem 0; font-weight: 600; cursor: pointer; }
+.panel.concepts + .panel.concepts, .critical + .panel.concepts { margin-top: 16px; }

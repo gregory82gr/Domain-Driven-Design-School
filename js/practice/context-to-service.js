@@ -1,4 +1,4 @@
-/* Practice steps: When a context becomes a service. The format is described in js/practice.js. */
+/* Practice steps: Microservices. The format is described in js/practice.js. */
 DDD.practice['context-to-service'] = [
   {
     kind: 'sort', title: 'Meaning, interface or delivery?',
