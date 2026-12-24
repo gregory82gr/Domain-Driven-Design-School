@@ -8,6 +8,8 @@ One small .NET 10 project that you improve in sprints. The instructions, with di
 | [2: Values that mean something](01-nexus/sprint-2-value-objects) | strings, decimals, pairs of dates | `SignalTag`, `ConfidenceScore`, `TimeWindow`, `Evidence` |
 | [3: A case that guards itself](01-nexus/sprint-3-aggregate) | rules that live in the callers | the aggregate `RootCauseCase` |
 | [4: Alarm floods and domain events](01-nexus/sprint-4-domain-events) | a desk that writes all the news itself | the aggregate `AlarmFlood`, domain events and listeners |
+| [5: A database that doesn't bend the model](01-nexus/sprint-5-database) | cases that die with the program | EF Core in a project of its own, and a version that notices collisions |
+| [6: Separate contexts](01-nexus/sprint-6-separate-contexts) | one project for everything | three contexts, a small kernel, and a test that guards the map |
 
 ## How a sprint works
 

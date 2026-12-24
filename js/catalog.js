@@ -49,7 +49,7 @@ DDD.sections = [
       ['ef-core', 'EF Core without bending the model', 'How to store aggregates and value objects as they are.'],
       ['concurrency', 'Two people, one case', 'How to notice that somebody else changed the same aggregate.'],
       ['read-models', 'Read models', 'How to answer the questions of a screen without the domain model.'],
-      ['testing', 'Tests in the language of the domain', 'How to write tests that an expert can read.']
+      ['testing', 'Tests that speak the language', 'How to write tests that an expert can read.']
     ] }]
   },
   {
