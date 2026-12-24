@@ -4,7 +4,7 @@ An offline-ready web app that teaches **Domain-Driven Design in C#** with one ex
 
 **Open it:** https://gregory82gr.github.io/Domain-Driven-Design-School/
 
-36 lessons in six levels and a C# project in eight sprints.
+37 lessons in six levels and a C# project in eight sprints.
 
 | Part | What you get |
 | --- | --- |

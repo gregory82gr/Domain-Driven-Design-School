@@ -141,7 +141,7 @@ public sealed record SplitDecision(string Context, string WhatWeCanDoAfterwards,
         'First the data, then the messages, then the program.',
         'Being able to separate is valuable, even if you never do it.'
       ],
-      next: 'event-sourcing'
+      next: 'stay-or-split'
     },
     quiz: [
       { q: 'Which reason speaks for a service of its own?', options: ['The code is untidy', 'Another team has to release on its own', 'It is a bounded context', 'The current program is five years old'], answer: 1, explain: 'It names something that you can’t do today. The others can be solved without a network.' },
