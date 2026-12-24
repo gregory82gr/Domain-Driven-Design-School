@@ -2,6 +2,14 @@
    A stub stands in for a page until js/loader.js has loaded the file that registers the real one. */
 DDD.pageFiles = {
   "two-truths": {"section":"why","src":"lessons/two-truths","practice":true},
+  "scattered-rules": {"section":"why","src":"lessons/scattered-rules","practice":true},
+  "when-ddd": {"section":"why","src":"lessons/when-ddd","practice":true},
+  "ubiquitous-language": {"section":"strategic","src":"lessons/ubiquitous-language","practice":true},
+  "subdomains": {"section":"strategic","src":"lessons/subdomains","practice":true},
+  "bounded-contexts": {"section":"strategic","src":"lessons/bounded-contexts","practice":true},
+  "context-map": {"section":"strategic","src":"lessons/context-map","practice":true},
+  "event-storming": {"section":"strategic","src":"lessons/event-storming","practice":true},
+  "context-ownership": {"section":"strategic","src":"lessons/context-ownership","practice":true},
   "value-objects": {"section":"tactical","src":"lessons/value-objects","practice":true},
   "root-cause-case": {"section":"tactical","src":"lessons/root-cause-case","practice":true},
   "lab-nexus": {"section":"labs","src":"labs/nexus"},
@@ -11,6 +19,14 @@ DDD.pageFiles = {
 };
 [
   {"id":"two-truths","section":"why","kind":"lesson","name":"One incident, two truths","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},
+  {"id":"scattered-rules","section":"why","kind":"lesson","name":"Rules with no home","category":"Foundations","tagline":"One business rule, five copies, one change. Find out what a domain model really is and what it saves you.","quizCount":5,"stub":true},
+  {"id":"when-ddd","section":"why","kind":"lesson","name":"When not to use DDD","category":"Foundations","tagline":"DDD has a price. Learn to recognize software that is better served by something simpler, before you pay it.","quizCount":5,"stub":true},
+  {"id":"ubiquitous-language","section":"strategic","kind":"lesson","name":"One language with the experts","category":"Language","tagline":"Most misunderstandings are translations. Learn to hear the words of the domain and to use exactly those in your code.","quizCount":5,"stub":true},
+  {"id":"subdomains","section":"strategic","kind":"lesson","name":"Core, supporting, generic","category":"Priorities","tagline":"You can’t do everything equally well. Decide where your best work goes, and be proud of what you don’t build.","quizCount":5,"stub":true},
+  {"id":"bounded-contexts","section":"strategic","kind":"lesson","name":"Three meanings of Unit","category":"Borders","tagline":"One word, three teams, one bloated class. Find the border between meanings and draw it in C#.","quizCount":5,"stub":true},
+  {"id":"context-map","section":"strategic","kind":"lesson","name":"Drawing a context map","category":"Borders","tagline":"The contexts are clear. Now show how they depend on each other, and who feels a change, on a single page.","quizCount":5,"stub":true},
+  {"id":"event-storming","section":"strategic","kind":"lesson","name":"Event storming","category":"Discovery","tagline":"A wall, sticky notes and the right people. Find the story, the gaps and the borders of a domain in one afternoon.","quizCount":5,"stub":true},
+  {"id":"context-ownership","section":"strategic","kind":"lesson","name":"Who owns the truth?","category":"Borders","tagline":"If two places may change the same fact, nobody is responsible for it. Give each fact one owner, and everybody else a safe way to read it.","quizCount":5,"stub":true},
   {"id":"value-objects","section":"tactical","kind":"lesson","name":"Value objects","category":"Building blocks","tagline":"Give a string or a decimal a meaning, a rule and a name, and a whole family of bugs disappears.","quizCount":6,"stub":true},
   {"id":"root-cause-case","section":"tactical","kind":"lesson","name":"The aggregate: a case that guards itself","category":"Building blocks","tagline":"Put the rules of an investigation into the case itself, and try to break them in the Aggregate lab.","quizCount":6,"stub":true},
   {"id":"lab-nexus","section":"labs","kind":"labproject","name":"NEXUS-1: the project","category":"Project","tagline":"Turn a static class that anybody can change into a model that guards itself.","quizCount":0,"stub":true},

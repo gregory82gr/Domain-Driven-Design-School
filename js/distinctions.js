@@ -15,7 +15,7 @@ DDD.distinctionGroups = [
 DDD.distinctions = [
   /* ---------- the big picture ---------- */
   {
-    id: 'ood-ddd', cat: 'big', a: 'Object-oriented design', b: 'Domain-Driven Design', pages: [],
+    id: 'ood-ddd', cat: 'big', a: 'Object-oriented design', b: 'Domain-Driven Design', pages: ['scattered-rules'],
     ask: 'Is the question about the shape of the code, or about what the business means?',
     isA: 'Decides how to divide code into objects: who does what, who knows whom, what is hidden.',
     isB: 'Decides what the software has to say about the business: which words, which rules, and where each meaning holds.',
@@ -26,7 +26,7 @@ DDD.distinctions = [
       ['\u201CWhich facts must be right together at the moment we save?\u201D', 'isB', 'It is a question about the business. The answer becomes the boundary of an aggregate.']]
   },
   {
-    id: 'domain-model', cat: 'big', a: 'Domain', b: 'Domain model', pages: ['two-truths'],
+    id: 'domain-model', cat: 'big', a: 'Domain', b: 'Domain model', pages: ['two-truths', 'scattered-rules'],
     ask: 'Would it still exist if you switched off all the computers?',
     isA: 'The part of the world that the software is about: units, signals, alarms and the people who investigate them.',
     isB: 'A chosen simplification of the domain, good enough to solve one problem. It lives in heads, conversations and code.',
@@ -37,7 +37,7 @@ DDD.distinctions = [
       ['The habits of an experienced operator', 'isA', 'They belong to the world. We may choose to model some of them.']]
   },
   {
-    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: [],
+    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: ['when-ddd'],
     ask: 'Does it draw a border, or does it build something inside one?',
     isA: 'Finds the parts of the business, where each meaning holds, and how the parts work together.',
     isB: 'Builds the model inside one boundary, with value objects, entities, aggregates and events.',
@@ -47,9 +47,20 @@ DDD.distinctions = [
       ['\u201CA confidence score should be a value object.\u201D', 'isB', 'It is a building block inside one model.'],
       ['\u201CWe buy the login system. We build the diagnosis ourselves.\u201D', 'isA', 'It decides where the effort goes.']]
   },
+  {
+    id: 'essential-accidental', cat: 'big', a: 'Essential complexity', b: 'Accidental complexity', pages: ['when-ddd'],
+    ask: 'Would it still be there with perfect tools?',
+    isA: 'It is in the problem: rules, exceptions, contradictions between people.',
+    isB: 'We added it: tools, layers, habits, detours.',
+    cost: 'DDD puts the first kind in order. Used where there is none, it becomes the second kind.',
+    cases: [
+      ['Two regulations count an incident differently', 'isA', 'No tool can make it disappear.'],
+      ['Four mapping classes for one form with three fields', 'isB', 'Nobody in the business asked for them.'],
+      ['A verdict needs a signature, except in an exercise', 'isA', 'An exception that comes from the domain.']]
+  },
   /* ---------- boundaries ---------- */
   {
-    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['two-truths'],
+    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['two-truths', 'subdomains', 'bounded-contexts'],
     ask: 'Do we find it in the business, or do we decide it in the software?',
     isA: 'A part of the business problem, such as diagnosing faults. It was there before the software.',
     isB: 'A boundary that we draw in the solution. Inside it, every word has one meaning.',
@@ -60,7 +71,7 @@ DDD.distinctions = [
       ['An old program in which alarms, causes and reports share one model', 'isB', 'It is one (too large) context that covers several subdomains.']]
   },
   {
-    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths'],
+    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths', 'bounded-contexts'],
     ask: 'Is it a border of meaning, or a unit that you deploy?',
     isA: 'A border of meaning and ownership. It can be a project inside one program.',
     isB: 'A program that is deployed and runs on its own, and talks to others over a network.',
@@ -71,7 +82,7 @@ DDD.distinctions = [
       ['\u201CHere <em>unit</em> means a reactor unit, there a unit of measurement.\u201D', 'isA', 'One word with two meanings is the clearest sign of a border.']]
   },
   {
-    id: 'language-glossary', cat: 'boundary', a: 'Ubiquitous language', b: 'Company glossary', pages: ['two-truths'],
+    id: 'language-glossary', cat: 'boundary', a: 'Ubiquitous language', b: 'Company glossary', pages: ['two-truths', 'ubiquitous-language'],
     ask: 'Does the word hold inside one context, or is it supposed to hold everywhere?',
     isA: 'The words that experts and developers share inside one bounded context, in talk, tests and code.',
     isB: 'One list of definitions for the whole organization, usually in a document.',
@@ -82,7 +93,7 @@ DDD.distinctions = [
       ['A test named <code>A_case_cannot_close_without_evidence</code>', 'isA', 'An expert can read it and say if it is true.']]
   },
   {
-    id: 'contradiction-context', cat: 'boundary', a: 'A contradiction', b: 'Two meanings', pages: ['two-truths'],
+    id: 'contradiction-context', cat: 'boundary', a: 'A contradiction', b: 'Two meanings', pages: ['two-truths', 'bounded-contexts'],
     ask: 'Are these two answers to one question, or answers to two questions?',
     isA: 'Two answers to the same question. At least one of them is wrong, and somebody has to find out which.',
     isB: 'Two questions that happen to use the same word. Both answers can be right, each in its own context.',
@@ -91,6 +102,50 @@ DDD.distinctions = [
       ['Two screens show a different start time for the same reactor trip', 'isA', 'A trip starts once. One of the clocks or one of the records is wrong.'],
       ['The most damaged part is the bearing. The part that started it is the valve.', 'isB', 'Damage and origin are two questions. Both answers can be true.'],
       ['Two reports about the <b>origin</b> of one fault: the valve, and the bearing', 'isA', 'It is the same question, so an engineer has to decide.']]
+  },
+  {
+    id: 'core-critical', cat: 'boundary', a: 'Core', b: 'Critical', pages: ['subdomains'],
+    ask: 'Are we asking where we want to be special, or what happens if it fails?',
+    isA: 'Here the organization wants to be better than others.',
+    isB: 'A failure here has serious consequences.',
+    cost: '\u201CIt is critical, so it is core, so we build it ourselves\u201D is how homemade login systems are born.',
+    cases: [
+      ['The login of a hospital', 'isB', 'Nobody chooses a hospital for its login, but a hole in it opens everything.'],
+      ['The new way to find the origin of an alarm flood', 'isA', 'It is the reason why NEXUS-1 exists. Engineers check every result.'],
+      ['\u201CWho is hurt if this number is wrong?\u201D', 'isB', 'A question of the hazard analysis, not of the business strategy.']]
+  },
+  {
+    id: 'synonym-homonym', cat: 'boundary', a: 'Two words, one thing', b: 'One word, two things', pages: ['ubiquitous-language', 'bounded-contexts'],
+    ask: 'If you swap the words, does the meaning change?',
+    isA: 'Synonyms. Choose one word together and use it everywhere.',
+    isB: 'A homonym. Don\u2019t look for a compromise. Draw a border.',
+    cost: 'The cures are opposite. A border between synonyms doubles the code, and one class for a homonym mixes two ideas.',
+    cases: [
+      ['\u201CRule out\u201D and \u201Creject\u201D, said about the same step', 'isA', 'Same step, same result.'],
+      ['A \u201Cunit\u201D that can be shut down, and a \u201Cunit\u201D such as °C', 'isB', 'They share only the letters.'],
+      ['\u201CClose\u201D for an alarm, and \u201Cclose\u201D for a case', 'isB', 'One means that the value is normal, the other that somebody signed.']]
+  },
+  {
+    id: 'influence-dataflow', cat: 'boundary', a: 'Upstream', b: 'Sender of the data', pages: ['context-map'],
+    ask: 'Who has to follow when the other one changes its model?',
+    isA: 'Its decisions influence the other context.',
+    isB: 'It hands over the data, and says nothing about who decides.',
+    cost: 'If you follow the data, you ask the wrong team for permission.',
+    cases: [
+      ['The authority prescribes the form of a report that we send', 'isA', 'It receives the data and is upstream all the same.'],
+      ['NEXUS-1 sends a text message through a provider', 'isB', 'We send. The provider decides about the interface.'],
+      ['Instrumentation names the signals that Alarms uses', 'isA', 'A new name there means work here.']]
+  },
+  {
+    id: 'owner-copy', cat: 'boundary', a: 'Source of truth', b: 'Copy', pages: ['context-ownership'],
+    ask: 'May this place change the fact?',
+    isA: 'The one context whose rules decide the fact.',
+    isB: 'A photo of the fact, with a source and a time. It is replaced and never edited.',
+    cost: 'If somebody edits a copy, there are two truths, and later nobody can say which one was signed.',
+    cases: [
+      ['The verdict in the case, with a signature', 'isA', 'It came into being here.'],
+      ['\u201CFV-104, as of 14:20\u201D in the report of Compliance', 'isB', 'The time says that it is a photo.'],
+      ['\u201CThis must be reported within 30 days\u201D, decided by Compliance', 'isA', 'It is a conclusion of its own rules, so Compliance owns it.']]
   },
   /* ---------- building blocks ---------- */
   {
@@ -171,7 +226,7 @@ DDD.distinctions = [
       ['<code>if (evidence.Count == 0) return Error(...)</code> in a web controller', 'isA', 'This one is a rule of the domain in the wrong place. Here it doesn\u2019t even need a service: it belongs in the aggregate.']]
   },
   {
-    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['root-cause-case'],
+    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['root-cause-case', 'scattered-rules'],
     ask: 'Do you <em>ask</em> the object to do something, or do you <em>set</em> its data from outside?',
     isA: 'Objects with the data and the rules together. Methods have the names of business actions.',
     isB: 'Classes with only get and set. The rules live in services around them.',
@@ -215,9 +270,20 @@ DDD.distinctions = [
       ['Close a case that has no evidence yet', 'isB', 'Tomorrow, with evidence, the same request is fine.'],
       ['Reject a hypothesis without giving a reason', 'isB', 'It is a rule of the investigation: a refusal without a reason can\u2019t be audited.']]
   },
+  {
+    id: 'business-technical', cat: 'rules', a: 'Business rule', b: 'Technical rule', pages: ['scattered-rules'],
+    ask: 'Would the rule exist in a plant that works with paper?',
+    isA: 'An expert can explain it, and may change it.',
+    isB: 'It comes from our tools, and developers may change it.',
+    cost: 'If both stand in the same method, a change of the database can break a rule of the business, and nobody notices.',
+    cases: [
+      ['\u201CRetry three times when the network fails\u201D', 'isB', 'On paper there is no network.'],
+      ['\u201CNo cause is ruled out without a reason\u201D', 'isA', 'The auditor wants the reason, with or without a computer.'],
+      ['\u201CA text has at most 80 characters\u201D, because the column is that long', 'isB', 'Ask first. If an expert gave the limit, it would be a business rule.']]
+  },
   /* ---------- things that happen ---------- */
   {
-    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case'],
+    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming'],
     ask: 'Can somebody still say no?',
     isA: 'A request, in the imperative: <code>CloseCase</code>. It can be refused.',
     isB: 'A fact, in the past tense: <code>CaseClosed</code>. It can\u2019t be refused, only reacted to.',
@@ -248,6 +314,28 @@ DDD.distinctions = [
       ['\u201C17:20:14 engineer-2210 closed RCA-1: FV-104\u201D', 'isB', 'It is written for a person who checks.'],
       ['<code>CaseClosed</code>, after which a compliance review starts', 'isA', 'Something else happens because of it.'],
       ['A refused attempt that a security officer wants to see', 'isB', 'Nothing changed in the domain, but somebody wants a record.']]
+  },
+  {
+    id: 'storming-sourcing', cat: 'happens', a: 'Event storming', b: 'Event sourcing', pages: ['event-storming'],
+    ask: 'Is it something that people do, or a way to store data?',
+    isA: 'A workshop: people put events on a wall to understand a domain.',
+    isB: 'A way to store data: the events are saved, and the state is calculated from them.',
+    cost: 'Teams avoid a useful workshop because they fear a difficult database, or choose the database because the workshop went well.',
+    cases: [
+      ['Ten people, a long wall, orange notes', 'isA', 'Nothing is stored except a photo.'],
+      ['The balance is calculated from all deposits and withdrawals', 'isB', 'The events are the data.'],
+      ['\u201CWe found a gap: nobody knows what happens without a verdict.\u201D', 'isA', 'Finding gaps is what the wall is for.']]
+  },
+  {
+    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming'],
+    ask: 'Is it a reaction after something happened, or a condition that always holds?',
+    isA: '\u201CWhenever this happens, do that.\u201D The next step may come a little later.',
+    isB: '\u201CThis is never otherwise.\u201D It is true in every saved state.',
+    cost: 'If you treat a reaction as an invariant, you squeeze two aggregates into one transaction for no reason.',
+    cases: [
+      ['Whenever a case is closed, the deadline for the report starts', 'isA', 'The case is already closed and stays closed, even if the deadline comes a second later.'],
+      ['A closed case has a verdict', 'isB', 'There is no moment in which it may be different.'],
+      ['Whenever ten alarms come in ten minutes, a flood is declared', 'isA', 'A reaction to events.']]
   },
   /* ---------- NEXUS-1 ---------- */
   {

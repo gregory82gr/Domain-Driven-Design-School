@@ -20,8 +20,8 @@ DDD.sections = [
     groups: [{ name: 'Lessons', patterns: [
       ['ubiquitous-language', 'One language with the experts', 'How to find the words of the domain and use them in the code.'],
       ['subdomains', 'Core, supporting, generic', 'How to decide which part of the system deserves the best work.'],
-      ['bounded-contexts', 'Bounded contexts in depth', 'How to choose a boundary, and three meanings of the word Unit.'],
-      ['context-map', 'The context map', 'How to draw who depends on whom, and who decides.'],
+      ['bounded-contexts', 'Three meanings of Unit', 'How to choose a boundary, and three meanings of the word Unit.'],
+      ['context-map', 'Drawing a context map', 'How to draw who depends on whom, and who decides.'],
       ['event-storming', 'Event storming', 'How to discover a domain together with the people who know it.'],
       ['context-ownership', 'Who owns the truth?', 'How to give every fact one owner and let the others refer to it.']
     ] }]

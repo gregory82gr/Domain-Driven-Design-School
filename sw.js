@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v0.1.0';
+const VERSION = 'v0.2.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -23,15 +23,31 @@ const ASSETS = [
   './js/labs/nexus.js',
   './js/labs/overview.js',
   './js/lesson.js',
+  './js/lessons/bounded-contexts.js',
+  './js/lessons/context-map.js',
+  './js/lessons/context-ownership.js',
+  './js/lessons/event-storming.js',
   './js/lessons/root-cause-case.js',
+  './js/lessons/scattered-rules.js',
+  './js/lessons/subdomains.js',
   './js/lessons/two-truths.js',
+  './js/lessons/ubiquitous-language.js',
   './js/lessons/value-objects.js',
+  './js/lessons/when-ddd.js',
   './js/loader.js',
   './js/pages.js',
   './js/practice.js',
+  './js/practice/bounded-contexts.js',
+  './js/practice/context-map.js',
+  './js/practice/context-ownership.js',
+  './js/practice/event-storming.js',
   './js/practice/root-cause-case.js',
+  './js/practice/scattered-rules.js',
+  './js/practice/subdomains.js',
   './js/practice/two-truths.js',
+  './js/practice/ubiquitous-language.js',
   './js/practice/value-objects.js',
+  './js/practice/when-ddd.js',
   './js/progress.js',
   './js/search.js',
   './js/theory.js',

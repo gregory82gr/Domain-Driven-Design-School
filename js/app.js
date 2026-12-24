@@ -245,6 +245,8 @@
   function viewHome() {
     const lastId = progress.last && DDD.patterns[progress.last] ? progress.last : null;
     const lessons = DDD.sections.filter(s => s.id !== 'labs').flatMap(s => groupIds(s.id)), labs = groupIds('labs');
+    const levels = DDD.sections.filter(x => x.id !== 'labs');
+    const allReady = DDD.sections.every(x => { const st = sectionStats(x); return st.available === st.total; });
     main.append(
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, 'Domain-Driven Design \u00B7 C# and .NET 10 \u00B7 Works offline'),
@@ -258,14 +260,14 @@
           h('button', { type: 'button', class: 'btn btn-lg', 'data-install': '', 'aria-haspopup': 'dialog' }, '\u21E9 Install for offline use')),
         h('p', { class: 'muted small hero-help' }, 'You need to read C#. You don\u2019t need to know DDD or anything about power plants. New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), '.')),
       h('div', { class: 'card news-card c-cyan' },
-        h('span', { class: 'pill news-pill' }, 'First edition'),
-        h('span', null, 'Three lessons and three project sprints are ready. The pages marked \u201CComing soon\u201D show the road ahead.')),
+        h('span', { class: 'pill news-pill' }, 'What is ready'),
+        h('span', null, `${lessons.length} lessons and ${labs.length} project sprints.${allReady ? '' : ' The pages marked \u201CComing soon\u201D show the road ahead.'}`)),
       h('section', { class: 'paths', 'aria-label': 'Start here' },
         h('div', { class: 'panel path c-indigo' },
           h('h2', null, 'Start here'), h('p', { class: 'muted' }, 'Read a lesson, then use it in the project. Each step opens the next page you haven\u2019t completed.'),
           h('ol', { class: 'path-steps' },
-            ...lessons.map((id, i) => pathStep(i + 1, DDD.patterns[id].name, DDD.patterns[id].tagline, DDD.patterns[id].section, [id])),
-            pathStep(lessons.length + 1, 'The project: sprints 1 to 3', 'Real .NET code with failing tests. You make them pass.', 'labs', labs)))),
+            ...levels.map((s, i) => pathStep(i + 1, s.title, s.subtitle, s.id, groupIds(s.id))),
+            pathStep(levels.length + 1, 'The project', 'Real .NET code with failing tests. You make them pass.', 'labs', labs)))),
       h('h2', { class: 'group-title' }, 'The whole school'),
       h('section', { class: 'cards sections' }, ...DDD.sections.map(sec => {
         const st = sectionStats(sec);

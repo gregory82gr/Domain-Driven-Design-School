@@ -367,7 +367,7 @@
           'I can name the aggregate and its root, and say what the difference is.',
           'I can say for each rule why it is in a value object, in the case or in the desk.'
         ],
-        next: '<p>This is the end of the first edition. The case is safe, but it is silent: when it closes, nobody hears about it. Sprint 4 will give it a voice, with domain events.</p><p>Until then, test yourself with the <a href="#/distinctions">fine distinctions</a>.</p>'
+        next: '<p>The case is safe, but it is silent: when it closes, nobody hears about it. Sprint 4 will give it a voice, with domain events.</p><p>Until then, test yourself with the <a href="#/distinctions">fine distinctions</a>.</p>'
       }
     })
   }));
