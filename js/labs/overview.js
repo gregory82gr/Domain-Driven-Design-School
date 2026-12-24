@@ -21,6 +21,17 @@ DDD.theory.labs = [
   },
   {
     title: 'What you need',
-    html: `<p>The <a href="https://dotnet.microsoft.com/download" target="_blank" rel="noopener">.NET 10 SDK</a>, git and any editor. Read the lesson first: <a href="#/tactical/value-objects">Value objects</a> before sprint 2 and <a href="#/tactical/root-cause-case">The aggregate</a> before sprint 3.</p>`
+    html: `<p>The <a href="https://dotnet.microsoft.com/download" target="_blank" rel="noopener">.NET 10 SDK</a>, git and any editor. Sprint 5 uses EF Core, so it helps if you have worked with it once.</p>
+<p>You can do a sprint as soon as you have read up to this lesson:</p>
+<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Sprint</th><th>Read up to</th></tr></thead><tbody>
+<tr><td data-label="Sprint">1</td><td data-label="Read up to"><a href="#/why/two-truths">One incident, two truths</a></td></tr>
+<tr><td data-label="Sprint">2</td><td data-label="Read up to"><a href="#/tactical/value-objects">Value objects</a></td></tr>
+<tr><td data-label="Sprint">3</td><td data-label="Read up to"><a href="#/tactical/root-cause-case">The aggregate</a></td></tr>
+<tr><td data-label="Sprint">4</td><td data-label="Read up to"><a href="#/tactical/specifications">Specifications</a></td></tr>
+<tr><td data-label="Sprint">5</td><td data-label="Read up to"><a href="#/application/read-models">Read models</a></td></tr>
+<tr><td data-label="Sprint">6</td><td data-label="Read up to"><a href="#/application/testing">Tests that speak the language</a></td></tr>
+<tr><td data-label="Sprint">7</td><td data-label="Read up to"><a href="#/contexts/inbox">Inbox</a></td></tr>
+<tr><td data-label="Sprint">8</td><td data-label="Read up to"><a href="#/contexts/contract-versions">Contracts that change</a></td></tr>
+</tbody></table></div>`
   }
 ];

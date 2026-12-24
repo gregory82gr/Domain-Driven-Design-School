@@ -62,6 +62,22 @@ for (const [proj, dir] of Object.entries(projects)) {
     for (const f of refactor.first) if (!source(`s${n}`, f)) fail(`${p.id}: the solution has no ${f}`);
     for (const id of practices) if (!DDD.patterns[id]) fail(`${p.id}: there is no lesson ${id}`);
   }
+
+  // 4. "Next lesson" follows the catalog, every sprint is linked from a lesson that comes after all it practices, and "Read first" names real lessons.
+  const order = DDD.sections.filter(s => s.id !== 'labs').flatMap(s => s.groups.flatMap(g => g.patterns.map(([id]) => id)));
+  const linkedFrom = {};
+  order.forEach((id, i) => {
+    const L = DDD.patterns[id].lesson;
+    if ((L.next || null) !== (order[i + 1] || null)) fail(`${id}: the next lesson is ${order[i + 1]}, not ${L.next}`);
+    for (const b of L.before || []) if (!order.includes(b)) fail(`${id}: "Read first" names ${b}, which does not exist`);
+    if (L.sprint) linkedFrom[L.sprint] = i;
+  });
+  for (const p of Object.values(DDD.patterns).filter(x => x.kind === 'sprint')) {
+    if (!(p.id in linkedFrom)) { fail(`no lesson links to ${p.id}`); continue; }
+    for (const id of p.sprint.practices) if (order.indexOf(id) > linkedFrom[p.id]) fail(`${p.id} is linked before its lesson ${id}`);
+  }
+  for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
+
   const solution = source('s3', 'Nexus.Diagnostics/RootCauseCase.cs').split('\n').map(l => l.trim());
   for (const l of DDD.patterns['root-cause-case'].lesson.code.split('\n').map(x => x.trim())) if (l && !l.startsWith('// ...') && !solution.includes(l)) fail(`root-cause-case shows a line that is not in the solution: ${l}`);
 }

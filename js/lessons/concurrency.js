@@ -61,7 +61,7 @@
     lesson: {
       why: `<p>Ioanna adds the evidence that changes everything. Five minutes later, Petros closes the case. On his screen, the evidence isn’t there, because he had opened the page before. Both have acted correctly, each rule was kept, and the archive now holds a verdict that contradicts its own evidence.</p>
 <p>In a test with one user, this never happens. In production, it happens on the day when everybody is working on the same case, which is the most important one.</p>`,
-      before: ['ef-core', 'aggregates'],
+      before: ['ef-core', 'aggregate-size'],
       concepts: [
         {
           title: 'Two moments in which it can go wrong',

@@ -2,8 +2,8 @@
 DDD.practice['two-truths'] = [
   {
     kind: 'sort', title: 'Which context owns it?',
-    task: '<b>Incident Analysis</b> asks what was damaged and what to do about it. <b>Root Cause</b> asks what started the chain. Who decides each of these facts?',
-    groups: [['ia', 'Incident Analysis'], ['rc', 'Root Cause']],
+    task: '<b>Incident Analysis</b> asks what was damaged and what to do about it. <b>Diagnostics</b> asks what started the chain. Who decides each of these facts?',
+    groups: [['ia', 'Incident Analysis'], ['rc', 'Diagnostics']],
     items: [
       ['The bearing of RCP-1B is worn', 'ia', 'It is damage, and it leads to a repair.'],
       ['The hypothesis \u201Csensor FT-7\u201D was ruled out', 'rc', 'Ruling out a candidate is part of looking for the origin.'],
@@ -27,7 +27,7 @@ DDD.practice['two-truths'] = [
     kind: 'gaps', title: 'Translate at the border',
     task: 'Incident Analysis learns about a verdict. It keeps its own small copy and doesn\u2019t let anybody change it. Complete the code.',
     code: `
-public record Verdict(string IncidentId, string Origin, string SignedBy);   // owned by Root Cause
+public record Verdict(string IncidentId, string Origin, string SignedBy);   // owned by Diagnostics
 
 public record ReportedOrigin(string Component);                             // the words of Incident Analysis
 

@@ -164,7 +164,8 @@ public sealed class ReportStarter(ReportDb db)
         'The inbox recognizes messages by their id.',
         'Save the note and the effect together.'
       ],
-      next: 'eventual-consistency'
+      next: 'eventual-consistency',
+      sprint: 'nexus-7'
     },
     quiz: [
       { q: 'Which operation is idempotent?', options: ['Add 1 to the counter', 'Send a mail', 'Set the status to “closed”', 'Append a line to the log'], answer: 2, explain: 'If it is already closed, nothing changes. The others do something again each time.' },

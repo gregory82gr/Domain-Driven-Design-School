@@ -108,6 +108,24 @@
           see: { figure: borders },
           name: `<p>In C#, a context can be a project of its own. Projects see only what is <code>public</code> and only the projects they refer to. So the <b>compiler</b> guards your border. Namespaces alone are the sign without the gate.</p>
 <p>Diagnostics needs to know which unit a case is about, and keeps a <code>UnitId</code>. That is a <dfn>reference by identity</dfn>, like the number of a passport: it tells you who, and it doesn’t bring the person along.</p>`
+        },
+        {
+          title: 'Is a schema in SQL Server a context?',
+          picture: '<p>You sort your books onto shelves: cooking, travel, history. The shelves are tidy now. But a shelf doesn’t change a single word in a book, and one shelf can hold books in three languages.</p>',
+          see: { html: `<pre class="code">-- three schemas, tidy names, and still one model
+SELECT  c.Id, u.Name, r.DueAt
+FROM    diagnostics.Cases  AS c
+JOIN    plant.Units        AS u  ON u.Id = c.UnitId
+JOIN    compliance.Reports AS r  ON r.CaseId = c.Id;</pre>
+<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Question</th><th>Schema</th><th>Bounded context</th></tr></thead><tbody>
+<tr><td data-label="Question">What does it group?</td><td data-label="Schema">tables, views and procedures</td><td data-label="Bounded context">words, rules and the code that keeps them</td></tr>
+<tr><td data-label="Question">What does it promise?</td><td data-label="Schema">names don’t collide, and permissions can be given for the whole group</td><td data-label="Bounded context">every word has one meaning</td></tr>
+<tr><td data-label="Question">Does it stop a join to the neighbor?</td><td data-label="Schema">no, only missing permissions do</td><td data-label="Bounded context">by agreement, yes: you ask the neighbor and don’t read its tables</td></tr>
+<tr><td data-label="Question">Does it exist without a database?</td><td data-label="Schema">no</td><td data-label="Bounded context">yes, in conversations and in code</td></tr>
+</tbody></table></div>` },
+          name: `<p>A <dfn>schema</dfn> such as <code>diagnostics</code> or <code>dbo</code> is a named group of tables. It answers “where is it stored, and who may read it?” A context answers “what does it mean, and who decides?”</p>
+<p>Notice the trap in the name, too. A <code>DbContext</code> is a tool for loading and saving. It is a “context” only for EF Core.</p>
+<p>The two are related, but <b>not one to one</b>. One context can use several schemas, and one schema such as <code>dbo</code> can hide several contexts. If you come from databases, the lesson <a href="#/strategic/schema-or-context">Schema or bounded context?</a> takes this apart step by step.</p>`
         }
       ],
       critical: `<p>In 1999 one part of the software for the <b>Mars Climate Orbiter</b> wrote values in pound-force seconds, and another part read them as newton seconds. The <a href="https://www.dcs.gla.ac.uk/~johnson/Mars/MCO_report.pdf" target="_blank" rel="noopener">investigation report</a> names this as the root cause, together with several organizational contributing causes. A number crossed a border between two teams, and its meaning didn’t come along.</p>
@@ -152,13 +170,15 @@ namespace Nexus.Diagnostics
         ['“A bounded context is a microservice.”', 'It is a border of meaning. One process can contain ten contexts, and that is a good start.'],
         ['“Two classes with the same name are duplicate code.”', 'They are two ideas. Compare the rules and not the names.'],
         ['“Every context needs its own database.”', 'It needs its own tables, which others don’t write to. A schema in one database can be enough.'],
+        ['“We have a schema for each department, so we have bounded contexts.”', 'You have tidy tables. If one query joins all of them and one class is stored in all of them, there is still one model.'],
         ['“We draw the contexts once, at the start.”', 'You will understand the borders better in half a year. That is why it is good when they are cheap to move.']
       ],
       keep: [
         'Inside a context every word has one meaning. Outside, no promises.',
         'Optional fields and a <code>Type</code> flag are signs of two things in one class.',
         'Look for changes in language, in people and in reasons to change.',
-        'A project is a border that the compiler guards. Share identities, not classes.'
+        'A project is a border that the compiler guards. Share identities, not classes.',
+        'A database schema groups tables. A context groups meanings. They often match, but not one to one.'
       ],
       next: 'context-map'
     },
@@ -167,7 +187,8 @@ namespace Nexus.Diagnostics
       { q: 'Does Plant.Unit next to Instrumentation.Unit violate “don’t repeat yourself”?', options: ['Yes, a name may be used only once', 'Yes, unless they have a common base class', 'No, because DRY is only for methods', 'No, they represent different knowledge'], answer: 3, explain: 'DRY is about knowledge. The two classes have different rules and change for different reasons.' },
       { q: 'What is the simplest border in C# that the compiler guards?', options: ['A separate project', 'A comment at the top', 'A region', 'A folder'], answer: 0, explain: 'A project sees only the public parts of projects that it refers to. A folder or a region changes nothing for the compiler.' },
       { q: 'Diagnostics must know which reactor unit a case is about. What does it keep?', options: ['A copy of the whole class Unit', 'A reference to the object of Plant', 'The identity of the unit', 'The location and the start date'], answer: 2, explain: 'The identity is enough to say which one. The details stay with their owner.' },
-      { q: 'Which of these speaks against a border?', options: ['A word changes its meaning', 'Another team decides the rules', 'The data must be right together', 'The rules have other reasons to change'], answer: 2, explain: 'What must be consistent at every moment should stay together, usually even in one aggregate.' }
+      { q: 'Which of these speaks against a border?', options: ['A word changes its meaning', 'Another team decides the rules', 'The data must be right together', 'The rules have other reasons to change'], answer: 2, explain: 'What must be consistent at every moment should stay together, usually even in one aggregate.' },
+      { q: 'A team moves its 80 tables from dbo into the schemas plant, alarms and diagnostics. The C# code still has one class Unit for everything. What has it gained?', options: ['Three bounded contexts', 'Three aggregates', 'Tidier tables, and still one model', 'Nothing can be joined any more'], answer: 2, explain: 'The class still has three meanings. A schema can protect a border that exists in the model, but it can’t create one.' }
     ]
   });
 })();

@@ -103,7 +103,8 @@ window.DDD = window.DDD || {};
       ctx.keyTermsPanel(p.id),
       h('div', { class: 'btn-row' },
         p.quiz ? h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/quiz` }, 'Check your understanding: take the quiz \u2192') : null,
-        L.next ? h('a', { class: 'btn', href: `#/${DDD.findCatalogEntry(L.next).section.id}/${L.next}` }, `Next: ${DDD.findCatalogEntry(L.next).name} \u2192`) : null)));
+        L.sprint ? h('a', { class: 'btn', href: `#/labs/${L.sprint}` }, `Use it in the project: ${DDD.findCatalogEntry(L.sprint).name} \u2192`) : null,
+        L.next ? h('a', { class: 'btn', href: `#/${DDD.findCatalogEntry(L.next).section.id}/${L.next}` }, `Next lesson: ${DDD.findCatalogEntry(L.next).name} \u2192`) : null)));
   };
 
   function concept(c, i, p) {

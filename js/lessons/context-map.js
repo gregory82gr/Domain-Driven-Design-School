@@ -8,15 +8,15 @@
   const nexus = {
     w: 480, h: 360, title: 'Context map of NEXUS-1',
     svg: box('plant', 20, 20, 190, 56, 'c-blue', 'Plant', 'which units exist') + box('inst', 270, 20, 190, 56, 'c-blue', 'Instrumentation', 'signals and readings') +
-      box('alarm', 270, 130, 190, 56, 'c-amber', 'Alarms', 'the life of an alarm') + box('rc', 20, 150, 190, 66, 'c-green', 'Root Cause', 'hypotheses, verdicts') +
+      box('alarm', 270, 130, 190, 56, 'c-amber', 'Alarms', 'the life of an alarm') + box('rc', 20, 150, 190, 66, 'c-green', 'Diagnostics', 'hypotheses, verdicts') +
       box('ia', 20, 290, 190, 56, 'c-violet', 'Incident Analysis', 'damage, actions') + box('comp', 270, 290, 190, 56, 'c-violet', 'Compliance', 'deadlines, reports') +
       arrow(365, 76, 365, 128) + arrow(115, 76, 115, 148) + arrow(268, 162, 212, 176) + arrow(115, 216, 115, 288) + arrow(200, 216, 290, 288) +
       T(376, 108, 'SignalTag', { cls: 'fsm', a: 'start' }) + T(126, 116, 'UnitId', { cls: 'fsm', a: 'start' }) + T(240, 150, 'alarms', { cls: 'fsm' }) + T(106, 258, 'verdict', { cls: 'fsm', a: 'end' }) + T(268, 254, 'case closed', { cls: 'fsm', a: 'start' }),
     parts: {
       plant: ['Plant', 'It decides which units exist. Others keep only the <code>UnitId</code>.'],
       inst: ['Instrumentation', 'It owns the names of the signals. If a tag is renamed, everybody below feels it.'],
-      alarm: ['Alarms', 'It is <b>downstream</b> of the signals and <b>upstream</b> of Root Cause. Most contexts are both.'],
-      rc: ['Root Cause', 'The core. It treats alarms as symptoms and decides about the origin.'],
+      alarm: ['Alarms', 'It is <b>downstream</b> of the signals and <b>upstream</b> of Diagnostics. Most contexts are both.'],
+      rc: ['Diagnostics', 'The core. It treats alarms as symptoms and decides about the origin.'],
       ia: ['Incident Analysis', 'It learns the verdict and decides what to repair.'],
       comp: ['Compliance', 'It needs to know that a case was closed, and when. The evidence is not its business.']
     },
@@ -25,10 +25,10 @@
 
   /* A change in one context: who feels it? */
   const RIPPLE = {
-    inst: ['Instrumentation renames a signal', ['Alarms', 'must follow'], ['Root Cause', 'feels it through the alarms'], ['Compliance', 'feels nothing'], 'The upstream context changed, so the ones below have work to do.'],
-    rc: ['Root Cause changes how it ranks causes', ['Alarms', 'feels nothing'], ['Incident Analysis', 'feels nothing, if the verdict looks the same'], ['Compliance', 'feels nothing'], 'A change inside a border is free, as long as the thing that crosses it stays the same.'],
-    verdict: ['Root Cause changes the form of the verdict', ['Alarms', 'feels nothing: it is upstream'], ['Incident Analysis', 'must follow'], ['Compliance', 'must check its report'], 'What crosses the border is a contract. This change needs a conversation first.'],
-    comp: ['Compliance changes its deadline', ['Instrumentation', 'feels nothing'], ['Root Cause', 'feels nothing'], ['Incident Analysis', 'feels nothing'], 'It is at the end of the map. It may change its own rules at any time.']
+    inst: ['Instrumentation renames a signal', ['Alarms', 'must follow'], ['Diagnostics', 'feels it through the alarms'], ['Compliance', 'feels nothing'], 'The upstream context changed, so the ones below have work to do.'],
+    rc: ['Diagnostics changes how it ranks causes', ['Alarms', 'feels nothing'], ['Incident Analysis', 'feels nothing, if the verdict looks the same'], ['Compliance', 'feels nothing'], 'A change inside a border is free, as long as the thing that crosses it stays the same.'],
+    verdict: ['Diagnostics changes the form of the verdict', ['Alarms', 'feels nothing: it is upstream'], ['Incident Analysis', 'must follow'], ['Compliance', 'must check its report'], 'What crosses the border is a contract. This change needs a conversation first.'],
+    comp: ['Compliance changes its deadline', ['Instrumentation', 'feels nothing'], ['Diagnostics', 'feels nothing'], ['Incident Analysis', 'feels nothing'], 'It is at the end of the map. It may change its own rules at any time.']
   };
   W.cmRipple = () => W.cases({
     label: 'The change',
@@ -42,7 +42,7 @@
     items: [
       ['Instrumentation and Alarms', 'Alarms uses the names of the signals', 'a', 'If a name changes, Alarms has to follow.'],
       ['NEXUS-1 and the authority', 'we send reports in a form that the authority prescribes', 'b', 'The data flows from us to them. But they decide the form, and we have to follow.'],
-      ['Root Cause and Incident Analysis', 'a verdict is taken over', 'a', 'Root Cause decides what a verdict is.'],
+      ['Diagnostics and Incident Analysis', 'a verdict is taken over', 'a', 'Diagnostics decides what a verdict is.'],
       ['Our program and the SMS service', 'we send them messages', 'b', 'They decide what their interface looks like. We adapt.']]
   });
 
@@ -51,7 +51,7 @@
     name: 'Drawing a context map',
     tagline: 'The contexts are clear. Now show how they depend on each other, and who feels a change, on a single page.',
     lesson: {
-      why: `<p>The signal team renames <code>FT-7</code> to <code>FT-007</code>, to make the names neat. It is a small change with a good review. On Monday the alarms are silent, Root Cause finds no evidence, and three teams search for the error in their own code.</p>
+      why: `<p>The signal team renames <code>FT-7</code> to <code>FT-007</code>, to make the names neat. It is a small change with a good review. On Monday the alarms are silent, Diagnostics finds no evidence, and three teams search for the error in their own code.</p>
 <p>Everybody knew their own context. Nobody had a picture of what lies <b>between</b> them.</p>`,
       before: ['bounded-contexts'],
       concepts: [
@@ -84,7 +84,7 @@
           picture: '<p>Before you turn off the water in a house, you look at the plan: which apartments are behind this valve?</p>',
           guide: {
             see: 'Four changes in NEXUS-1. For each one, three contexts that may feel it.',
-            play: ['Before you tap a change, guess who feels it. Use the map above.', 'Compare the two changes in <b>Root Cause</b>. Why does only one of them reach others?'],
+            play: ['Before you tap a change, guess who feels it. Use the map above.', 'Compare the two changes in <b>Diagnostics</b>. Why does only one of them reach others?'],
             keep: 'Changes inside a context are free. Changes to what crosses the border need a conversation.'
           },
           see: { widget: 'cmRipple' },
@@ -95,7 +95,7 @@
           title: 'What is on the line?',
           picture: '<p>Neighbors can share a garden, ask each other for favors, or talk only through lawyers. The fence is the same in all three cases.</p>',
           see: { html: `<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Relationship</th><th>In plain words</th><th>In NEXUS-1</th></tr></thead><tbody>
-<tr><td data-label="Relationship"><b>Customer/supplier</b></td><td data-label="Plain words">The downstream team may ask for things, and is heard.</td><td data-label="In NEXUS-1">Incident Analysis asks Root Cause to add the signature date</td></tr>
+<tr><td data-label="Relationship"><b>Customer/supplier</b></td><td data-label="Plain words">The downstream team may ask for things, and is heard.</td><td data-label="In NEXUS-1">Incident Analysis asks Diagnostics to add the signature date</td></tr>
 <tr><td data-label="Relationship"><b>Conformist</b></td><td data-label="Plain words">We take their model as it is.</td><td data-label="In NEXUS-1">the report form of the authority</td></tr>
 <tr><td data-label="Relationship"><b>Anti-corruption layer</b></td><td data-label="Plain words">We translate, so that their words stay outside.</td><td data-label="In NEXUS-1">the old alarm system with its numeric codes</td></tr>
 <tr><td data-label="Relationship"><b>Shared kernel</b></td><td data-label="Plain words">We own a small piece of code together.</td><td data-label="In NEXUS-1"><code>UnitId</code>, and nothing more</td></tr>
@@ -127,13 +127,13 @@ public sealed class ContextMap(params Relation[] relations)
         relations.Any(r => r.Downstream == from && r.Upstream == to);
 
     public static ContextMap Nexus => new(
-        new("Plant", "RootCause", "UnitId"),
+        new("Plant", "Diagnostics", "UnitId"),
         new("Instrumentation", "Alarms", "SignalTag"),
-        new("Alarms", "RootCause", "alarms"),
-        new("RootCause", "IncidentAnalysis", "verdict"),
-        new("RootCause", "Compliance", "case closed"));
+        new("Alarms", "Diagnostics", "alarms"),
+        new("Diagnostics", "IncidentAnalysis", "verdict"),
+        new("Diagnostics", "Compliance", "case closed"));
 }`,
-      codeNote: '<code>Allows("RootCause", "Alarms")</code> is true, and the other way round it is false. In sprint 6, a test like this will guard the real projects.',
+      codeNote: '<code>Allows("Diagnostics", "Alarms")</code> is true, and the other way round it is false. In sprint 6, a test like this will guard the real projects.',
       myths: [
         ['“The context map is our architecture diagram.”', 'An architecture diagram shows what runs where. The map shows who depends on whose meaning.'],
         ['“Upstream is more important.”', 'It has more influence, not more value. The core of NEXUS-1 is downstream of almost everything.'],
@@ -151,7 +151,7 @@ public sealed class ContextMap(params Relation[] relations)
     quiz: [
       { q: 'What does “upstream” mean on a context map?', options: ['It sends more data than the other', 'It was built first', 'Its decisions influence the other', 'It is the core domain'], answer: 2, explain: 'It is about influence: if it changes its model, the downstream context has to follow.' },
       { q: 'We send reports in a form prescribed by an authority. Who is upstream?', options: ['The authority', 'We are, because we send the data', 'Nobody, it is only a file', 'Both are'], answer: 0, explain: 'The authority decides the form and we follow. Data and influence flow in opposite directions here.' },
-      { q: 'Root Cause changes its internal ranking. The verdict looks the same as before. Who has to follow?', options: ['All downstream contexts', 'Nobody', 'All upstream contexts', 'Only Compliance'], answer: 1, explain: 'Only what crosses the border is a contract. The rest is free.' },
+      { q: 'Diagnostics changes its internal ranking. The verdict looks the same as before. Who has to follow?', options: ['All downstream contexts', 'Nobody', 'All upstream contexts', 'Only Compliance'], answer: 1, explain: 'Only what crosses the border is a contract. The rest is free.' },
       { q: 'What belongs on an arrow of the map?', options: ['The name of the server', 'The speed of the connection', 'The number of requests', 'What crosses the border'], answer: 3, explain: 'For example the verdict, or a UnitId. If you can’t name it, the relationship isn’t clear yet.' },
       { q: 'Two teams write to the same table. What do you do on the map?', options: ['Leave it out, because it is ugly', 'Draw it, because the map shows what is', 'Draw the solution that you wish for', 'Replace both with one context'], answer: 1, explain: 'An honest map shows exactly the places that hurt. Only then can you discuss them.' }
     ]

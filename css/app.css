@@ -968,3 +968,4 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .wrap-btn { white-space: normal; text-align: left; }
 
 label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0; }
+.stage pre.code { min-height: 0; margin: 10px 0; padding: 12px; }

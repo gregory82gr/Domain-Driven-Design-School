@@ -90,7 +90,7 @@
           name: `<p>The two lines about permission are a fine distinction. “Only engineers may use this button” is about <b>access</b> to the software. “Nobody signs their own verdict” would also be true with paper, so it is a rule of the domain.</p>`
         },
         {
-          title: 'Three kinds of no',
+          title: 'Refused, out of date or broken?',
           picture: '<p>“The kitchen is closed”, “the menu has changed, please look again” and “there is a fire in the kitchen” are three different messages. A good waiter doesn’t say “error” to all of them.</p>',
           guide: {
             see: 'Five problems from one day.',

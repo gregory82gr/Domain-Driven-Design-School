@@ -215,7 +215,8 @@ public readonly record struct ConfidenceScore : IComparable<ConfidenceScore>
         'Entity or value? Ask if you still care which is which when the data is equal.',
         'Well formed is not the same as real, and a score is not a probability.'
       ],
-      next: 'nexus-2'
+      next: 'entities',
+      sprint: 'nexus-2'
     },
     quiz: [
       { q: 'What makes something a value object?', options: ['It is small and has only a few fields', 'It is stored without a table of its own', 'Only its values count: equal means the same', 'It is written with the keyword record'], answer: 2, explain: 'The idea counts. The keyword record helps with the equality, but it doesn\u2019t bring the meaning or the rule.' },
