@@ -229,6 +229,8 @@
     else viewPattern(DDD.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
+    // After a reload, a slow browser restores the old scroll position late, and would undo the jump.
+    history.scrollRestoration = r.anchor ? 'manual' : 'auto';
     if (r.anchor) jumpTo(r.anchor);
     document.dispatchEvent(new Event('ddd:shown'));
   }

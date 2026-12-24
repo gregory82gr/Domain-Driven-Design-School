@@ -13,6 +13,18 @@ DDD.practice['stay-or-split'] = [
     after: 'Only one of the five wishes needs a service. All five could have ended in the sentence “we need microservices”.'
   },
   {
+    kind: 'sort', title: 'Bigger, more, or another border?',
+    task: 'The system is slow in five places. Which answer fits?',
+    groups: [['up', 'a bigger machine (vertical)'], ['out', 'more copies (horizontal)'], ['model', 'another aggregate border']],
+    items: [
+      ['One SQL Server serves everything. It reads from the disk all day, because its memory is too small.', 'up', 'More memory for the same server, and no code changes. Check first that no index is missing.'],
+      ['The website keeps nothing in memory, and its processor is at 100% every morning.', 'out', 'All copies are the same, so any of them can answer.'],
+      ['Every new alarm changes the aggregate <code>Unit</code>, and so does every new case. Half of the saves are refused.', 'model', 'Alarms and cases get in each other’s way, although no rule connects them.'],
+      ['The shop must stay open while one server gets its updates.', 'out', 'However big a single machine is, it is gone while it restarts.'],
+      ['All likes for an article are a list inside the aggregate <code>Article</code>. A popular article can’t be edited any more.', 'model', 'A like and a new headline need no common rule. The likes can live outside.']],
+    after: 'The first two answers are about machines, and the people who run the system can give them. The third one is about rules, and it needs your model.'
+  },
+  {
     kind: 'order', title: 'A calm decision',
     task: 'Somebody proposes to turn Compliance into a service. Put the steps in order.',
     items: [

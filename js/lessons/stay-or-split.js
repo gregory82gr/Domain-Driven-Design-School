@@ -9,7 +9,7 @@
     cases: {
       mess: ['Every change breaks something', [['c-green', '1. Clear borders inside', 'enough', 'modules, internal, an owner for each table'], ['c-amber', '2. Services', 'no help', 'the same tangle, now with a network']],
         'The pain comes from missing borders. This is the most frequent complaint, and services don’t cure it.'],
-      load: ['Too many requests', [['c-green', '1. A faster query, an index, a cache', 'often enough', 'measure first'], ['c-green', '2. More copies of the whole program', 'usually enough', 'behind a load balancer'], ['c-amber', '3. Take out one part', 'sometimes', 'if this part needs far more than all the others']],
+      load: ['Too many requests', [['c-green', '1. A faster query, an index, a cache', 'often enough', 'measure first'], ['c-green', '2. A bigger machine, or more copies of the whole program', 'usually enough', 'the copies run behind a load balancer'], ['c-amber', '3. Take out one part', 'sometimes', 'if this part needs far more than all the others']],
         'A second copy of the same program costs an afternoon. Check first that the program keeps nothing important only in its memory.'],
       long: ['A long job slows everybody down', [['c-green', '1. Run it at night', 'often enough', 'costs nothing'], ['c-green', '2. A second process from the same code', 'usually enough', 'one solution, two programs: website and worker'], ['c-amber', '3. A service', 'rarely', 'if another team looks after it']],
         'The second answer is often forgotten. It separates the load, and the model stays in one place.'],
@@ -17,6 +17,44 @@
         'Separate processes help only if one side can go on without the other. If each request needs both, they still fail together.'],
       teams: ['Teams wait for each other to release', [['c-green', '1. Smaller releases, more often, automatic', 'often enough', 'nobody waits long'], ['c-green', '2. Unfinished work behind a switch', 'usually enough', 'it is delivered, but not visible'], ['c-amber', '3. A service for each team', 'a good reason', 'if there are many teams with stable borders']],
         'This is the strongest reason for services. But it needs several teams, and not several developers.']
+    }
+  });
+
+  W.spGrow = () => story({
+    label: 'The shop in November', start: 'The visitors arrive',
+    runs: {
+      up: ['A bigger machine', [
+        ['1,500 requests arrive in a second. The machine manages 500, and customers wait.', 'bad', '1 machine, 4 cores', 'waiting'],
+        ['The shop moves to a machine with 16 cores. Not one line of code changes.', 'ok', '1 machine, 16 cores', 'fast'],
+        ['The machine needs a restart. There is no second one.', 'bad', '1 machine, restarting', 'the shop is closed'],
+        ['Next year the shop needs more again. At some point there is no bigger machine to buy.', 'warn', '1 machine, the biggest one', 'fast, for now']]],
+      out: ['More copies', [
+        ['1,500 requests arrive in a second. The machine manages 500, and customers wait.', 'bad', '1 copy', 'waiting'],
+        ['Three more copies of the same program start. A load balancer shares out the requests.', 'ok', '4 copies', 'fast'],
+        ['One copy needs a restart. The other three take over.', 'ok', '3 copies, 1 restarting', 'fast'],
+        ['In December two copies are switched off again. It is still one program, with one release.', 'ok', '2 copies', 'fast']]],
+      memory: ['More copies, baskets in memory', [
+        ['Four copies are running. Each one keeps the baskets of its customers in its own memory.', null, '4 copies', 'fast'],
+        ['Maria puts a book in her basket. Copy 1 answers, and only copy 1 knows about it.', 'warn', 'copy 1: a book', 'one book'],
+        ['Her next click goes to copy 3.', 'bad', 'copy 3: nothing', 'an empty basket'],
+        ['The team moves the baskets to the database. Now it doesn’t matter which copy answers.', 'ok', '4 copies, all the same', 'one book']]]
+    },
+    cards: now => [
+      card('c-blue', 'What is running', null, h('span', null, now ? now[0] : '1 machine')),
+      card('c-violet', 'What the customer sees', null, h('span', null, now ? now[1] : 'fast'))]
+  });
+
+  W.spBusy = () => W.cases({
+    label: 'What is busy?', start: 'Choose what is busy.',
+    cases: {
+      context: ['One context', [['c-amber', 'Example', 'Alarms, after a disturbance', '50 times the usual load, while Compliance has nothing to do'], ['c-green', 'More copies of the program', 'usually enough', 'the quiet contexts are copied too, and that costs little'], ['c-violet', 'What the model gives you', 'a clean cut', 'if Alarms must grow alone one day, its border is already there']],
+        'Very different load is a good reason to look at a bounded context. It becomes a reason to split only when copies of the whole are too expensive.'],
+      many: ['Many aggregates', [['c-amber', 'Example', '10,000 customers pay at once', 'each one from their own account'], ['c-green', 'More copies of the program', 'help', 'two payments from two accounts never wait for each other'], ['c-violet', 'What the model gives you', 'a key to divide by', 'if one database is too small, whole accounts can live in different ones']],
+        'Aggregates that change independently are easy to spread. An account stays in one piece, and different accounts can be anywhere.'],
+      big: ['One aggregate that is too big', [['c-amber', 'Example', '20,000 seats inside one Concert', 'everybody who buys a seat changes the same aggregate'], ['c-rose', 'More copies of the program', 'make it worse', 'more buyers collide, and more saves are refused'], ['c-violet', 'What the model gives you', 'a smaller border', 'the rule is “a seat is sold once”, so each Seat can be its own aggregate']],
+        'No machine repairs this. The border was wrong, and the load only made it visible.'],
+      hot: ['One aggregate that is right', [['c-amber', 'Example', 'one company account, 300 payments a second', 'the balance must never go below the limit'], ['c-rose', 'More copies of the program', 'don’t help', 'the payments have to take turns, wherever they come from'], ['c-violet', 'What the model gives you', 'the right question', 'ask the expert: must the limit hold for each payment, or may the bank reserve an amount for a whole batch?']],
+        'A real rule costs waiting time. A faster database shortens the turns. Only the experts can change the rule.']
     }
   });
 
@@ -56,7 +94,7 @@
   });
 
   DDD.registerPattern({
-    id: 'stay-or-split', section: 'technical', kind: 'lesson', category: 'Evolving a system', minutes: 25,
+    id: 'stay-or-split', section: 'technical', kind: 'lesson', category: 'Evolving a system', minutes: 35,
     name: 'Monolith or microservices?',
     tagline: 'One program or services: a decision that you can explain in one sentence, with a reason, a price and a number.',
     lesson: {
@@ -90,7 +128,41 @@
           },
           see: { widget: 'spPain' },
           name: `<p>Notice the step in the middle that many people skip: <b>a second process from the same code</b>. NEXUS-1 could run as a website and as a worker for the nightly import. There are two deployment units, but one solution, one model and one team. It is no microservice, and it solves two of the five pains.</p>
-<p>Be exact about the words, too. <dfn>Scaling out</dfn> means more copies of the same program. <b>Splitting</b> means different programs. A slow system usually needs the first one.</p>`
+<p>For “too many requests”, the cheap answers are a bigger machine or more copies. The next idea looks at both.</p>`
+        },
+        {
+          title: 'Bigger or more: two ways to grow',
+          picture: '<p>A bakery has a queue in front of the door. It can buy a bigger oven, or it can open a second shop with the same bread. In both cases nobody has changed the recipe.</p>',
+          guide: {
+            see: 'An invented online shop in November, with three times the requests that it can manage.',
+            play: ['Follow <b>A bigger machine</b> to the end. What happens during the restart?', 'Then <b>More copies</b>. How many different programs are running?', 'Then the last one. Why does Maria lose her book?'],
+            keep: 'Both ways work with one program. More copies need a program that keeps nothing important only in its memory.'
+          },
+          see: { widget: 'spGrow' },
+          name: `<p>A bigger machine is <dfn>vertical scaling</dfn>, or scaling up. More machines or copies are <dfn>horizontal scaling</dfn>, or <dfn>scaling out</dfn>. <b>Splitting</b> is something else: different programs instead of more copies.</p>
+<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Question</th><th>Vertical: bigger</th><th>Horizontal: more</th></tr></thead><tbody>
+<tr><td data-label="Question">Does the code change?</td><td data-label="Vertical"><b>no</b></td><td data-label="Horizontal">only if something important lives in memory</td></tr>
+<tr><td data-label="Question">Where does it end?</td><td data-label="Vertical">at the biggest machine</td><td data-label="Horizontal">much later, often at the database that all copies share</td></tr>
+<tr><td data-label="Question">What if one machine fails?</td><td data-label="Vertical">everything stops</td><td data-label="Horizontal"><b>the others go on</b></td></tr>
+<tr><td data-label="Question">A typical example</td><td data-label="Vertical">more memory for the SQL Server</td><td data-label="Horizontal">four copies of the website</td></tr>
+</tbody></table></div>
+<p><b>Neither of them belongs to DDD.</b> They are about machines. No expert of the domain has an opinion on the number of copies, and no word of the model changes with it.</p>
+<p>A real example is <a href="https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/" target="_blank" rel="noopener">Stack Overflow in 2016</a>. One application served all its question-and-answer sites, and it ran on nine web servers. That is horizontal. The <a href="https://nickcraver.com/blog/2016/03/29/stack-overflow-the-hardware-2016-edition/" target="_blank" rel="noopener">database servers</a> were few and large, with 384 or 768 GB of memory each. That is vertical. A few internal services ran beside it, so it was no pure monolith, but nobody had to cut the website into pieces to get nine copies of it.</p>`
+        },
+        {
+          title: 'Where scaling meets your model',
+          picture: '<p>A supermarket opens ten checkouts, and the queues disappear. But if there is only one key to the cash office, ten cashiers wait for the same key.</p>',
+          guide: {
+            see: 'Four busy systems. The middle card says what more copies would do.',
+            play: ['Compare <b>Many aggregates</b> with <b>One aggregate that is too big</b>. Both have thousands of customers. What is the difference?', 'Look at the last one. Who could change something here?'],
+            keep: 'Copies help when the work can be done side by side. What must take turns is decided by your aggregates.'
+          },
+          see: { widget: 'spBusy' },
+          name: `<p>Scaling isn’t DDD, but it meets DDD at two borders:</p>
+<ul><li>The border of a <b>bounded context</b> shows where you <b>could</b> cut, if one part needs far more than all the others.</li>
+<li>The border of an <b>aggregate</b> shows what can happen <b>at the same time</b>. Two aggregates can be changed side by side. Two changes of the same one collide.</li></ul>
+<p>To divide the data of one table among several databases is called <dfn>sharding</dfn>. The id of an aggregate is a natural key for it, because everything that must be right together then stays in one place. A transfer between two accounts may touch two databases, and it needs the messages that you know from the <a href="#/technical/outbox">outbox</a>.</p>
+<p>Don’t turn it around. You choose an aggregate for its <b>rules</b>, as in <a href="#/tactical/aggregate-size">Aggregate boundaries</a>. That small aggregates also scale well is a welcome gift, and no reason to tear a rule apart.</p>`
         },
         {
           title: 'What you pay: one signature, two databases',
@@ -186,6 +258,7 @@ public static class StayOrSplit
       myths: [
         ['“DDD leads to microservices.”', 'DDD leads to clear borders. What you do with them is a second decision, and one program is a good answer.'],
         ['“We will have to split one day, so let’s do it now.”', 'Perhaps you will. Then you will know the borders better. With clear modules, waiting costs little.'],
+        ['“Only microservices can scale horizontally.”', 'Any program can run in several copies, if it keeps nothing important only in its memory. Services let you choose a different number of copies <b>for each part</b>.'],
         ['“Services are faster.”', 'A call over the network is slower than a method call. Services let one part <b>grow</b> alone, which is something else.'],
         ['“A monolith means that all of us work in one big heap.”', 'It means one delivery. Inside there can be ten modules with ten owners.'],
         ['“All or nothing.”', 'One program and one service next to it is a perfectly good system.']
@@ -193,12 +266,14 @@ public static class StayOrSplit
       keep: [
         'Staying with one program is the default. The split has to be explained.',
         'Name the pain, and try the cheapest answer first.',
+        'A bigger machine is vertical scaling, more copies are horizontal scaling. One program can do both, and neither is DDD.',
         'The price is the lost transaction and the partial failure.',
         'Decide for each context, take out one at a time, and write down when you will look again.'
       ],
     },
     quiz: [
       { q: 'A shop with one team is too slow in November. What do you try first?', options: ['A service for each context', 'More copies of the same program', 'A separate database for each table', 'A new team for each module'], answer: 1, explain: 'It is about load, and copies answer it without dividing anything. Measure first, because sometimes an index is enough.' },
+      { q: 'A ticket shop keeps all 20,000 seats of a concert in one aggregate. Many purchases are refused, because somebody else was faster. What helps?', options: ['Twice as many copies of the program', 'A service for concerts', 'A machine with more memory', 'A smaller aggregate, for example one for each seat'], answer: 3, explain: 'All buyers change the same aggregate, so more copies only bring more collisions. The rule “a seat is sold once” needs one seat and not the whole concert.' },
       { q: 'Your system has six clean bounded contexts. What follows for the number of services?', options: ['There should be six', 'There should be at most six', 'Nothing yet', 'There should be more than six'], answer: 2, explain: 'The contexts are candidates. Reasons from operation decide: teams, load, failures, requirements.' },
       { q: 'What do you lose first when two contexts become two services with two databases?', options: ['One transaction for both changes', 'The bounded contexts', 'The unit tests of the model', 'The possibility to use C#'], answer: 0, explain: 'Each side saves on its own. If the second step fails, nobody undoes the first one automatically.' },
       { q: 'The nightly import uses all the memory, and the website stops. The same team looks after both. What is the cheapest answer that separates them?', options: ['A service with its own repository', 'A second database server', 'A new bounded context', 'A second process from the same code'], answer: 3, explain: 'Then the import can fail alone. The model, the team and the solution stay in one piece.' },

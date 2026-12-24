@@ -303,6 +303,17 @@ DDD.distinctions = [
       ['Four contexts start with one <code>dotnet run</code>', 'isB', 'One unit with four contexts.']]
   },
   {
+    id: 'scale-up-out', cat: 'boundary', a: 'Vertical scaling', b: 'Horizontal scaling', pages: ['stay-or-split'],
+    ask: 'Does the machine get bigger, or do you get more of them?',
+    isA: 'Scaling up: the same program gets a stronger machine.',
+    isB: 'Scaling out: the same program runs in several copies that share the work.',
+    cost: 'Somebody buys the biggest machine, and the shop is still closed during each restart. Or somebody starts ten copies, and all ten wait for the same small database.',
+    cases: [
+      ['The SQL Server gets 256 GB of memory instead of 64', 'isA', 'Still one server, only stronger.'],
+      ['Four copies of the website behind a load balancer', 'isB', 'The same program, four times.'],
+      ['One of the machines fails, and the customers notice nothing', 'isB', 'That is only possible if there is more than one.']]
+  },
+  {
     id: 'copies-split', cat: 'boundary', a: 'More copies', b: 'Splitting up', pages: ['stay-or-split'],
     ask: 'Does the same program run several times, or do different programs run?',
     isA: 'Scaling out: the whole program is started several times and shares the work.',
