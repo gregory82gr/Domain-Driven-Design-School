@@ -1,4 +1,4 @@
-/* Practice steps: Three meanings of Unit. The format is described in js/practice.js. */
+/* Practice steps: Bounded contexts. The format is described in js/practice.js. */
 DDD.practice['bounded-contexts'] = [
   {
     kind: 'sort', title: 'A border, or not?',

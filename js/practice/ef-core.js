@@ -1,4 +1,4 @@
-/* Practice steps: EF Core without bending the model. The format is described in js/practice.js. */
+/* Practice steps: Persistence with EF Core. The format is described in js/practice.js. */
 DDD.practice['ef-core'] = [
   {
     kind: 'sort', title: 'How is it mapped?',

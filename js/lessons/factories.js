@@ -32,7 +32,7 @@
   });
 
   DDD.registerPattern({
-    id: 'factories', section: 'tactical', kind: 'lesson', category: 'Creation', minutes: 15,
+    id: 'factories', section: 'tactical', kind: 'lesson', category: 'Creating and finding', minutes: 15,
     name: 'Factories',
     tagline: 'An object that is half finished will be used half finished. Create things that are right from their first moment.',
     lesson: {
@@ -50,7 +50,7 @@
           },
           see: { widget: 'faSteps' },
           name: `<p>Creating is also a command, and it can be refused. So the same rule applies as in the aggregate: <b>check everything first, and then create</b>. Afterwards all invariants hold.</p>
-<p>That is why aggregates have no public constructor without parameters. EF Core can live with a private one, as you will see in level 3.</p>`
+<p>That is why aggregates have no public constructor without parameters. EF Core can live with a private one, as you will see in <a href="#/technical/ef-core">Persistence with EF Core</a>.</p>`
         },
         {
           title: 'Three ways, from simple to large',
@@ -130,7 +130,7 @@ public sealed class AlarmFlood
         'Creating and loading are two different things.',
         'An aggregate that knows the data can create another one.'
       ],
-      next: 'specifications'
+      next: 'repositories'
     },
     quiz: [
       { q: 'What is wrong with creating an empty object and filling it step by step?', options: ['It needs more memory', 'An invalid object exists in between', 'Setters are slow', 'It works only with records'], answer: 1, explain: 'If something fails halfway, the half-finished object still exists.' },

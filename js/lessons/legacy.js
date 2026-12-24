@@ -1,4 +1,4 @@
-/* Lesson: DDD in old code. */
+/* Lesson: DDD in legacy systems. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -60,8 +60,8 @@
   };
 
   DDD.registerPattern({
-    id: 'legacy', section: 'evolving', kind: 'lesson', category: 'Old systems', minutes: 20,
-    name: 'DDD in old code',
+    id: 'legacy', section: 'technical', kind: 'lesson', category: 'Evolving a system', minutes: 20,
+    name: 'DDD in legacy systems',
     tagline: 'You don’t need a new system in order to begin. You need one painful place, a net of tests and a border around it.',
     lesson: {
       why: `<p>“That all sounds nice, but we have 400,000 lines from 2008.” Almost everybody says something like this. And often it is followed by one of two mistakes: “So we can’t do it” or “So we’ll write everything new”.</p>
@@ -105,7 +105,7 @@
           title: 'A small clean area',
           picture: '<p>In a dusty building site, you set up a tent for the delicate work. Not the whole site has to be clean, only the tent.</p>',
           see: { figure: fig },
-          name: `<p>The new model gets a border from the first day on. What it needs from the old system comes through an <a href="#/contexts/anti-corruption-layer">anti-corruption layer</a>. Without this layer, the old words will be in your new classes after three weeks.</p>
+          name: `<p>The new model gets a border from the first day on. What it needs from the old system comes through an <a href="#/strategic/anti-corruption-layer">anti-corruption layer</a>. Without this layer, the old words will be in your new classes after three weeks.</p>
 <p>For some time, you can let both calculate and compare the results without using the new ones. This is called a <dfn>shadow run</dfn> or parallel run.</p>`
         }
       ],

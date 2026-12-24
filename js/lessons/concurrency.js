@@ -1,4 +1,4 @@
-/* Lesson: Two people, one case. */
+/* Lesson: Optimistic concurrency. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -55,8 +55,8 @@
   });
 
   DDD.registerPattern({
-    id: 'concurrency', section: 'application', kind: 'lesson', category: 'Storage', minutes: 20,
-    name: 'Two people, one case',
+    id: 'concurrency', section: 'technical', kind: 'lesson', category: 'Persistence', minutes: 20,
+    name: 'Optimistic concurrency',
     tagline: 'Nobody made a mistake, and still the result is wrong. A small number notices it.',
     lesson: {
       why: `<p>Ioanna adds the evidence that changes everything. Five minutes later, Petros closes the case. On his screen, the evidence isn’t there, because he had opened the page before. Both have acted correctly, each rule was kept, and the archive now holds a verdict that contradicts its own evidence.</p>

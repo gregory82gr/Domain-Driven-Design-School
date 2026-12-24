@@ -74,7 +74,7 @@
   });
 
   DDD.registerPattern({
-    id: 'schema-or-context', section: 'strategic', kind: 'lesson', category: 'Borders', minutes: 30,
+    id: 'schema-or-context', section: 'strategic', kind: 'lesson', category: 'Bounded contexts', minutes: 30,
     name: 'Schema or bounded context?',
     tagline: 'If you know databases, a bounded context looks like a schema with a new name. It isn’t. They are related, but not one to one.',
     lesson: {
@@ -258,7 +258,7 @@ namespace Nexus.Diagnostics
         'Moving tables doesn’t divide a model. First the meaning, then the tables.',
         'A schema can protect a border that you have found. It can’t find or create one.'
       ],
-      next: 'value-objects'
+      next: 'context-map'
     },
     quiz: [
       { q: 'What is the main difference between a schema and a bounded context?', options: ['A schema is older', 'A schema groups tables, a context groups meanings', 'A context is always larger than a schema', 'A context needs a server of its own'], answer: 1, explain: 'One is about the place and the permissions. The other is about what words mean and who decides.' },

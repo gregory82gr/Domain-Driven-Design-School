@@ -1,4 +1,4 @@
-/* Practice steps: DDD in old code. The format is described in js/practice.js. */
+/* Practice steps: DDD in legacy systems. The format is described in js/practice.js. */
 DDD.practice.legacy = [
   {
     kind: 'order', title: 'The first month',

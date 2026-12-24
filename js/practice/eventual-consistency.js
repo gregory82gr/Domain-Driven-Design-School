@@ -1,4 +1,4 @@
-/* Practice steps: A moment of disagreement. The format is described in js/practice.js. */
+/* Practice steps: Eventual consistency. The format is described in js/practice.js. */
 DDD.practice['eventual-consistency'] = [
   {
     kind: 'sort', title: 'Undo or compensate?',

@@ -109,7 +109,7 @@
           'I can explain why there is exactly one reminder, even with two timers and a power cut.',
           'I can say for each part of the project when I would leave it out.'
         ],
-        next: '<p>That was the last sprint. The project is complete, and you can still go on: level 5, <a href="#/evolving">Evolving systems</a>, looks at what happens to such a system in the years after. Your four contexts still run in one program. <a href="#/evolving/stay-or-split">Stay or split?</a> asks if that should change.</p>'
+        next: '<p>That was the last sprint. The project is complete, and you can still go on: the last lessons of <a href="#/technical">Technical design</a> look at what happens to such a system in the years after. Your four contexts still run in one program. <a href="#/technical/stay-or-split">Monolith or microservices?</a> asks if that should change.</p>'
       }
     }
   });

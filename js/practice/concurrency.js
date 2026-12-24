@@ -1,4 +1,4 @@
-/* Practice steps: Two people, one case. The format is described in js/practice.js. */
+/* Practice steps: Optimistic concurrency. The format is described in js/practice.js. */
 DDD.practice.concurrency = [
   {
     kind: 'sort', title: 'Who notices it?',

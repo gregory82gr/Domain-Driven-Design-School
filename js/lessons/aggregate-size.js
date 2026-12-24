@@ -1,4 +1,4 @@
-/* Lesson: How big is an aggregate? */
+/* Lesson: Aggregate boundaries? */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -56,7 +56,7 @@
 
   DDD.registerPattern({
     id: 'aggregate-size', section: 'tactical', kind: 'lesson', category: 'Aggregates', minutes: 20,
-    name: 'How big is an aggregate?',
+    name: 'Aggregate boundaries',
     tagline: 'Too big, and people block each other. Too small, and rules break between two saves. Find the size in between with one question.',
     lesson: {
       why: `<p>The new aggregate for cases works so well that the team wants more: “A unit has cases, and cases have alarms. So <code>Unit</code> is the aggregate root of everything!” It looks logical on the whiteboard. On Monday every second save fails with “somebody else has changed this unit”.</p>

@@ -1,4 +1,4 @@
-/* Lesson: Process managers. */
+/* Lesson: Process managers and sagas. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -60,8 +60,8 @@
   };
 
   DDD.registerPattern({
-    id: 'process-manager', section: 'contexts', kind: 'lesson', category: 'Time', minutes: 20,
-    name: 'Process managers',
+    id: 'process-manager', section: 'technical', kind: 'lesson', category: 'Time and history', minutes: 20,
+    name: 'Process managers and sagas',
     tagline: 'Some things take days and pass through several contexts. Somebody has to know where they are, and notice when nothing happens.',
     lesson: {
       why: `<p>The flood was on April 18. The investigation stopped on April 20, because the engineer became ill. No context has made a mistake: Diagnostics has an open case, and that is allowed. Compliance hasn’t heard of anything, so everything is fine for them. On May 25 the authority calls.</p>
@@ -169,7 +169,8 @@ public sealed class OrderProcess(string orderNumber, DateTimeOffset orderedAt)
         'It remembers facts, and the state follows from them.',
         'It knows the way. The rules of the steps stay in the contexts.'
       ],
-      next: 'contract-versions'
+      next: 'event-sourcing',
+      sprint: 'nexus-8'
     },
     quiz: [
       { q: 'How does the process learn that nobody has found a cause within 72 hours?', options: ['Diagnostics sends an event', 'It looks regularly at the clock', 'Compliance asks', 'The database informs it'], answer: 1, explain: 'Nobody sends a message about something that didn’t happen.' },

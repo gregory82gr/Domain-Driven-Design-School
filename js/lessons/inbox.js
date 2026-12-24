@@ -57,7 +57,7 @@
   });
 
   DDD.registerPattern({
-    id: 'inbox', section: 'contexts', kind: 'lesson', category: 'Messages', minutes: 15,
+    id: 'inbox', section: 'technical', kind: 'lesson', category: 'Messages between contexts', minutes: 15,
     name: 'Inbox',
     tagline: 'Messages arrive twice. Make sure that twice has the same effect as once.',
     lesson: {
@@ -164,7 +164,7 @@ public sealed class ReportStarter(ReportDb db)
         'The inbox recognizes messages by their id.',
         'Save the note and the effect together.'
       ],
-      next: 'eventual-consistency',
+      next: 'contract-versions',
       sprint: 'nexus-7'
     },
     quiz: [

@@ -1,4 +1,4 @@
-/* Lesson: Stay or split? The decision between one program and services. */
+/* Lesson: Monolith or microservices? The decision between one program and services. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -56,8 +56,8 @@
   });
 
   DDD.registerPattern({
-    id: 'stay-or-split', section: 'evolving', kind: 'lesson', category: 'Services', minutes: 25,
-    name: 'Stay or split?',
+    id: 'stay-or-split', section: 'technical', kind: 'lesson', category: 'Evolving a system', minutes: 25,
+    name: 'Monolith or microservices?',
     tagline: 'One program or services: a decision that you can explain in one sentence, with a reason, a price and a number.',
     lesson: {
       why: `<p>You know how to draw borders inside one program, and how a context could move out. The difficult question remains: <b>should</b> it?</p>
@@ -102,7 +102,7 @@
           },
           see: { widget: 'spClose' },
           name: `<p>This state has a name: <dfn>partial failure</dfn>. One part has failed, the rest goes on, and nobody has the whole picture. Inside one program you hardly know it.</p>
-<p>Level 4 has the tools for it: outbox, inbox, process managers. You can also use them inside one program, as NEXUS-1 has done since sprint 7. The difference is the freedom to choose: in one program you <b>may</b> work with messages. Between services you <b>must</b>.</p>`
+<p>The tools for it are the outbox, the inbox and process managers. You can also use them inside one program, as NEXUS-1 has done since sprint 7. The difference is the freedom to choose: in one program you <b>may</b> work with messages. Between services you <b>must</b>.</p>`
         },
         {
           title: 'Six systems, six answers',
@@ -196,7 +196,6 @@ public static class StayOrSplit
         'The price is the lost transaction and the partial failure.',
         'Decide for each context, take out one at a time, and write down when you will look again.'
       ],
-      next: 'event-sourcing'
     },
     quiz: [
       { q: 'A shop with one team is too slow in November. What do you try first?', options: ['A service for each context', 'More copies of the same program', 'A separate database for each table', 'A new team for each module'], answer: 1, explain: 'It is about load, and copies answer it without dividing anything. Measure first, because sometimes an index is enough.' },

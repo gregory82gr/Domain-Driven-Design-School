@@ -1,4 +1,4 @@
-/* Lesson: The modular monolith. */
+/* Lesson: Modular monolith. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -47,8 +47,8 @@
   });
 
   DDD.registerPattern({
-    id: 'modular-monolith', section: 'evolving', kind: 'lesson', category: 'Structure', minutes: 15,
-    name: 'The modular monolith',
+    id: 'modular-monolith', section: 'technical', kind: 'lesson', category: 'Evolving a system', minutes: 15,
+    name: 'Modular monolith',
     tagline: 'Clear borders and a network are two different decisions. Most systems need the first one, and few need the second one on the first day.',
     lesson: {
       why: `<p>“The monolith is a mess, so we need microservices.” Two years later there are 14 services. For each new feature, five of them have to be changed, tested and released on the same evening. The mess is still there, only now with network errors in between.</p>

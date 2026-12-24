@@ -1,4 +1,4 @@
-/* Lesson: Three meanings of Unit. */
+/* Lesson: Bounded contexts. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -58,8 +58,8 @@
   };
 
   DDD.registerPattern({
-    id: 'bounded-contexts', section: 'strategic', kind: 'lesson', category: 'Borders', minutes: 20,
-    name: 'Three meanings of Unit',
+    id: 'bounded-contexts', section: 'strategic', kind: 'lesson', category: 'Bounded contexts', minutes: 20,
+    name: 'Bounded contexts',
     tagline: 'One word, three teams, one bloated class. Find the border between meanings and draw it in C#.',
     lesson: {
       why: `<p>NEXUS-1 has a class <code>Unit</code>. The plant team stored reactor units in it. Then the signal team needed “unit” for °C and bar, and the class existed already. Later the training team added its course units. Now the class has eight fields, and in every object most of them are empty.</p>
@@ -180,7 +180,7 @@ namespace Nexus.Diagnostics
         'A project is a border that the compiler guards. Share identities, not classes.',
         'A database schema groups tables. A context groups meanings. They often match, but not one to one.'
       ],
-      next: 'context-map'
+      next: 'context-ownership'
     },
     quiz: [
       { q: 'A class Unit has eight fields, and in each object most are empty. What is most likely?', options: ['The database is damaged', 'Several concepts share one class', 'The class needs a base class', 'The fields should be public'], answer: 1, explain: 'If each kind of object uses its own part of the fields, there are several things in one class.' },

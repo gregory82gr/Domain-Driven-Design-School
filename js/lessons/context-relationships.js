@@ -1,4 +1,4 @@
-/* Lesson: Relationships between teams. */
+/* Lesson: Context relationships. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -45,13 +45,13 @@
   });
 
   DDD.registerPattern({
-    id: 'context-relationships', section: 'contexts', kind: 'lesson', category: 'Teams', minutes: 15,
-    name: 'Relationships between teams',
+    id: 'context-relationships', section: 'strategic', kind: 'lesson', category: 'Context mapping', minutes: 15,
+    name: 'Context relationships',
     tagline: 'Before you decide on a technology between two contexts, find out how the two teams stand to each other.',
     lesson: {
       why: `<p>Two teams have agreed on a beautiful interface. One year later it has 14 fields that nobody can explain, and each side says that the other one never answers. The technology was fine. What was missing was an honest answer to the question: “Who has to follow whom, and does the other side care?”</p>
 <p>On the context map you have already seen the names of the relationships. Now you learn how to choose one.</p>`,
-      before: ['context-map', 'solution-structure'],
+      before: ['context-map'],
       concepts: [
         {
           title: 'Which relationship do we have?',

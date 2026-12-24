@@ -1,4 +1,4 @@
-/* Practice steps: Projects and dependencies. The format is described in js/practice.js. */
+/* Practice steps: Layers, ports and adapters. The format is described in js/practice.js. */
 DDD.practice['solution-structure'] = [
   {
     kind: 'sort', title: 'May the model refer to it?',

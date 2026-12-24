@@ -40,7 +40,7 @@
         ['The case is closed in memory. It <em>remembers</em> the event.'.replace(/<\/?em>/g, ''), null, 'not saved', 'nothing'],
         ['The case is saved.', 'ok', 'closed', 'nothing'],
         ['Now the application takes the events and tells the listeners.', 'ok', 'closed', 'sent'],
-        ['One weakness is left: if the program crashes exactly between saving and telling, nobody hears about it. The outbox in level 4 closes this gap.', 'warn', 'closed', 'sent']]]
+        ['One weakness is left: if the program crashes exactly between saving and telling, nobody hears about it. The outbox, a pattern of technical design, closes this gap.', 'warn', 'closed', 'sent']]]
     },
     cards: now => [card('c-green', 'Database', null, h('span', null, now ? now[0] : 'open')), card('c-amber', 'Message', null, h('span', null, now ? now[1] : 'nothing'))]
   });
@@ -59,7 +59,7 @@
   });
 
   DDD.registerPattern({
-    id: 'domain-events', section: 'tactical', kind: 'lesson', category: 'Events', minutes: 20,
+    id: 'domain-events', section: 'tactical', kind: 'lesson', category: 'Behavior', minutes: 20,
     name: 'Domain events',
     tagline: 'When a case is closed, five others want to know. Let the model say what happened, without knowing who listens.',
     lesson: {
@@ -112,7 +112,7 @@
 <tr><th>Log line</th><td data-label="What it is">a text for developers</td><td data-label="Who hears it">whoever searches for an error</td></tr>
 </tbody></table></div>` },
           name: `<p>The C# keyword <code>event</code> doesn’t fit well for domain events: it calls the listeners immediately, before anything is saved, and it keeps a connection between living objects. A simple list of records is better.</p>
-<p>And don’t send domain events directly to other systems. As soon as others depend on them, you can’t rename them any more. Level 4 shows how to translate them.</p>`
+<p>And don’t send domain events directly to other systems. As soon as others depend on them, you can’t rename them any more. <a href="#/technical/integration-events">Integration events</a> shows how to translate them.</p>`
         }
       ],
       critical: `<p>After an incident, investigators rebuild the order of what happened: what was detected, who decided, and when. Systems that store only the current state can’t answer. A model that names its events gives you the vocabulary for such a record.</p>

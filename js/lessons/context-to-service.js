@@ -1,4 +1,4 @@
-/* Lesson: When a context becomes a service. */
+/* Lesson: Microservices. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -45,8 +45,8 @@
   });
 
   DDD.registerPattern({
-    id: 'context-to-service', section: 'evolving', kind: 'lesson', category: 'Services', minutes: 15,
-    name: 'When a context becomes a service',
+    id: 'context-to-service', section: 'technical', kind: 'lesson', category: 'Evolving a system', minutes: 15,
+    name: 'Microservices',
     tagline: 'A bounded context is a good candidate for a service. A candidate isn’t a winner.',
     lesson: {
       why: `<p>NEXUS-1 has four clean contexts. In the next meeting, somebody asks: “When do we turn them into microservices?” The question sounds as if services were the natural final stage, like a butterfly after the caterpillar.</p>

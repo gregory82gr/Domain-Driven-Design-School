@@ -1,4 +1,4 @@
-/* Practice steps: Tests that speak the language. The format is described in js/practice.js. */
+/* Practice steps: Testing the domain model. The format is described in js/practice.js. */
 DDD.practice.testing = [
   {
     kind: 'order', title: 'Given, when, then',

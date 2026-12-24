@@ -1,4 +1,4 @@
-/* Lesson: Projects and dependencies. */
+/* Lesson: Layers, ports and adapters. */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -55,8 +55,8 @@
   };
 
   DDD.registerPattern({
-    id: 'solution-structure', section: 'application', kind: 'lesson', category: 'Structure', minutes: 15,
-    name: 'Projects and dependencies',
+    id: 'solution-structure', section: 'technical', kind: 'lesson', category: 'Architecture', minutes: 15,
+    name: 'Layers, ports and adapters',
     tagline: 'Turn one arrow around, and your model becomes independent of the database, the web and every framework.',
     lesson: {
       why: `<p>The team wants to change from one database to another. It is a technical matter, the experts don’t even need to know. After a week, the tests for verdicts are red. The class with the rules inherits from <code>DbRow</code>, and the new database has no <code>DbRow</code>.</p>

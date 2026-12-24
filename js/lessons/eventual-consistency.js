@@ -1,4 +1,4 @@
-/* Lesson: A moment of disagreement. */
+/* Lesson: Eventual consistency. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -44,8 +44,8 @@
   });
 
   DDD.registerPattern({
-    id: 'eventual-consistency', section: 'contexts', kind: 'lesson', category: 'Time', minutes: 15,
-    name: 'A moment of disagreement',
+    id: 'eventual-consistency', section: 'technical', kind: 'lesson', category: 'Time and history', minutes: 15,
+    name: 'Eventual consistency',
     tagline: 'For a short time, two contexts say different things. Decide with the business how long that may last.',
     lesson: {
       why: `<p>17:08: the case is closed. 17:08 and one second: the start page still shows it as open. A tester writes a bug report, and a developer wants to put everything into one transaction. Before you do that, ask Petros. He says: “A second? I look at the list twice a day.”</p>

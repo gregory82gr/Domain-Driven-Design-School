@@ -1,4 +1,4 @@
-/* Lesson: EF Core without bending the model. */
+/* Lesson: Persistence with EF Core. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -46,13 +46,13 @@
   });
 
   DDD.registerPattern({
-    id: 'ef-core', section: 'application', kind: 'lesson', category: 'Storage', minutes: 25,
-    name: 'EF Core without bending the model',
+    id: 'ef-core', section: 'technical', kind: 'lesson', category: 'Persistence', minutes: 25,
+    name: 'Persistence with EF Core',
     tagline: 'Private setters, read-only lists, value objects: EF Core can store them all. The mapping adapts to the model, and not the other way round.',
     lesson: {
-      why: `<p>Your aggregate is tight: private constructor, read-only lists, value objects. Then the database arrives, and a tutorial says: “An entity needs a constructor without parameters and public properties with get and set.” One afternoon later the doors are open again, and everything you built in level 2 is gone.</p>
+      why: `<p>Your aggregate is tight: private constructor, read-only lists, value objects. Then the database arrives, and a tutorial says: “An entity needs a constructor without parameters and public properties with get and set.” One afternoon later the doors are open again, and everything you built with tactical design is gone.</p>
 <p>The tutorial is outdated. EF Core can work with your model as it is, almost.</p>`,
-      before: ['application-services'],
+      before: ['application-services', 'repositories'],
       concepts: [
         {
           title: 'What may the database ask for?',
@@ -88,17 +88,6 @@
           see: { widget: 'efTrack' },
           name: `<p>EF Core remembers what it has loaded and compares it when saving. This is called <dfn>change tracking</dfn>. All changes are saved together or not at all: the <code>DbContext</code> is a <dfn>unit of work</dfn>.</p>
 <p>That is why your model has no method <code>Save</code>. It just changes, and EF Core finds the differences.</p>`
-        },
-        {
-          title: 'Repository, or directly?',
-          picture: '<p>In a small shop you take the bread from the shelf yourself. In a pharmacy somebody gives it to you over the counter, for good reasons.</p>',
-          see: { html: `<div class="table-scroll"><table class="notation vs-table"><thead><tr><th></th><th>DbContext directly</th><th>Repository for an aggregate</th></tr></thead><tbody>
-<tr><th>Good for</th><td data-label="DbContext directly">CRUD parts, lists, reports</td><td data-label="Repository">aggregates with rules</td></tr>
-<tr><th>Advantage</th><td data-label="DbContext directly">no extra code</td><td data-label="Repository">the model stays free of EF Core; only whole aggregates come out</td></tr>
-<tr><th>Danger</th><td data-label="DbContext directly">somebody loads a hypothesis without its case</td><td data-label="Repository">methods such as <code>GetAllByUnitAndStatusSorted</code></td></tr>
-<tr><th>Remember</th><td data-label="DbContext directly">projection instead of whole objects</td><td data-label="Repository">one for each <b>aggregate</b>, not for each table</td></tr>
-</tbody></table></div>` },
-          name: `<p>A <dfn>repository</dfn> behaves like a collection of aggregates: find one, add one. If it returns <code>IQueryable</code> or has 30 search methods, it has become a query tool. For questions there are <b>read models</b>, two lessons from now.</p>`
         }
       ],
       critical: `<p>Stored data often outlives the program by decades. The engineer who opens a case in 20 years will have the table and perhaps not your C#. So the mapping is worth care: clear names for the columns, units in the names, times with their offset.</p>

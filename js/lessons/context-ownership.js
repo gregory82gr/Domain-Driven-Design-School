@@ -1,4 +1,4 @@
-/* Lesson: Who owns the truth? */
+/* Lesson: Source of truth? */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -39,13 +39,13 @@
   });
 
   DDD.registerPattern({
-    id: 'context-ownership', section: 'strategic', kind: 'lesson', category: 'Borders', minutes: 15,
-    name: 'Who owns the truth?',
+    id: 'context-ownership', section: 'strategic', kind: 'lesson', category: 'Bounded contexts', minutes: 15,
+    name: 'Source of truth',
     tagline: 'If two places may change the same fact, nobody is responsible for it. Give each fact one owner, and everybody else a safe way to read it.',
     lesson: {
       why: `<p>An auditor asks: “Your report says FV-105. The engineer signed FV-104. Who changed it?” The history shows that Compliance corrected a typing error, in a table that both contexts write to. It was well meant. And now a signed verdict says something that nobody signed.</p>
-<p>The borders were on the map. What was missing was a simple sentence for each fact: “<b>This</b> context decides, and nobody else.”</p>`,
-      before: ['context-map'],
+<p>The borders were clear. What was missing was a simple sentence for each fact: “<b>This</b> context decides, and nobody else.”</p>`,
+      before: ['bounded-contexts'],
       concepts: [
         {
           title: 'Every fact has one owner',
@@ -68,7 +68,7 @@
           },
           see: { widget: 'coStale' },
           name: `<p>A copy is allowed if three things are clear: <b>who</b> the owner is, <b>when</b> it was taken, and that nobody <b>changes</b> it here. Such a copy is not a second truth. It is a photo of the first one.</p>
-<p>How copies stay up to date is the subject of level 4, with integration events. The rule about ownership comes first.</p>`
+<p>How copies stay up to date is a question for technical design, with <a href="#/technical/integration-events">integration events</a>. The rule about ownership comes first.</p>`
         },
         {
           title: 'Fact, copy, conclusion',
@@ -122,7 +122,7 @@ namespace Nexus.Compliance
         public DateTimeOffset? DueAt => Cause?.SignedAt.AddDays(30);
     }
 }`,
-      codeNote: '<code>Update</code> ignores an older photo that arrives late. That happens more often than you think, as level 4 will show. The deadline counts from the signature and not from the photo. So a newer photo of the same verdict doesn’t move it.',
+      codeNote: '<code>Update</code> ignores an older photo that arrives late. That happens more often than you think, as the lessons about messages will show. The deadline counts from the signature and not from the photo. So a newer photo of the same verdict doesn’t move it.',
       myths: [
         ['“One source of truth means one database.”', 'It means one owner for each fact. Ten owners can live in one database, each with its own tables.'],
         ['“Copies are always bad.”', 'Unmarked copies that somebody edits are bad. A photo with a date is a tool.'],

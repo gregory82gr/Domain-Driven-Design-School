@@ -1,4 +1,4 @@
-/* Lesson: When not to use DDD. */
+/* Lesson: When to use DDD. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -60,7 +60,7 @@
 
   DDD.registerPattern({
     id: 'when-ddd', section: 'why', kind: 'lesson', category: 'Foundations', minutes: 15,
-    name: 'When not to use DDD',
+    name: 'When to use DDD',
     tagline: 'DDD has a price. Learn to recognize software that is better served by something simpler, before you pay it.',
     lesson: {
       why: `<p>A team reads a book about DDD. Six months later, their contact list has 40 classes, a repository for phone numbers, and an event that nobody listens to. They conclude that DDD is nonsense. They used a good tool on the wrong thing.</p>

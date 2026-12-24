@@ -44,7 +44,7 @@
   });
 
   DDD.registerPattern({
-    id: 'event-sourcing', section: 'evolving', kind: 'lesson', category: 'History', minutes: 20,
+    id: 'event-sourcing', section: 'technical', kind: 'lesson', category: 'Time and history', minutes: 20,
     name: 'Event sourcing',
     tagline: 'Store what happened, and calculate how things are. Powerful where the history matters, and a burden where it doesn’t.',
     lesson: {
@@ -174,7 +174,7 @@ public sealed class SourcedCase
         'It is worth it where the history is part of the business.',
         'Decide for each aggregate. Often, an audit trail is enough.'
       ],
-      next: null
+      next: 'legacy'
     },
     quiz: [
       { q: 'What does an event-sourced system store?', options: ['The current state and a log', 'The list of what happened', 'A copy of the database each night', 'All messages from other systems'], answer: 1, explain: 'The state is calculated from it. If both are stored and the state wins, it is an audit trail.' },

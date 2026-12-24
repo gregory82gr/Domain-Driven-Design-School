@@ -1,4 +1,4 @@
-/* Lesson: Read models. */
+/* Lesson: CQRS and read models. */
 (function () {
   const h = (...a) => DDD.h(...a);
   const W = DDD.widgets;
@@ -43,8 +43,8 @@
   });
 
   DDD.registerPattern({
-    id: 'read-models', section: 'application', kind: 'lesson', category: 'Reading', minutes: 15,
-    name: 'Read models',
+    id: 'read-models', section: 'technical', kind: 'lesson', category: 'Persistence', minutes: 15,
+    name: 'CQRS and read models',
     tagline: 'Aggregates guard changes. A list on the screen changes nothing, so it doesn’t need them.',
     lesson: {
       why: `<p>The start page shows all open cases with the number of pieces of evidence. In summer it took half a second. In winter, it takes eight. For each line, the program loads a whole case, with all its rules, only to count something.</p>
@@ -83,7 +83,7 @@
             keep: 'CQRS doesn’t need two databases.'
           },
           see: { widget: 'rmSteps' },
-          name: `<p>From the third step on, what you read is a little older than what was written. This is <dfn>eventual consistency</dfn>, a subject of the next level. In steps 1 and 2 you don’t have this problem.</p>`
+          name: `<p>From the third step on, what you read is a little older than what was written. This is <dfn>eventual consistency</dfn>, a subject with a <a href="#/technical/eventual-consistency">lesson of its own</a>. In steps 1 and 2 you don’t have this problem.</p>`
         }
       ],
       critical: `<p>A read model can have the shape that a person needs in a stressful situation: only the ten lines that matter. A model for investigations and a view for the control room have different tasks, so they should be allowed to look different.</p>

@@ -1,4 +1,4 @@
-/* Lesson: The aggregate RootCauseCase, with the Aggregate lab. The rules and messages are those of sprint 3 (labs/01-nexus). */
+/* Lesson: Aggregates. The rules and messages are those of sprint 3 (labs/01-nexus). */
 (function () {
   const { T, box, arrow } = DDD.fig;
   const h = (...a) => DDD.h(...a);
@@ -148,8 +148,8 @@
   };
 
   DDD.registerPattern({
-    id: 'root-cause-case', section: 'tactical', kind: 'lesson', category: 'Building blocks', minutes: 25,
-    name: 'The aggregate: a case that guards itself',
+    id: 'root-cause-case', section: 'tactical', kind: 'lesson', category: 'Aggregates', minutes: 25,
+    name: 'Aggregates',
     tagline: 'Put the rules of an investigation into the case itself, and try to break them in the Aggregate lab.',
     lesson: {
       why: `<p>An investigation in NEXUS-1 has clear rules. No verdict without evidence. Somebody signs. What was ruled out stays on record. Everybody agrees on them, and still the nightly import closed 40 cases that had no evidence.</p>
@@ -268,7 +268,7 @@
         'Ask the object to do something. Don\u2019t set its data.',
         'A rule belongs to the smallest thing that knows enough to check it.'
       ],
-      next: 'aggregate-size',
+      next: 'aggregate-roots',
       sprint: 'nexus-3'
     },
     quiz: [

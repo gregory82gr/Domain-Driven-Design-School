@@ -1,4 +1,4 @@
-/* Practice steps: Rules with no home. The format is described in js/practice.js. */
+/* Practice steps: Domain model. The format is described in js/practice.js. */
 DDD.practice['scattered-rules'] = [
   {
     kind: 'sort', title: 'Helpful or responsible?',
