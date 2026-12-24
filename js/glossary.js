@@ -95,6 +95,10 @@ DDD.glossary = [
   { id: 'bubble-context', term: 'Bubble context', cat: 'between', def: 'A small area with a new model inside an old system, protected by an [[acl]].', see: ['strangler-fig', 'bounded-context'], patterns: ['legacy'] },
   { id: 'modular-monolith', term: 'Modular monolith', cat: 'between', def: 'One program that is divided on the inside into modules with clear borders, usually one for each [[bounded-context]].', see: ['microservice', 'distributed-monolith'], patterns: ['modular-monolith', 'nexus-6'] },
   { id: 'distributed-monolith', term: 'Distributed monolith', cat: 'between', def: 'Several services that can only be changed and released together. It has the costs of a network and none of the freedom.', see: ['modular-monolith'], patterns: ['modular-monolith'] },
+  { id: 'monolith-first', term: 'Monolith first', cat: 'between', def: 'Martin Fowler\u2019s advice to begin with one program and to take out services later, when the borders and the reasons are known.', see: ['modular-monolith', 'microservice'], patterns: ['stay-or-split'] },
+  { id: 'partial-failure', term: 'Partial failure', cat: 'between', def: 'One part of a system fails while the rest goes on, and nobody has the whole picture. It is normal between services and rare inside one program.', see: ['microservice'], patterns: ['stay-or-split'] },
+  { id: 'scaling-out', term: 'Scaling out', cat: 'between', def: 'Running more copies of the same program. It is not the same as splitting it into services.', see: ['microservice'], patterns: ['stay-or-split'] },
+  { id: 'decision-record', term: 'Architecture decision record', cat: 'between', def: 'A short note about one decision: what, why, what you give up, and when you will look again.', see: [], patterns: ['stay-or-split'] },
   { id: 'deployment-unit', term: 'Deployment unit', cat: 'between', def: 'What is built, delivered and started as a whole. It says nothing about the borders inside.', see: ['microservice', 'bounded-context'], patterns: ['context-to-service'] },
 
   /* ---------- Design and C# ---------- */

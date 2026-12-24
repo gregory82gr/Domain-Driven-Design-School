@@ -236,6 +236,17 @@ DDD.distinctions = [
       ['Four contexts start with one <code>dotnet run</code>', 'isB', 'One unit with four contexts.']]
   },
   {
+    id: 'copies-split', cat: 'boundary', a: 'More copies', b: 'Splitting up', pages: ['stay-or-split'],
+    ask: 'Does the same program run several times, or do different programs run?',
+    isA: 'Scaling out: the whole program is started several times and shares the work.',
+    isB: 'Parts of the system become programs of their own, each with its own release.',
+    cost: 'A slow program is cut into services. Now it is slow and hard to run, and a second copy would have been enough.',
+    cases: [
+      ['Five instances of the shop behind a load balancer', 'isA', 'One program, five times.'],
+      ['Payments get their own program and their own releases', 'isB', 'Another program, with another owner.'],
+      ['On Monday morning, three more servers start with the same version', 'isA', 'Only the number has changed.']]
+  },
+  {
     id: 'strangler-rewrite', cat: 'boundary', a: 'Grow around', b: 'Rewrite', pages: ['legacy'],
     ask: 'If the project is stopped tomorrow, what is left?',
     isA: 'Small parts replace the old ones, and each one is in use immediately.',

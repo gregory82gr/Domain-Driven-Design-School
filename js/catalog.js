@@ -74,6 +74,7 @@ DDD.sections = [
       ['legacy', 'DDD in old code', 'How to grow a model inside a system that has to keep running.'],
       ['modular-monolith', 'The modular monolith', 'How to have boundaries without a network between them.'],
       ['context-to-service', 'When a context becomes a service', 'How to decide with reasons, not with fashion.'],
+      ['stay-or-split', 'Stay or split?', 'One program or services: how to name the pain, try the cheapest answer and know the price.'],
       ['event-sourcing', 'Event sourcing', 'How to store what happened instead of how things are.']
     ] }]
   },
