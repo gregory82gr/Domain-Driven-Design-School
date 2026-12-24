@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DDD School</title>
+  <meta name="description" content="Learn Domain-Driven Design in C# by repairing a system that contradicts itself: interactive lessons, fine distinctions between concepts, and a real .NET project with tests.">
+  <meta name="theme-color" content="#0b6e8a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://gregory82gr.github.io/Domain-Driven-Design-School/">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Link previews (Viber, WhatsApp, Facebook, Messenger, LinkedIn, Slack, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DDD School">
+  <meta property="og:title" content="DDD School">
+  <meta property="og:description" content="Learn Domain-Driven Design in C# by repairing a system that contradicts itself: interactive lessons, fine distinctions between concepts, and a real .NET project with tests.">
+  <meta property="og:url" content="https://gregory82gr.github.io/Domain-Driven-Design-School/">
+  <meta property="og:image" content="https://gregory82gr.github.io/Domain-Driven-Design-School/icons/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://gregory82gr.github.io/Domain-Driven-Design-School/icons/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DDD School: one system, one meaning for every word">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DDD School">
+  <meta name="twitter:description" content="Learn Domain-Driven Design in C# by repairing a system that contradicts itself: interactive lessons, fine distinctions between concepts, and a real .NET project with tests.">
+  <meta name="twitter:image" content="https://gregory82gr.github.io/Domain-Driven-Design-School/icons/og-image.jpg">
+  <meta name="twitter:image:alt" content="DDD School: one system, one meaning for every word">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DDD School">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem('ddd.theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+    // Opening animation: the full one once per visit (tab or app window), a short fade on a refresh. Styles: "opening" in app.css.
+    (function () {
+      var seen = true; // without session storage it would play on every load, so then it never plays
+      try { seen = sessionStorage.getItem('ddd.intro'); sessionStorage.setItem('ddd.intro', '1'); } catch (e) { /* storage is blocked */ }
+      document.documentElement.classList.add(seen ? 'intro-fade' : 'intro-play');
+    })();
+    // Chrome and Edge can offer the install prompt before app.js has loaded: keep it for the Install button.
+    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.dddInstallPrompt = e; });
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Opening animation. The boxes and arrows end up as icons/icon.svg; the page loads behind it. -->
+  <div id="intro" aria-hidden="true">
+    <svg viewBox="0 0 512 512">
+      <defs>
+        <linearGradient id="introBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        <radialGradient id="introShine" cx=".25" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="intro-tile"><rect width="512" height="512" rx="112" fill="url(#introBg)"/><rect width="512" height="512" rx="112" fill="url(#introShine)"/></g>
+      <g class="intro-lines"><path pathLength="1" d="M216 92H152A60 60 0 0 0 92 152V360A60 60 0 0 0 152 420H360A60 60 0 0 0 420 360V152A60 60 0 0 0 360 92H296"/><path pathLength="1" d="M256 190V252M256 252L192 300M256 252L320 300"/></g>
+      <g class="intro-box" style="--x:0px;--y:-150px;--d:0s"><rect x="196" y="112" width="120" height="96" rx="22"/><path fill="#0f766e" opacity=".55" d="M196 144h120v8H196z"/></g>
+      <g class="intro-box" style="--x:-170px;--y:90px;--d:.2s"><rect x="140" y="286" width="96" height="84" rx="42"/></g>
+      <g class="intro-box" style="--x:170px;--y:90px;--d:.4s"><rect x="276" y="286" width="96" height="84" rx="20"/></g>
+    </svg>
+  </div>
+  <script>
+    // A tap, a click, a scroll or a key skips the opening animation. It leaves by itself in CSS, even if this script fails.
+    (function () {
+      var root = document.documentElement, intro = document.getElementById('intro');
+      if (!root.classList.contains('intro-play')) { intro.remove(); return; }
+      var skipOn = ['pointerdown', 'wheel', 'keydown'];
+      function skip() { intro.classList.add('skipped'); }
+      function done(e) {
+        if (e && e.target !== intro) return;
+        skipOn.forEach(function (t) { removeEventListener(t, skip); });
+        root.classList.remove('intro-play');
+        intro.remove();
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+      skipOn.forEach(function (t) { addEventListener(t, skip, { passive: true }); });
+      intro.addEventListener('animationend', done);
+      // The animation is gone before a slow finger lifts: without this the tap would open the link of the page below.
+      intro.addEventListener('pointerdown', function () {
+        function swallow(e) { e.preventDefault(); e.stopPropagation(); }
+        function lifted() {
+          removeEventListener('pointerup', lifted, true);
+          removeEventListener('pointercancel', lifted, true);
+          setTimeout(function () { removeEventListener('click', swallow, true); }, 100); // the click comes right after
+        }
+        addEventListener('click', swallow, true);
+        addEventListener('pointerup', lifted, true);
+        addEventListener('pointercancel', lifted, true);
+      });
+    })();
+  </script>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="#/">
+      <img src="icons/icon.svg" alt="" width="28" height="28">
+      <span>DDD <b>School</b></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="offline-pill" id="offlinePill" hidden>Offline</span>
+      <button class="btn btn-ghost" id="installBtn" type="button" data-install aria-haspopup="dialog" title="Install the app for offline use"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5 4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install<span class="install-long"> app</span></span></button>
+      <button class="search-btn" id="searchBtn" aria-label="Search" aria-haspopup="dialog" title="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <a class="icon-btn" id="glossBtn" href="#/glossary" aria-label="Glossary" title="Glossary">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="icon-btn" id="helpBtn" aria-label="Help for this page" title="Help for this page">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.8v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
+      </button>
+      <a class="icon-btn" id="aboutBtn" href="#/about" aria-label="About the app and its creator" title="About">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.2" fill="currentColor"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Pages"></nav>
+    <div class="scrim" id="scrim" hidden></div>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Main sections">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a>
+    <a href="#/why" data-nav="why"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why</span></a>
+    <a href="#/strategic" data-nav="strategic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Strategy</span></a>
+    <a href="#/tactical" data-nav="tactical"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tactics</span></a>
+    <a href="#/application" data-nav="application"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9h18M8 13l2 2-2 2M13 17h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>App</span></a>
+    <a href="#/contexts" data-nav="contexts"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5h8v8H3zM13 11h8v8h-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h4v2M9 19H5v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bridge</span></a>
+    <a href="#/evolving" data-nav="evolving"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Evolve</span></a>
+    <a href="#/labs" data-nav="labs"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Project</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Only the app shell. js/loader.js loads the content of a page when it is opened. -->
+  <script src="js/catalog.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

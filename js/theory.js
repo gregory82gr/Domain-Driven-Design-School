@@ -1,0 +1,158 @@
+/* The Overview of each section (#/<section>). Blocks: { title, html?, widget?, reading?, after?, figure? }. The Overview of the Labs is in js/labs/overview.js. */
+window.DDD = window.DDD || {};
+(function () {
+  const code = src => `<pre class="code">${src.trim().split('\n').map(DDD.highlightLine).join('\n')}</pre>`;
+  const { T, box, arrow } = DDD.fig;
+
+  /* One change request at a time: which way of thinking answers it? */
+  DDD.widgets.oodOrDdd = () => DDD.widgets.sides({
+    start: 'Six things that people said in one week. Whose question is each one?',
+    all: 'Notice that none of them could be answered with the other way of thinking.',
+    sides: [['ood', 'OOD', 'a question for OOD'], ['ddd', 'DDD', 'a question for DDD']],
+    items: [
+      ['Another ranking method', '\u201CWe want to switch between two algorithms without touching the rest.\u201D', 'ood', 'It is about flexible code. An interface with two implementations solves it in any kind of program.'],
+      ['Two causes for one incident', '\u201CWhich of the two screens is right?\u201D', 'ddd', 'No interface can tell you. Somebody has to say what each screen means by cause.'],
+      ['A class of 2,000 lines', '\u201CEvery change breaks something else in it.\u201D', 'ood', 'Too many responsibilities in one class. You see it without knowing anything about power plants.'],
+      ['Case and evidence', '\u201CMay they be saved separately?\u201D', 'ddd', 'It depends on a rule of the business: no verdict without evidence.'],
+      ['Tests that need a clock', '\u201CThe test fails after midnight.\u201D', 'ood', 'Pass the clock in from outside. It is a dependency, not a business rule.'],
+      ['The word \u201Cunit\u201D', '\u201CA reactor unit, or a unit of measurement?\u201D', 'ddd', 'One word with two meanings is a border between two models.']]
+  });
+
+  DDD.theory = {
+    why: [
+      {
+        title: 'What DDD is for',
+        html: `<p>Some software is hard because of the machine: it must be fast, or small, or run on ten thousand computers. Other software is hard because of the <b>business</b>: the rules are many, they have exceptions, and people use the same word for different things.</p>
+<p><b>Domain-Driven Design</b> (DDD) is for the second kind. Eric Evans described it in 2003. It says three things:</p>
+<ol>
+  <li><b>Speak one language.</b> The people who know the business and the people who write the code use the same words, and the words are in the code.</li>
+  <li><b>Draw borders around meanings.</b> A word may mean something else in another part of the business. Each meaning gets its own model.</li>
+  <li><b>Let the model keep the rules.</b> A rule lives in one place, in the object it protects, so that nobody can forget it.</li>
+</ol>
+<p>None of the three needs a framework. In this school you do them in plain C#.</p>`
+      },
+      {
+        title: 'Object-oriented design and DDD',
+        html: `<p>If you know C#, you already know <b>object-oriented design</b> (OOD): encapsulation, interfaces, the SOLID principles, design patterns. So what is new? People often answer \u201Cnothing\u201D or \u201Ceverything\u201D. Both are wrong, because the two answer <b>different questions</b>.</p>
+<div class="table-scroll"><table class="notation vs-table">
+<thead><tr><th></th><th>Object-oriented design</th><th>Domain-Driven Design</th></tr></thead>
+<tbody>
+<tr><th>The question</th><td data-label="Object-oriented design">How do I divide this code into objects, so that it is easy to change?</td><td data-label="Domain-Driven Design">What does the business mean, which rules must hold, and where does each meaning end?</td></tr>
+<tr><th>You start from</th><td data-label="Object-oriented design">Responsibilities and dependencies in the code</td><td data-label="Domain-Driven Design">A conversation with the people who know the domain</td></tr>
+<tr><th>The names</th><td data-label="Object-oriented design">Any clear name, also technical ones: <code>Handler</code>, <code>Strategy</code></td><td data-label="Domain-Driven Design">The words of the experts: <code>RootCauseCase</code>, <code>Verdict</code></td></tr>
+<tr><th>The size</th><td data-label="Object-oriented design">A class, or a few classes that work together</td><td data-label="Domain-Driven Design">From one word up to a map of the whole system and its teams</td></tr>
+<tr><th>Protection</th><td data-label="Object-oriented design">An object protects <b>its own</b> state</td><td data-label="Domain-Driven Design">An aggregate protects rules that cover <b>several</b> objects, in every save</td></tr>
+<tr><th>Typical tools</th><td data-label="Object-oriented design">Encapsulation, polymorphism, SOLID, design patterns</td><td data-label="Domain-Driven Design">Shared language, bounded contexts, value objects, entities, aggregates, domain events</td></tr>
+<tr><th>A good result</th><td data-label="Object-oriented design">You change one part, and the rest doesn\u2019t notice</td><td data-label="Domain-Driven Design">An expert reads the names and the tests and says: yes, this is how it works</td></tr>
+<tr><th>Useful for</th><td data-label="Object-oriented design">All object-oriented software: a game, a compiler, a driver, a DDD model</td><td data-label="Domain-Driven Design">Software with many business rules, words that people argue about, and a long life</td></tr>
+</tbody></table></div>`
+      },
+      {
+        title: 'The same rule, two ways of thinking',
+        html: `<p>The rule: <em>an investigation can\u2019t be closed without evidence.</em> Here is a class that follows good object-oriented advice. Its data is private, and it depends on an interface:</p>
+${code(`
+public sealed class CaseCloser(ICaseRepository cases, ICloseValidator validator)
+{
+    public void Close(string id, string cause)
+    {
+        var item = cases.Find(id);
+        if (!validator.CanClose(item)) throw new InvalidOperationException("Validation failed");
+        item.SetStatus("Closed");
+        item.SetResult(cause);
+        cases.Save(item);
+    }
+}`)}
+<p>It is tidy, and you can test it. But another class can still call <code>SetStatus("Closed")</code>. And if you show it to an engineer, they recognize nothing. DDD asks who owns the rule, and what the experts call this moment:</p>
+${code(`
+public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issuedAt)
+{
+    MustBeOpen();
+    if (_evidence.Count == 0) throw new DomainRuleViolation("A case can't close without evidence.");
+    // ... the cause must be one of the hypotheses, and somebody must sign
+    Verdict = new Verdict(cause, hypothesis.Confidence, issuedBy, issuedAt);
+}`)}
+<p>Look closely: the second version is <b>also object-oriented</b>. It even uses encapsulation better. DDD didn\u2019t bring a new technique. It brought the question that told us <b>what</b> to encapsulate: the case together with its evidence and its verdict, under a name that engineers use.</p>`
+      },
+      {
+        title: 'They work together',
+        figure: () => ({
+          w: 480, h: 330, title: 'From the conversation to the code',
+          svg: box('talk', 20, 20, 440, 56, 'c-amber', 'Conversation with experts', 'words, rules, exceptions') +
+            arrow(240, 76, 240, 104) +
+            box('strategic', 20, 106, 440, 56, 'c-violet', 'DDD, strategic', 'where does each meaning hold?') +
+            arrow(240, 162, 240, 190) +
+            box('tactical', 20, 192, 440, 56, 'c-green', 'DDD, tactical', 'which rules hold together, and who guards them?') +
+            arrow(240, 248, 240, 276) +
+            box('ood', 20, 278, 440, 46, 'c-blue', 'OOD: clean classes that do it'),
+          parts: {
+            talk: ['Conversation', 'OOD doesn\u2019t say much about this step. For DDD it is where the work begins, and you return to it all the time.'],
+            strategic: ['Strategic design', 'Which models do we need? OOD has no tool for this, because it works inside one model.'],
+            tactical: ['Tactical design', 'Value objects, entities and aggregates. Here DDD and OOD overlap: an aggregate is encapsulation for a group of objects.'],
+            ood: ['OOD', 'Small classes, clear dependencies, replaceable parts. Without it, a good model becomes code that nobody dares to touch.']
+          },
+          caption: 'Tap a step. In C# we build the model with objects, so DDD needs good OOD. The ideas also work in functional languages, for example in F#.'
+        }),
+        html: `<h3>Which one do you need?</h3>
+<ul>
+  <li><b>OOD alone is enough</b> when the difficulty is technical: a parser, a drawing library, a small tool. There is no expert whose words you have to understand.</li>
+  <li><b>Neither is needed in depth</b> when the program only stores and shows data. A simple page over a table is a good solution, not a lazy one.</li>
+  <li><b>Add strategic DDD</b> when several teams or departments use the same words, even if the code inside each part is simple.</li>
+  <li><b>Add tactical DDD</b> in the part where the rules are many and mistakes are expensive. Usually that is a small part of the system.</li>
+</ul>`
+      },
+      {
+        title: 'Whose question is it?',
+        html: '<p>Try it with six remarks from the team that looks after NEXUS-1.</p>',
+        widget: 'oodOrDdd'
+      },
+      {
+        title: 'Why DDD matters in critical systems',
+        html: `<p>In critical systems, such as spacecraft, aircraft, power plants or banks, many serious software errors start before any code is written. Robyn Lutz studied <a href="https://www.academia.edu/845001/Analyzing_software_requirements_errors_in_safety_critical_embedded_systems" target="_blank" rel="noopener">387 software errors of the Voyager and Galileo spacecraft</a> (1993). Among the safety-related functional faults, errors in recognizing the requirements were the main cause: 62% on Voyager and 79% on Galileo.</p>
+<p>DDD works on exactly that problem. It gives experts and developers one language, makes the borders between models visible, and puts the rules where they can be read and tested.</p>
+<h3>How strong is this argument?</h3>
+<p>It is a <b>reasoned argument, not a measured result</b>. We think you should know the difference:</p>
+<ul>
+  <li><b>Well documented:</b> misunderstood requirements and interfaces are a frequent source of serious faults. The study is older than DDD and doesn\u2019t test it.</li>
+  <li><b>Some evidence:</b> a <a href="https://arxiv.org/abs/2310.01905v4" target="_blank" rel="noopener">review of 36 studies about DDD</a> gives a positive picture, mostly about code that is easier to maintain. 17 of the 36 had no concrete measurements.</li>
+  <li><b>Not shown:</b> we found no study that measures whether DDD makes a system safer or prevents accidents.</li>
+</ul>
+<h3>Where it fits</h3>
+<p>The link is most direct in <b>banking</b>. One published example is the <a href="https://arxiv.org/pdf/1704.04173" target="_blank" rel="noopener">currency exchange system of Danske Bank</a>, which was divided with the help of bounded contexts. In <b>nuclear, aviation and space</b>, it fits best in the software <b>around</b> the safety function: monitoring, planning, analysis and digital twins.</p>
+<p>DDD doesn\u2019t replace hazard analysis, safety standards such as DO-178C for aircraft, or formal verification. It can give them a clearer model to start from. NEXUS-1, our example, is a teaching system for monitoring. It is not a reactor protection system.</p>`
+      },
+      {
+        title: 'What we build on',
+        reading: [
+          ['Eric Evans, <em>Domain-Driven Design</em> (2003).', 'The original. Its second half, about boundaries, is what most teams discover too late.'],
+          ['Vaughn Vernon, <em>Implementing Domain-Driven Design</em> (2013).', 'Tactical design in detail, with many wrong turns explained.'],
+          ['Scott Wlaschin, <em>Domain Modeling Made Functional</em> (2018).', 'DDD without object orientation, in F#. The best proof that the two are different things.'],
+          ['Grigorios Agathangelidis, <em>From Domain to Twin</em> and <em>From Context to Flow</em> (2026).', 'DDD explained with NEXUS-1, the system of this school.']
+        ]
+      }
+    ],
+    strategic: [{
+      title: 'What this level is about',
+      html: `<p>Strategic design comes before classes. It asks where a word changes its meaning, which part of the business deserves the best work, and who owns each fact. You met the idea in <a href="#/why/two-truths">One incident, two truths</a>.</p>
+<p><b>Don\u2019t confuse it with architecture.</b> Architecture decides how programs run and communicate. Strategic design decides what each part <em>means</em>. One can change without the other. More pairs like this are in <a href="#/distinctions">Fine distinctions</a>.</p>`
+    }],
+    tactical: [{
+      title: 'What this level is about',
+      html: `<p>Tactical design builds the model <b>inside</b> one border. Most of its tools answer a single question:</p>
+<div class="table-scroll"><table class="notation vs-table">
+<thead><tr><th>Building block</th><th>The question it answers</th><th>In NEXUS-1</th></tr></thead>
+<tbody>
+<tr><th>Value object</th><td data-label="The question it answers">What does this value mean, and which values are possible?</td><td data-label="In NEXUS-1"><code>SignalTag</code>, <code>ConfidenceScore</code></td></tr>
+<tr><th>Entity</th><td data-label="The question it answers">What stays the same thing while its data changes?</td><td data-label="In NEXUS-1"><code>Hypothesis</code></td></tr>
+<tr><th>Aggregate</th><td data-label="The question it answers">What must be right together, in every save?</td><td data-label="In NEXUS-1"><code>RootCauseCase</code> with its evidence</td></tr>
+<tr><th>Domain event</th><td data-label="The question it answers">What happened that others may want to know?</td><td data-label="In NEXUS-1"><code>CaseClosed</code></td></tr>
+<tr><th>Domain service</th><td data-label="The question it answers">Where does a rule go that belongs to no single object?</td><td data-label="In NEXUS-1">Ranking the causes with the causal graph</td></tr>
+</tbody></table></div>`
+    }, {
+      title: 'Where to begin',
+      html: `<p>Read <a href="#/tactical/value-objects">Value objects</a> first and <a href="#/tactical/root-cause-case">The aggregate</a> second. Value objects are the cheapest step in the whole of DDD: you can introduce one today, in any codebase, and nobody has to agree with a new architecture.</p>`
+    }],
+    application: [{ title: 'What this level is about', html: '<p>A model does nothing on its own. Something has to load it, ask it and save it. This level builds that part, and shows how to keep the business rules from leaking into it.</p>' }],
+    contexts: [{ title: 'What this level is about', html: '<p>Once every meaning has its own model, the models have to talk to each other. This level is about contracts and translation, and about messages that arrive late, twice or never.</p>' }],
+    evolving: [{ title: 'What this level is about', html: '<p>Very few people start with an empty folder. This level brings a model into a system that already runs, and asks calmly when a system should be split at all.</p>' }]
+  };
+})();

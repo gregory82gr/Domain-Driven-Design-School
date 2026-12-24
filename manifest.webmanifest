@@ -1,0 +1,19 @@
+{
+  "name": "DDD School",
+  "short_name": "DDD School",
+  "description": "Learn Domain-Driven Design in C# by repairing a system that contradicts itself: interactive lessons, fine distinctions between concepts, and a real .NET project with tests.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1020",
+  "theme_color": "#0b6e8a",
+  "categories": ["education", "developer tools"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
