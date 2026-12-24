@@ -1,0 +1,93 @@
+/* Offline support: precache the whole app.
+   The app shell (HTML/CSS/manifest and the scripts in index.html) is network-first, so an online
+   visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
+   of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
+   Bump VERSION whenever you change any file so the precache is refreshed too. */
+const VERSION = 'v0.1.0';
+const CACHE = `ddd-${VERSION}`;
+const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './css/app.css',
+  './js/app.js',
+  './js/catalog.js',
+  './js/distinctions.js',
+  './js/engine.js',
+  './js/figures.js',
+  './js/glossary.js',
+  './js/help.js',
+  './js/labs.js',
+  './js/labs/code-nexus.js',
+  './js/labs/nexus.js',
+  './js/labs/overview.js',
+  './js/lesson.js',
+  './js/lessons/root-cause-case.js',
+  './js/lessons/two-truths.js',
+  './js/lessons/value-objects.js',
+  './js/loader.js',
+  './js/pages.js',
+  './js/practice.js',
+  './js/practice/root-cause-case.js',
+  './js/practice/two-truths.js',
+  './js/practice/value-objects.js',
+  './js/progress.js',
+  './js/search.js',
+  './js/theory.js',
+  './js/umlkit.js',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('ddd-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+const fresh = req => fetch(req, { cache: 'no-cache' }).then(res => {
+  if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  return res;
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Navigations: latest index.html from the network, cached shell when offline.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch('./index.html', { cache: 'no-cache' })
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return res; })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+  // Content of the pages: from the cache at once, refreshed for the next time.
+  if (url.pathname.endsWith('.js') && !SHELL.includes(url.pathname)) {
+    event.respondWith(caches.match(req).then(cached => {
+      const latest = fresh(req);
+      if (cached) event.waitUntil(latest.catch(() => {}));
+      return cached || latest;
+    }));
+    return;
+  }
+  // App shell: network-first so new deploys show up immediately.
+  if (/\.(js|css|html|webmanifest)$/.test(url.pathname)) {
+    event.respondWith(fresh(req).catch(() => caches.match(req)));
+    return;
+  }
+  // Everything else (icons): cache-first with background refresh.
+  event.respondWith(caches.match(req).then(cached => cached || fresh(req)));
+});

@@ -1,0 +1,297 @@
+/* Fine distinctions (#/distinctions, and "Don't mix these up" in the lessons): pairs that are easy to confuse.
+   ask: the one question that tells them apart. cost: what goes wrong when they are mixed up.
+   cases: [example, 'isA' | 'isB', why], where the key names the right side. pages: the lessons that show the pair. */
+window.DDD = window.DDD || {};
+
+DDD.distinctionGroups = [
+  ['big', 'The big picture'],
+  ['boundary', 'Boundaries and meaning'],
+  ['model', 'Building blocks of a model'],
+  ['rules', 'Rules and refusals'],
+  ['happens', 'Things that happen'],
+  ['nexus', 'The words of NEXUS-1']
+];
+
+DDD.distinctions = [
+  /* ---------- the big picture ---------- */
+  {
+    id: 'ood-ddd', cat: 'big', a: 'Object-oriented design', b: 'Domain-Driven Design', pages: [],
+    ask: 'Is the question about the shape of the code, or about what the business means?',
+    isA: 'Decides how to divide code into objects: who does what, who knows whom, what is hidden.',
+    isB: 'Decides what the software has to say about the business: which words, which rules, and where each meaning holds.',
+    cost: 'Perfectly designed objects can describe the wrong thing. A perfect understanding of the business can end up in code nobody can change.',
+    cases: [
+      ['\u201CThis class has five reasons to change. Let\u2019s split it.\u201D', 'isA', 'It is about responsibilities in code. The answer would be the same in a game or a compiler.'],
+      ['\u201CWhen the analyst says <em>cause</em>, do they mean the same as the operator?\u201D', 'isB', 'No class diagram can answer that. Only the people of the domain can.'],
+      ['\u201CWhich facts must be right together at the moment we save?\u201D', 'isB', 'It is a question about the business. The answer becomes the boundary of an aggregate.']]
+  },
+  {
+    id: 'domain-model', cat: 'big', a: 'Domain', b: 'Domain model', pages: ['two-truths'],
+    ask: 'Would it still exist if you switched off all the computers?',
+    isA: 'The part of the world that the software is about: units, signals, alarms and the people who investigate them.',
+    isB: 'A chosen simplification of the domain, good enough to solve one problem. It lives in heads, conversations and code.',
+    cost: 'If you think the model is the domain, you try to put everything in it, and it fits no purpose well.',
+    cases: [
+      ['A valve that reacts more slowly every month', 'isA', 'The valve is real. It gets slower whether we model it or not.'],
+      ['<code>RootCauseCase</code>, which leaves out the color of the valve', 'isB', 'Leaving things out on purpose is what makes a model useful.'],
+      ['The habits of an experienced operator', 'isA', 'They belong to the world. We may choose to model some of them.']]
+  },
+  {
+    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: [],
+    ask: 'Does it draw a border, or does it build something inside one?',
+    isA: 'Finds the parts of the business, where each meaning holds, and how the parts work together.',
+    isB: 'Builds the model inside one boundary, with value objects, entities, aggregates and events.',
+    cost: 'Teams that start with the tactical part get beautiful aggregates for a word that means three things.',
+    cases: [
+      ['\u201CIncident Analysis and Root Cause should have separate models.\u201D', 'isA', 'It decides where a meaning ends.'],
+      ['\u201CA confidence score should be a value object.\u201D', 'isB', 'It is a building block inside one model.'],
+      ['\u201CWe buy the login system. We build the diagnosis ourselves.\u201D', 'isA', 'It decides where the effort goes.']]
+  },
+  /* ---------- boundaries ---------- */
+  {
+    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['two-truths'],
+    ask: 'Do we find it in the business, or do we decide it in the software?',
+    isA: 'A part of the business problem, such as diagnosing faults. It was there before the software.',
+    isB: 'A boundary that we draw in the solution. Inside it, every word has one meaning.',
+    cost: 'They often match one to one, so they look like the same thing. In old systems one context may cover three subdomains, and seeing that is the first step to repairing it.',
+    cases: [
+      ['Finding the origin of a fault, as an activity of the plant', 'isA', 'People did it with paper before there was software.'],
+      ['The project <code>Nexus.RootCause</code>, where <em>verdict</em> means a signed conclusion', 'isB', 'It is a decision about software and language.'],
+      ['An old program in which alarms, causes and reports share one model', 'isB', 'It is one (too large) context that covers several subdomains.']]
+  },
+  {
+    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths'],
+    ask: 'Is it a border of meaning, or a unit that you deploy?',
+    isA: 'A border of meaning and ownership. It can be a project inside one program.',
+    isB: 'A program that is deployed and runs on its own, and talks to others over a network.',
+    cost: 'If every context becomes a service, you pay for a network before you know that the borders are right. Moving a border between two services is far more expensive.',
+    cases: [
+      ['Two C# projects in one process, each with its own class <code>Incident</code>', 'isA', 'There are two meanings and one deployment. That is fine.'],
+      ['\u201CWe need ten copies of this part when traffic is high.\u201D', 'isB', 'Scaling is a reason to deploy something separately. It says nothing about meaning.'],
+      ['\u201CHere <em>unit</em> means a reactor unit, there a unit of measurement.\u201D', 'isA', 'One word with two meanings is the clearest sign of a border.']]
+  },
+  {
+    id: 'language-glossary', cat: 'boundary', a: 'Ubiquitous language', b: 'Company glossary', pages: ['two-truths'],
+    ask: 'Does the word hold inside one context, or is it supposed to hold everywhere?',
+    isA: 'The words that experts and developers share inside one bounded context, in talk, tests and code.',
+    isB: 'One list of definitions for the whole organization, usually in a document.',
+    cost: '\u201CUbiquitous\u201D means everywhere in the work of one team, not everywhere in the company. A definition that must please everybody ends up saying nothing.',
+    cases: [
+      ['The method <code>CloseWithVerdict</code>, and an engineer who says \u201Cwe closed it with a verdict\u201D', 'isA', 'The same words are in the conversation and in the code.'],
+      ['\u201CIncident: any event of interest to any department.\u201D', 'isB', 'It covers everybody and helps nobody to decide anything.'],
+      ['A test named <code>A_case_cannot_close_without_evidence</code>', 'isA', 'An expert can read it and say if it is true.']]
+  },
+  {
+    id: 'contradiction-context', cat: 'boundary', a: 'A contradiction', b: 'Two meanings', pages: ['two-truths'],
+    ask: 'Are these two answers to one question, or answers to two questions?',
+    isA: 'Two answers to the same question. At least one of them is wrong, and somebody has to find out which.',
+    isB: 'Two questions that happen to use the same word. Both answers can be right, each in its own context.',
+    cost: 'If you separate the models, a real mistake can hide behind the border. If you merge them, one of two correct answers is lost.',
+    cases: [
+      ['Two screens show a different start time for the same reactor trip', 'isA', 'A trip starts once. One of the clocks or one of the records is wrong.'],
+      ['The most damaged part is the bearing. The part that started it is the valve.', 'isB', 'Damage and origin are two questions. Both answers can be true.'],
+      ['Two reports about the <b>origin</b> of one fault: the valve, and the bearing', 'isA', 'It is the same question, so an engineer has to decide.']]
+  },
+  /* ---------- building blocks ---------- */
+  {
+    id: 'entity-value', cat: 'model', a: 'Entity', b: 'Value object', pages: ['value-objects'],
+    ask: 'If two of them have exactly the same data, do you still care which is which?',
+    isA: 'You care. It has an identity that stays the same while its data changes.',
+    isB: 'You don\u2019t. It is only its values, so two equal ones can replace each other.',
+    cost: 'A value object with an id needs tracking for no reason. An entity compared by its data turns two different things into one.',
+    cases: [
+      ['Two cases opened on the same day, for the same unit, with no evidence yet', 'isA', 'They look the same, but they are two investigations.'],
+      ['66% confidence, computed twice', 'isB', 'There is no \u201Cfirst 66%\u201D and \u201Csecond 66%\u201D.'],
+      ['A hypothesis whose confidence went from 7% to 40%', 'isA', 'It changed, and it is still the same hypothesis.']]
+  },
+  {
+    id: 'value-record', cat: 'model', a: 'Value object', b: 'C# record', pages: ['value-objects'],
+    ask: 'Is it an idea of the domain, or a feature of the language?',
+    isA: 'An idea: a value with a meaning, a rule and no identity.',
+    isB: 'A tool of C#: a type that gets equality by value for free. It knows nothing about your rules.',
+    cost: 'A <code>record</code> with a public <code>string</code> and no check is just a string with a longer name.',
+    cases: [
+      ['<code>record Tag(string Value);</code> that accepts an empty text', 'isB', 'Equality is there. The meaning and the rule are missing.'],
+      ['<code>SignalTag.Parse</code>, which refuses \u201Cvalve\u201D', 'isA', 'If you have a <code>SignalTag</code>, it has the right form.'],
+      ['A sealed class with its own <code>Equals</code> and a checked constructor', 'isA', 'It works without the keyword <code>record</code>. The idea is what counts.']]
+  },
+  {
+    id: 'value-dto', cat: 'model', a: 'Value object', b: 'DTO', pages: ['value-objects'],
+    ask: 'Does it protect a meaning, or does it carry data across a border?',
+    isA: 'Lives inside the model and can\u2019t be invalid.',
+    isB: 'A data transfer object: carries data to a screen or another program. It must be able to hold wrong input, or you couldn\u2019t report it.',
+    cost: 'If a DTO enters the model, every method has to check it again. If a value object is your public contract, you can\u2019t change it without breaking others.',
+    cases: [
+      ['The body of a web request, with a <code>string?</code> for every field', 'isB', 'It says what somebody sent, which may be nonsense.'],
+      ['<code>TimeWindow</code>, which can\u2019t end before it starts', 'isA', 'It protects a rule.'],
+      ['A row of the nightly import with the text \u201C66,0\u201D', 'isB', 'It becomes a <code>ConfidenceScore</code> only after it has been read and checked.']]
+  },
+  {
+    id: 'aggregate-root', cat: 'model', a: 'Aggregate', b: 'Aggregate root', pages: ['root-cause-case'],
+    ask: 'Do you mean the whole house, or its front door?',
+    isA: 'The whole group: the case with its evidence, its hypotheses and its verdict.',
+    isB: 'The one entity of the group that others may talk to: <code>RootCauseCase</code>.',
+    cost: 'If you hear \u201Caggregate\u201D and think of one class, you forget that the rules cover everything inside.',
+    cases: [
+      ['What is loaded and saved in one piece', 'isA', 'The whole group goes together.'],
+      ['The object whose id other parts of the system may keep', 'isB', 'Others know only the root.'],
+      ['The class with the method <code>CloseWithVerdict</code>', 'isB', 'Commands go to the root, which checks the rules of the group.']]
+  },
+  {
+    id: 'aggregate-graph', cat: 'model', a: 'Aggregate', b: 'Connected objects', pages: ['root-cause-case'],
+    ask: 'Must they be right <em>together</em> at the moment you save, or do they only know each other?',
+    isA: 'A group with common rules that must hold in every save.',
+    isB: 'Things that have a relationship. Almost everything in a domain is connected to almost everything else.',
+    cost: 'If a connection is enough to belong, one case pulls the unit, the unit pulls the plant, and every save locks everything.',
+    cases: [
+      ['A case and its evidence', 'isA', 'The rule \u201Cno verdict without evidence\u201D needs both.'],
+      ['A case and the reactor unit it is about', 'isB', 'No rule of the case needs the unit itself. The id is enough.'],
+      ['A case and the engineer who signed the verdict', 'isB', 'The case keeps who signed. The engineer has a life of their own.']]
+  },
+  {
+    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['root-cause-case'],
+    ask: 'Does it come from the rules of the business, or from the way the data is stored?',
+    isA: 'Something with an identity in the domain, and with behavior.',
+    isB: 'A class that EF Core maps to a table and tracks. It needs a key, not a meaning.',
+    cost: 'One class can be both, and often is. The trouble starts when the tables decide what the model looks like.',
+    cases: [
+      ['A class made only because a many-to-many relationship needs a table', 'isB', 'No expert has ever talked about it.'],
+      ['<code>Hypothesis</code>, which can be rejected with a reason', 'isA', 'It has an identity and a behavior in the domain. EF Core may store it too.'],
+      ['\u201CIt has a primary key, so it is an entity.\u201D', 'isB', 'That is how a database sees it. A value object may also be stored in a table with a key.']]
+  },
+  {
+    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['root-cause-case'],
+    ask: 'Does it <em>decide</em> something about the business, or does it only arrange the work?',
+    isA: 'A rule or calculation of the domain that belongs to no single object.',
+    isB: 'Runs a use case: loads, asks the model, saves, writes the log. It decides nothing about the business.',
+    cost: 'Rules that slip into application services are the usual way in which a good model becomes empty again.',
+    cases: [
+      ['Rank the possible causes, using the alarms <b>and</b> the causal graph', 'isA', 'It is knowledge of the domain, and it needs more than one object.'],
+      ['Find the case, ask it to close, write the audit line', 'isB', 'This is what <code>DiagnosticsDesk</code> does after sprint 3.'],
+      ['<code>if (evidence.Count == 0) return Error(...)</code> in a web controller', 'isA', 'This one is a rule of the domain in the wrong place. Here it doesn\u2019t even need a service: it belongs in the aggregate.']]
+  },
+  {
+    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['root-cause-case'],
+    ask: 'Do you <em>ask</em> the object to do something, or do you <em>set</em> its data from outside?',
+    isA: 'Objects with the data and the rules together. Methods have the names of business actions.',
+    isB: 'Classes with only get and set. The rules live in services around them.',
+    cost: 'An anemic model costs as much as a rich one, and protects as little as a dictionary. For plain data entry it can still be the right, simple choice.',
+    cases: [
+      ['<code>row.Status = "Closed"; row.Verdict = "FV-104";</code>', 'isB', 'Anybody can write the two lines, or only one of them.'],
+      ['<code>rootCauseCase.CloseWithVerdict("FV-104", "engineer-2210", now)</code>', 'isA', 'The case decides if that is possible.'],
+      ['Private setters everywhere, but a public method <code>SetStatus(string)</code>', 'isB', 'It only looks closed. The caller still decides everything.']]
+  },
+  /* ---------- rules ---------- */
+  {
+    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case'],
+    ask: 'Can you check it by looking at the input alone, or do you need to know the state of the object?',
+    isA: 'Asks: does this input make sense at all? It runs at the border, and wrong input is normal there.',
+    isB: 'A rule that must be true for the object, always. If it is ever broken, the program has a bug.',
+    cost: 'If you have only validation, the next caller forgets it. If you have only invariants, users get one error at a time and in the words of the model.',
+    cases: [
+      ['The field \u201Csignal tag\u201D must not be empty', 'isA', 'The input alone tells you.'],
+      ['A closed case has a verdict, and its evidence doesn\u2019t change any more', 'isB', 'You have to know the case.'],
+      ['A case can\u2019t close without evidence', 'isB', 'The input \u201CFV-104\u201D may be perfect. The case still has to say no.']]
+  },
+  {
+    id: 'form-existence', cat: 'rules', a: 'Well formed', b: 'Real', pages: ['value-objects'],
+    ask: 'Can the text itself tell you, or does somebody have to look it up?',
+    isA: 'It has the right form. A value object can guarantee that on its own.',
+    isB: 'The thing it names exists. Only a register can confirm that, today.',
+    cost: 'FV-140 is a perfect name for a valve that doesn\u2019t exist: two digits changed places. If you trust the form, nobody notices.',
+    cases: [
+      ['<code>U1.FW.FV140.POS</code> has at least two parts, separated by dots', 'isA', 'The form is right. That is all the type can promise.'],
+      ['The component register contains FV-104', 'isB', 'It needs a lookup, so it can\u2019t be a rule of the value object.'],
+      ['A tag that existed yesterday and was removed today', 'isB', 'Its form didn\u2019t change. The world did.']]
+  },
+  {
+    id: 'argument-rule', cat: 'rules', a: 'Wrong call', b: 'Refused request', pages: ['root-cause-case'],
+    ask: 'Is the request impossible, or only not allowed right now?',
+    isA: 'The arguments make no sense, such as a score of 66 on a scale from 0 to 1. In the project: <code>ArgumentException</code>.',
+    isB: 'The request makes sense, but a rule of the domain says no. In the project: <code>DomainRuleViolation</code>.',
+    cost: 'The first is a mistake of a programmer or of an import. The second is a normal answer that a user should read in words they know.',
+    cases: [
+      ['A time window that ends before it starts', 'isA', 'There is no moment at which it would be right.'],
+      ['Close a case that has no evidence yet', 'isB', 'Tomorrow, with evidence, the same request is fine.'],
+      ['Reject a hypothesis without giving a reason', 'isB', 'It is a rule of the investigation: a refusal without a reason can\u2019t be audited.']]
+  },
+  /* ---------- things that happen ---------- */
+  {
+    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case'],
+    ask: 'Can somebody still say no?',
+    isA: 'A request, in the imperative: <code>CloseCase</code>. It can be refused.',
+    isB: 'A fact, in the past tense: <code>CaseClosed</code>. It can\u2019t be refused, only reacted to.',
+    cost: 'An \u201Cevent\u201D that expects somebody to obey is a hidden command, and nobody knows who is responsible for it.',
+    cases: [
+      ['\u201CPlease close the case with this verdict.\u201D', 'isA', 'The case may refuse.'],
+      ['\u201CThe hypothesis FT-7 was rejected.\u201D', 'isB', 'It has happened.'],
+      ['<code>SendReportEvent</code>', 'isA', 'The name says event, but it tells somebody what to do.']]
+  },
+  {
+    id: 'domain-integration-event', cat: 'happens', a: 'Domain event', b: 'Integration event', pages: [],
+    ask: 'Who listens: your own context, or somebody else\u2019s?',
+    isA: 'For the inside. It uses the types of the model and can change whenever the model changes.',
+    isB: 'For others. It is a contract with simple types, versions and only what others need.',
+    cost: 'If you publish your domain events, every other team depends on the inside of your model.',
+    cases: [
+      ['It contains a <code>ConfidenceScore</code> and a list of <code>Hypothesis</code>', 'isA', 'These are types of the model. Nobody outside should need them.'],
+      ['JSON with a case id, a component code and <code>"version": 2</code>', 'isB', 'It is a promise to others.'],
+      ['The Compliance team asks you not to rename a field', 'isB', 'Others already depend on it.']]
+  },
+  {
+    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['root-cause-case'],
+    ask: 'Is it there so that something else can happen, or so that somebody can check later?',
+    isA: 'Tells the system that something happened, so that others can react.',
+    isB: 'Tells a person who did what and when. Nothing depends on it, and nobody may change it.',
+    cost: 'If other code reads the audit trail to decide what to do, you can\u2019t change a sentence in it any more.',
+    cases: [
+      ['\u201C17:20:14 engineer-2210 closed RCA-1: FV-104\u201D', 'isB', 'It is written for a person who checks.'],
+      ['<code>CaseClosed</code>, after which a compliance review starts', 'isA', 'Something else happens because of it.'],
+      ['A refused attempt that a security officer wants to see', 'isB', 'Nothing changed in the domain, but somebody wants a record.']]
+  },
+  /* ---------- NEXUS-1 ---------- */
+  {
+    id: 'cause-symptom', cat: 'nexus', a: 'Root cause', b: 'Symptom', pages: ['two-truths'],
+    ask: 'If you repaired only this, would the rest still have happened?',
+    isA: 'Where the chain started. In our incident: the valve FV-104.',
+    isB: 'Something that went wrong because of it, even if it is louder, more damaged or first on the list.',
+    cost: 'Alarms arrive when a value crosses a limit, not when the fault begins. If you repair the loudest alarm, you wait for the next incident.',
+    cases: [
+      ['The bearing of a pump that alarms twice and runs hot, because the valve before it is slow', 'isB', 'It is the most visible part, and it sits further down the chain.'],
+      ['A valve that reacts too slowly, with one low-priority warning after three minutes', 'isA', 'Quiet and late, but everything else follows from it.'],
+      ['The first alarm on the list', 'isB', 'In this incident it was an oscillation near the end of the chain. The order of the alarms is not the order of the causes.']]
+  },
+  {
+    id: 'hypothesis-verdict', cat: 'nexus', a: 'Hypothesis', b: 'Verdict', pages: ['root-cause-case'],
+    ask: 'Has a person taken responsibility for it?',
+    isA: 'A possible cause with a score. There can be many, and they can change.',
+    isB: 'The conclusion that somebody signed. There is one, and it doesn\u2019t change.',
+    cost: 'If the best score counts as a verdict, a program has decided and nobody is responsible.',
+    cases: [
+      ['FV-104, 66%, best in the ranking', 'isA', 'It leads, but nobody has signed it.'],
+      ['\u201CFV-104, signed by engineer-2210 at 17:20\u201D', 'isB', 'A person stands behind it.'],
+      ['A score of 100%', 'isA', 'No score is high enough to sign itself.']]
+  },
+  {
+    id: 'score-probability', cat: 'nexus', a: 'Confidence score', b: 'Probability', pages: ['value-objects'],
+    ask: 'Has anybody checked how often 66% turns out to be right?',
+    isA: 'A number that puts the candidates in order. In NEXUS-1 it is illustrative and only good for ranking.',
+    isB: 'A promise about reality: of 100 cases with 66%, about 66 are like that.',
+    cost: 'Both are numbers from 0 to 1, so they fit in the same variable. A reader who takes a ranking for a probability trusts it too much.',
+    cases: [
+      ['Weights that somebody chose for a graph', 'isA', 'They give an order. Nobody has measured them.'],
+      ['A forecast that was compared with the results of 500 past cases and corrected', 'isB', 'This work is called calibration.'],
+      ['\u201C0.66 is higher than 0.07, so look at the valve first.\u201D', 'isA', 'That is exactly what a ranking is good for.']]
+  },
+  {
+    id: 'recommendation-command', cat: 'nexus', a: 'Recommendation', b: 'Command', pages: [],
+    ask: 'Does something happen if no person agrees?',
+    isA: 'Advice. A person reads it and decides.',
+    isB: 'A request to act that goes to the part that will act.',
+    cost: 'If both have the same type, one forgotten check is enough for advice to be carried out.',
+    cases: [
+      ['\u201CLowering the power by 5% would help.\u201D', 'isA', 'Nothing happens until an operator decides.'],
+      ['The operator presses <b>Approve</b>', 'isB', 'Now somebody has asked for the action.'],
+      ['The output of a learning program', 'isA', 'It may be good advice. In NEXUS-1 it always stays advice.']]
+  }
+];
