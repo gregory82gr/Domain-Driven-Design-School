@@ -45,6 +45,7 @@
 <li><b>Sprint 1:</b> you write tests for behavior that is wrong, and you must not repair it yet.</li>
 <li><b>Sprint 2:</b> four lines of validation, and suddenly you have to decide what a number <em>means</em>.</li>
 <li><b>Sprint 3:</b> some tests fail because they were right about the old world. You have to decide which ones to change.</li>
+<li><b>Sprint 4:</b> 47 alarms arrive, and the most difficult part is <em>not</em> to name a cause.</li>
 </ul>`
     }
   }));
@@ -319,7 +320,7 @@
         decisions: [
           ['Store the status or calculate it?', '<p>Calculate it: a case with a verdict is closed. If you store both, you need a rule that keeps them equal. The best rule is the one that you don\u2019t need.</p>'],
           ['ArgumentException or an exception of our own?', '<p>Both, for different things. A score of 66 is a wrong <b>call</b>. Closing a case without evidence is a reasonable request that is refused <b>now</b>. <code>DomainRuleViolation</code> lets a screen show the message to the user, without showing them programming errors.</p>'],
-          ['Should the case write the audit line?', '<p>No. The audit trail is about who used the system. The case knows about investigations. In sprint 4 the case will announce what happened with a domain event, and others can write it down.</p>'],
+          ['Should the case write the audit line?', '<p>No. The audit trail is about who used the system. The case knows about investigations. In sprint 4 the case announces what happened with a domain event, and others can write it down.</p>'],
           ['Why does the time come in as a parameter?', '<p>So that the model doesn\u2019t need a clock. The desk asks the clock and passes on the answer. The tests of the case need no fake objects at all.</p>']
         ],
         hints: [
@@ -367,7 +368,7 @@
           'I can name the aggregate and its root, and say what the difference is.',
           'I can say for each rule why it is in a value object, in the case or in the desk.'
         ],
-        next: '<p>The case is safe, but it is silent: when it closes, nobody hears about it. Sprint 4 will give it a voice, with domain events.</p><p>Until then, test yourself with the <a href="#/distinctions">fine distinctions</a>.</p>'
+        next: '<p>The case is safe, but it is silent: when it closes, nobody hears about it. <a href="#/labs/nexus-4">Sprint 4</a> gives it a voice, with domain events.</p>'
       }
     })
   }));

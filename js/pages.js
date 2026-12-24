@@ -11,11 +11,18 @@ DDD.pageFiles = {
   "event-storming": {"section":"strategic","src":"lessons/event-storming","practice":true},
   "context-ownership": {"section":"strategic","src":"lessons/context-ownership","practice":true},
   "value-objects": {"section":"tactical","src":"lessons/value-objects","practice":true},
+  "entities": {"section":"tactical","src":"lessons/entities","practice":true},
   "root-cause-case": {"section":"tactical","src":"lessons/root-cause-case","practice":true},
+  "aggregate-size": {"section":"tactical","src":"lessons/aggregate-size","practice":true},
+  "domain-events": {"section":"tactical","src":"lessons/domain-events","practice":true},
+  "domain-services": {"section":"tactical","src":"lessons/domain-services","practice":true},
+  "factories": {"section":"tactical","src":"lessons/factories","practice":true},
+  "specifications": {"section":"tactical","src":"lessons/specifications","practice":true},
   "lab-nexus": {"section":"labs","src":"labs/nexus"},
   "nexus-1": {"section":"labs","src":"labs/nexus"},
   "nexus-2": {"section":"labs","src":"labs/nexus"},
-  "nexus-3": {"section":"labs","src":"labs/nexus"}
+  "nexus-3": {"section":"labs","src":"labs/nexus"},
+  "nexus-4": {"section":"labs","src":"labs/nexus-4"}
 };
 [
   {"id":"two-truths","section":"why","kind":"lesson","name":"One incident, two truths","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},
@@ -28,9 +35,16 @@ DDD.pageFiles = {
   {"id":"event-storming","section":"strategic","kind":"lesson","name":"Event storming","category":"Discovery","tagline":"A wall, sticky notes and the right people. Find the story, the gaps and the borders of a domain in one afternoon.","quizCount":5,"stub":true},
   {"id":"context-ownership","section":"strategic","kind":"lesson","name":"Who owns the truth?","category":"Borders","tagline":"If two places may change the same fact, nobody is responsible for it. Give each fact one owner, and everybody else a safe way to read it.","quizCount":5,"stub":true},
   {"id":"value-objects","section":"tactical","kind":"lesson","name":"Value objects","category":"Building blocks","tagline":"Give a string or a decimal a meaning, a rule and a name, and a whole family of bugs disappears.","quizCount":6,"stub":true},
+  {"id":"entities","section":"tactical","kind":"lesson","name":"Entities and identity","category":"Building blocks","tagline":"A pump gets new parts, a new place and a new name, and is still the same pump. Or is it? Learn to ask what stays the same.","quizCount":5,"stub":true},
   {"id":"root-cause-case","section":"tactical","kind":"lesson","name":"The aggregate: a case that guards itself","category":"Building blocks","tagline":"Put the rules of an investigation into the case itself, and try to break them in the Aggregate lab.","quizCount":6,"stub":true},
+  {"id":"aggregate-size","section":"tactical","kind":"lesson","name":"How big is an aggregate?","category":"Aggregates","tagline":"Too big, and people block each other. Too small, and rules break between two saves. Find the size in between with one question.","quizCount":5,"stub":true},
+  {"id":"domain-events","section":"tactical","kind":"lesson","name":"Domain events","category":"Events","tagline":"When a case is closed, five others want to know. Let the model say what happened, without knowing who listens.","quizCount":5,"stub":true},
+  {"id":"domain-services","section":"tactical","kind":"lesson","name":"Domain services","category":"Behavior","tagline":"Some rules belong to no single object. Give them a home of their own, and don’t let that home swallow everything else.","quizCount":5,"stub":true},
+  {"id":"factories","section":"tactical","kind":"lesson","name":"Factories","category":"Creation","tagline":"An object that is half finished will be used half finished. Create things that are right from their first moment.","quizCount":5,"stub":true},
+  {"id":"specifications","section":"tactical","kind":"lesson","name":"Specifications","category":"Behavior","tagline":"A condition with a name can be discussed, tested, combined and used in more than one place. But not every if deserves one.","quizCount":5,"stub":true},
   {"id":"lab-nexus","section":"labs","kind":"labproject","name":"NEXUS-1: the project","category":"Project","tagline":"Turn a static class that anybody can change into a model that guards itself.","quizCount":0,"stub":true},
   {"id":"nexus-1","section":"labs","kind":"sprint","name":"Sprint 1: A net before the trapeze","category":"Project","tagline":"Make the code testable without changing what it does, not even its bugs.","quizCount":0,"stub":true},
   {"id":"nexus-2","section":"labs","kind":"sprint","name":"Sprint 2: Values that mean something","category":"Project","tagline":"Replace strings, decimals and pairs of dates with types that can’t be wrong.","quizCount":0,"stub":true},
-  {"id":"nexus-3","section":"labs","kind":"sprint","name":"Sprint 3: A case that guards itself","category":"Project","tagline":"Move the rules of an investigation from the callers into the aggregate RootCauseCase.","quizCount":0,"stub":true}
+  {"id":"nexus-3","section":"labs","kind":"sprint","name":"Sprint 3: A case that guards itself","category":"Project","tagline":"Move the rules of an investigation from the callers into the aggregate RootCauseCase.","quizCount":0,"stub":true},
+  {"id":"nexus-4","section":"labs","kind":"sprint","name":"Sprint 4: Alarm floods and domain events","category":"Project","tagline":"Give the model a voice. Floods and cases announce what happened, and others react without touching the model.","quizCount":0,"stub":true}
 ].forEach(DDD.registerPattern);
