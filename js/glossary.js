@@ -7,7 +7,8 @@ DDD.glossaryCategories = [
   ['tactical', 'Building blocks'],
   ['between', 'Between contexts'],
   ['code', 'Design and C#'],
-  ['nexus', 'The NEXUS-1 domain']
+  ['nexus', 'The NEXUS-1 domain'],
+  ['bank', 'The domain of a bank']
 ];
 
 DDD.glossary = [
@@ -178,5 +179,14 @@ DDD.glossary = [
   { id: 'hypothesis', term: 'Hypothesis', cat: 'nexus', def: 'A possible cause that is still being examined. Its score can change, or it can be rejected with a reason.', see: ['verdict', 'confidence-score', 'evidence'], patterns: ['root-cause-case', 'nexus-3'] },
   { id: 'verdict', term: 'Verdict', cat: 'nexus', def: 'The conclusion of a case, signed by a person. It never changes. The [[hypothesis]] with the highest score doesn\u2019t become a verdict by itself.', see: ['hypothesis', 'root-cause'], patterns: ['root-cause-case', 'nexus-3'] },
   { id: 'confidence-score', term: 'Confidence score', cat: 'nexus', def: 'A number from 0 to 1 that puts hypotheses in order. It is not a probability, because nobody has measured how often 66% turns out to be right.', see: ['hypothesis'], patterns: ['value-objects', 'nexus-2'] },
-  { id: 'audit-trail', term: 'Audit trail', cat: 'nexus', def: 'A record of who did what and when, for people who check later. A [[domain-event]] is for the parts of the system that react.', see: ['domain-event'], patterns: ['nexus-1', 'nexus-3', 'nexus-4', 'event-sourcing'] }
+  { id: 'audit-trail', term: 'Audit trail', cat: 'nexus', def: 'A record of who did what and when, for people who check later. A [[domain-event]] is for the parts of the system that react.', see: ['domain-event'], patterns: ['nexus-1', 'nexus-3', 'nexus-4', 'event-sourcing'] },
+  /* ---------- The domain of a bank ---------- */
+  { id: 'available-balance', term: 'Available', cat: 'bank', def: 'What a customer can spend now: the balance plus the overdraft minus all open [[hold|holds]]. It isn\u2019t the balance.', see: ['hold'], patterns: ['bank-2'] },
+  { id: 'hold', term: 'Hold', cat: 'bank', def: 'Money in an account that is promised to somebody. It is settled when the money leaves, or released when it isn\u2019t needed.', see: ['available-balance'], patterns: ['bank-2', 'bank-5'] },
+  { id: 'ledger', term: 'Ledger', cat: 'bank', def: 'The books of a bank: all [[journal-entry|journal entries]] together. A balance in the ledger is the sum of its lines.', see: ['journal-entry', 'reconciliation'], patterns: ['bank-3'] },
+  { id: 'journal-entry', term: 'Journal entry', cat: 'bank', def: 'One event written from both sides: where the money comes from and where it goes. Both sides are equal. An entry is never changed, only reversed by another one.', see: ['ledger', 'debit-credit'], patterns: ['bank-3'] },
+  { id: 'debit-credit', term: 'Debit and credit', cat: 'bank', def: 'The left and the right side of an entry in the books. Whether an account grows on the left or on the right depends on its kind. They don\u2019t mean less and more.', see: ['journal-entry'], patterns: ['bank-3'] },
+  { id: 'iban', term: 'IBAN', cat: 'bank', def: 'An international account number with two check digits that reveal typing mistakes. Correct check digits don\u2019t prove that the account exists.', see: ['value-object'], patterns: ['bank-1'] },
+  { id: 'smallest-coin', term: 'Smallest coin', cat: 'bank', def: 'The smallest amount that can be paid in a currency: 0.01 for the euro, 1 for the yen. An amount below it has to be rounded, and somebody has to decide how.', see: ['value-object'], patterns: ['bank-1'] },
+  { id: 'idempotency-key', term: 'Idempotency key', cat: 'bank', def: 'An id that the sender chooses before the first attempt and uses again for each repetition. With it, the receiver recognizes the same request.', see: ['idempotent', 'at-least-once'], patterns: ['bank-5'] }
 ];

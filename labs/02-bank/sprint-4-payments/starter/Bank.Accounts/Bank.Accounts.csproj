@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Context: the accounts of the customers. Can this money be spent? -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Kernel/Bank.Kernel.csproj" />
+  </ItemGroup>
+</Project>

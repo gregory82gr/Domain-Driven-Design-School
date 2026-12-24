@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Anti-corruption layer: the only project that knows the words of the payment network. -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Payments/Bank.Payments.csproj" />
+  </ItemGroup>
+</Project>

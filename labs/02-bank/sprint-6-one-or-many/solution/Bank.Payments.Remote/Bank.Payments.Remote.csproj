@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- For Payments, if Accounts runs in another program. -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Payments/Bank.Payments.csproj" />
+    <ProjectReference Include="../Bank.Contracts/Bank.Contracts.csproj" />
+  </ItemGroup>
+</Project>

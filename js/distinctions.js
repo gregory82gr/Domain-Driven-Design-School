@@ -9,7 +9,8 @@ DDD.distinctionGroups = [
   ['model', 'Building blocks of a model'],
   ['rules', 'Rules and refusals'],
   ['happens', 'Things that happen'],
-  ['nexus', 'The words of NEXUS-1']
+  ['nexus', 'The words of NEXUS-1'],
+  ['bank', 'The words of a bank']
 ];
 
 DDD.distinctions = [
@@ -775,5 +776,73 @@ DDD.distinctions = [
       ['The vibration of RCP-1B at 17:07:58', 'isA', 'It tells us only that this limit was reached first.'],
       ['The valve FV-104 reacted too slowly and gave only one quiet warning, three minutes later', 'isB', 'A cause can be quiet and late.'],
       ['The top line of the alarm list', 'isA', 'A sorted list knows times, not reasons.']]
+  },
+
+  /* ---------- the words of a bank ---------- */
+  {
+    id: 'balance-available', cat: 'bank', a: 'Balance', b: 'Available', pages: ['bank-2'],
+    ask: 'Is it about the money in the account, or about what the customer may spend now?',
+    isA: 'What has come in minus what has gone out. Reserved money is still part of it.',
+    isB: 'The balance plus the overdraft minus everything that is reserved.',
+    cost: 'A customer sees \u201C100 euros\u201D, spends them, and gets a letter because 80 were already promised to a hotel.',
+    cases: [
+      ['The number on last month\u2019s statement', 'isA', 'It shows what has been booked. Holds don\u2019t appear on it.'],
+      ['The number that decides whether the card works in a shop', 'isB', 'The shop wants to know if this amount can be spent, and nothing else.'],
+      ['It falls at once when a hotel reserves 80 euros', 'isB', 'No money has moved, so the balance stays the same.']]
+  },
+  {
+    id: 'hold-withdrawal', cat: 'bank', a: 'Hold', b: 'Withdrawal', pages: ['bank-2', 'bank-3'],
+    ask: 'Has money left the account, or has somebody only got a promise?',
+    isA: 'A promise. The money stays in the account but can\u2019t be spent twice. It ends by being settled or released.',
+    isB: 'A movement. The balance falls, and the books get an entry.',
+    cost: 'If a hold is written as a withdrawal, the statement shows movements that never happened, and others that correct them.',
+    cases: [
+      ['A petrol station reserves 100 euros before you fill up', 'isA', 'Nobody knows the final amount yet.'],
+      ['It has an entry in the books', 'isB', 'The ledger knows only movements.'],
+      ['It is released, and the statement shows nothing', 'isA', 'Nothing was taken, so nothing has to come back.']]
+  },
+  {
+    id: 'release-refund', cat: 'bank', a: 'Release', b: 'Refund', pages: ['bank-2', 'bank-4'],
+    ask: 'Did the money ever leave?',
+    isA: 'Ends a promise. The money was here all the time and is free again.',
+    isB: 'A new movement in the other direction. Both stay visible.',
+    cost: 'A refund for a payment that never left creates money. A release for one that has arrived hides a loss.',
+    cases: [
+      ['The other bank refuses the payment', 'isA', 'It was only reserved.'],
+      ['The hotel charged a night too much last week and pays it back', 'isB', 'The money was gone. Now other money comes.'],
+      ['A fee was wrong and has already been booked', 'isB', 'The mistake and its correction are two movements.']]
+  },
+  {
+    id: 'customer-ledger-account', cat: 'bank', a: 'Customer account', b: 'Ledger account', pages: ['bank-3'],
+    ask: 'Could you block it because somebody lost a card?',
+    isA: 'An agreement with a customer. It has an owner, an overdraft and a life.',
+    isB: 'A line in the books of the bank, such as \u201CCash\u201D or \u201CFees\u201D. It belongs to no customer.',
+    cost: 'One class for both has forty fields, of which half are always empty, and allows an overdraft for \u201CFees\u201D.',
+    cases: [
+      ['It is opened by Anna in the app', 'isA', 'Customers don\u2019t open lines in the books.'],
+      ['It answers the question how much we have earned in fees', 'isB', 'That is a question of the bank about itself.'],
+      ['There are thousands of them, and each one can be closed', 'isA', 'The chart of accounts is short and rarely changes.']]
+  },
+  {
+    id: 'no-answer-refusal', cat: 'bank', a: 'No answer', b: 'Refusal', pages: ['bank-4'],
+    ask: 'Has somebody said no, or has nobody said anything?',
+    isA: 'We don\u2019t know what happened. The payment may have arrived. The money stays reserved, and we ask again.',
+    isB: 'A clear no. The payment has ended, and the money is free again.',
+    cost: 'If silence counts as a no, the customer pays a second time, and both payments arrive.',
+    cases: [
+      ['Our call to the network runs into a timeout', 'isA', 'The answer is missing. The work may have been done.'],
+      ['The network reports that the other bank was too slow and the payment was stopped', 'isB', 'There is the word timeout in it, but it is an answer, and it says no.'],
+      ['A status arrives that our program doesn\u2019t know', 'isA', 'What we don\u2019t understand is neither yes nor no.']]
+  },
+  {
+    id: 'same-request-same-content', cat: 'bank', a: 'The same request again', b: 'A new request that looks the same', pages: ['bank-5'],
+    ask: 'Does it carry the same id?',
+    isA: 'One wish that arrives twice, because the first answer got lost. It must have one effect.',
+    isB: 'Two wishes with the same content. Both must have an effect.',
+    cost: 'If you compare the content, the second coffee isn\u2019t paid. If you compare nothing, the rent is paid twice.',
+    cases: [
+      ['The app sends payment P-17 once more after a tunnel', 'isA', 'The id was chosen before the first attempt.'],
+      ['Two coffees for 3.20 euros at the same bar within a minute', 'isB', 'Two purchases, two ids.'],
+      ['The same receiver and the same amount every month', 'isB', 'That is what a rent looks like.']]
   }
 ];

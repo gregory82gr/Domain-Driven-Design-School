@@ -24,7 +24,7 @@ DDD.help = [
 
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
-  <li><b>Sections</b>: seven levels, from the reason for DDD to the C# project. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them.</li>
+  <li><b>Sections</b>: seven levels, from the reason for DDD to the C# projects. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them.</li>
   <li><b>Overview</b>: the first page of a section explains its big ideas. The one of <a href="#/why">Why DDD</a> compares DDD with object-oriented design.</li>
   <li><b>Fine distinctions</b>: <a href="#/distinctions">pairs of concepts</a> that are easy to confuse. The ones that belong to a lesson also appear inside it.</li>
   <li><b>In critical systems</b>: a box in every lesson about what the idea offers there, and where its limits are.</li>
@@ -62,8 +62,8 @@ DDD.help = [
 </ul>
 <div data-reset></div>` },
 
-  { id: 'labs', icon: '\u2697', title: 'The C# project', html: `
-<p>The project is real .NET 10 code in the <a data-repo target="_blank" rel="noopener">repository</a>, under <code>labs/01-nexus</code>. Every sprint has a <code>starter/</code> to work in and a <code>solution/</code> to compare with.</p>
+  { id: 'labs', icon: '\u2697', title: 'The C# projects', html: `
+<p>Both projects are real .NET 10 code in the <a data-repo target="_blank" rel="noopener">repository</a>: NEXUS-1 under <code>labs/01-nexus</code> and Alcyone Bank under <code>labs/02-bank</code>. Every sprint has a <code>starter/</code> to work in and a <code>solution/</code> to compare with.</p>
 <ul>
   <li><b>Brief</b>: the ticket and the commands to get the code.</li>
   <li><b>Diagnose</b>: click a problem to see where it is in the code. Answer the questions before you open the answers.</li>
@@ -72,7 +72,7 @@ DDD.help = [
   <li><b>Tests</b>: the tests that say when you are done.</li>
   <li><b>Reflect</b>: questions, a code review and a checklist. Tick every box to mark the sprint complete.</li>
 </ul>
-<p>Run <code>dotnet test Nexus.Tests</code> (green, and must stay so) and <code>dotnet test Nexus.Spec</code> (red until you finish) in the starter folder.</p>` },
+<p>In the starter folder, run <code>dotnet test Nexus.Tests</code> (green, and must stay so) and <code>dotnet test Nexus.Spec</code> (red until you finish). In the bank they are called <code>Bank.Tests</code> and <code>Bank.Spec</code>.</p>` },
 
   { id: 'search', icon: '\u2315', title: 'Search and index', html: `
 <ul>

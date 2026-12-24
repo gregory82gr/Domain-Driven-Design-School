@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The door of Accounts for requests that come from outside the program. -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Accounts/Bank.Accounts.csproj" />
+    <ProjectReference Include="../Bank.Contracts/Bank.Contracts.csproj" />
+  </ItemGroup>
+</Project>

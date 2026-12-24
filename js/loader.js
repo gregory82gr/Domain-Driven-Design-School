@@ -10,8 +10,8 @@ window.DDD = window.DDD || {};
 
   function pageFiles(id) {
     const { section, src, practice } = DDD.pageFiles[id];
-    // The project page shows a table of all sprints, so it needs their files too.
-    const project = id === 'lab-nexus' ? pagesOf('labs').map(x => DDD.pageFiles[x].src) : [];
+    // A project page shows a table of all its sprints, so it needs their files too.
+    const project = id.startsWith('lab-') ? DDD.findCatalogEntry(id).group.patterns.map(p => p[0]).filter(x => DDD.pageFiles[x]).map(x => DDD.pageFiles[x].src) : [];
     return [...PAGE, section === 'labs' ? 'labs' : 'lesson', src, ...project, ...(practice ? ['practice', 'practice/' + id] : [])];
   }
   const pagesOf = secId => Object.keys(DDD.pageFiles).filter(id => DDD.pageFiles[id].section === secId);
