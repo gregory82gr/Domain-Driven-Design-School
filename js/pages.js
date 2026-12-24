@@ -46,7 +46,14 @@ DDD.pageFiles = {
   "nexus-5": {"section":"labs","src":"labs/nexus-5"},
   "nexus-6": {"section":"labs","src":"labs/nexus-6"},
   "nexus-7": {"section":"labs","src":"labs/nexus-7"},
-  "nexus-8": {"section":"labs","src":"labs/nexus-8"}
+  "nexus-8": {"section":"labs","src":"labs/nexus-8"},
+  "lab-bank": {"section":"labs","src":"labs/bank"},
+  "bank-1": {"section":"labs","src":"labs/bank"},
+  "bank-2": {"section":"labs","src":"labs/bank"},
+  "bank-3": {"section":"labs","src":"labs/bank-3"},
+  "bank-4": {"section":"labs","src":"labs/bank-4"},
+  "bank-5": {"section":"labs","src":"labs/bank-5"},
+  "bank-6": {"section":"labs","src":"labs/bank-6"}
 };
 [
   {"id":"two-truths","section":"why","kind":"lesson","name":"One incident, two truths","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},
@@ -94,5 +101,12 @@ DDD.pageFiles = {
   {"id":"nexus-5","section":"labs","kind":"sprint","name":"Sprint 5: A database that doesn’t bend the model","category":"Project","tagline":"Store cases with EF Core, and let two engineers work on the same one without losing anything.","quizCount":0,"stub":true},
   {"id":"nexus-6","section":"labs","kind":"sprint","name":"Sprint 6: Separate contexts","category":"Project","tagline":"Turn one project into three contexts with a small shared kernel, and let a test guard the borders.","quizCount":0,"stub":true},
   {"id":"nexus-7","section":"labs","kind":"sprint","name":"Sprint 7: Messages that don’t get lost","category":"Project","tagline":"Two contexts, two databases, and a power cut at the worst moment. Nothing gets lost, and nothing happens twice.","quizCount":0,"stub":true},
-  {"id":"nexus-8","section":"labs","kind":"sprint","name":"Sprint 8: From alarm to compliance","category":"Project","tagline":"Follow an incident over days and three contexts, and notice when nothing happens.","quizCount":0,"stub":true}
+  {"id":"nexus-8","section":"labs","kind":"sprint","name":"Sprint 8: From alarm to compliance","category":"Project","tagline":"Follow an incident over days and three contexts, and notice when nothing happens.","quizCount":0,"stub":true},
+  {"id":"lab-bank","section":"labs","kind":"labproject","name":"Alcyone Bank: the project","category":"Project","tagline":"Six sprints in a small bank: money that adds up, promises that are kept, and a decision about services that you can defend.","quizCount":0,"stub":true},
+  {"id":"bank-1","section":"labs","kind":"sprint","name":"Bank 1: Money that adds up","category":"Project","tagline":"A decimal can be added to anything. Money can’t, and that is its most useful property.","quizCount":0,"stub":true},
+  {"id":"bank-2","section":"labs","kind":"sprint","name":"Bank 2: Balance or available?","category":"Project","tagline":"The aggregate Account answers one question for sure: can this money be spent?","quizCount":0,"stub":true},
+  {"id":"bank-3","section":"labs","kind":"sprint","name":"Bank 3: The books that always balance","category":"Project","tagline":"A second context that counts the same money in another language, and notices when a cent is missing.","quizCount":0,"stub":true},
+  {"id":"bank-4","section":"labs","kind":"sprint","name":"Bank 4: The answer that doesn’t come","category":"Project","tagline":"A payment to another bank can arrive, be refused, or leave you in the dark. The third one needs a name.","quizCount":0,"stub":true},
+  {"id":"bank-5","section":"labs","kind":"sprint","name":"Bank 5: Two taps, one payment","category":"Project","tagline":"Three databases, a network and a power cut at any moment. No cent is lost, and nothing is paid twice.","quizCount":0,"stub":true},
+  {"id":"bank-6","section":"labs","kind":"sprint","name":"Bank 6: One program or five services?","category":"Project","tagline":"Build everything that a separation needs, feel what it costs, and then decide in one page.","quizCount":0,"stub":true}
 ].forEach(DDD.registerPattern);

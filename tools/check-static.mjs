@@ -34,7 +34,7 @@ const shell = [...sw.match(/const SHELL = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/
 if (String(shell) !== String(referenced.filter(f => f.endsWith('.js')))) fail('SHELL in sw.js is not the list of scripts in index.html');
 
 // 2. The C# shown in the Labs tabs is the C# in labs/ (js/labs/code-*.js is generated from it).
-const projects = { nexus: 'labs/01-nexus' };
+const projects = { nexus: 'labs/01-nexus', bank: 'labs/02-bank' };
 for (const [proj, dir] of Object.entries(projects)) {
   const DDD = {};
   new Function('DDD', readFileSync(`js/labs/code-${proj}.js`, 'utf8'))(DDD);
@@ -52,18 +52,18 @@ for (const [proj, dir] of Object.entries(projects)) {
   const load = f => vm.runInContext(readFileSync(`js/${f}.js`, 'utf8'), page, { filename: `js/${f}.js` });
   ['catalog', 'pages', 'loader', 'engine'].forEach(load);
   [...new Set(page.DDD.loader.everything())].forEach(load);
-  load('labs/code-nexus');
-  const { DDD } = page, { files, stages } = DDD.labCode.nexus;
-  const source = (stage, f) => files[(stages[stage] || {})[f]];
+  for (const proj of Object.keys(projects)) load(`labs/code-${proj}`);
+  const { DDD } = page;
+  const source = (proj, stage, f) => DDD.labCode[proj].files[(DDD.labCode[proj].stages[stage] || {})[f]];
   for (const p of Object.values(DDD.patterns).filter(x => x.kind === 'sprint')) {
-    const { n, diagnose, refactor, practices } = p.sprint, code = source(`s${n - 1}`, diagnose.file);
+    const { proj, n, diagnose, refactor, practices } = p.sprint, code = source(proj, `s${n - 1}`, diagnose.file);
     if (!code) { fail(`${p.id}: there is no ${diagnose.file} to diagnose`); continue; }
     for (const s of diagnose.smells) for (const f of s.find) if (!code.includes(f)) fail(`${p.id}: "${f}" is not in ${diagnose.file}`);
-    for (const f of refactor.first) if (!source(`s${n}`, f)) fail(`${p.id}: the solution has no ${f}`);
+    for (const f of refactor.first) if (!source(proj, `s${n}`, f)) fail(`${p.id}: the solution has no ${f}`);
     for (const id of practices) if (!DDD.patterns[id]) fail(`${p.id}: there is no lesson ${id}`);
   }
 
-  // 4. "Next lesson" follows the catalog, every sprint is linked from a lesson that comes after all it practices, and "Read first" names real lessons.
+  // 4. "Next lesson" follows the catalog, every sprint of NEXUS-1 is linked from a lesson that comes after all it practices, and "Read first" names real lessons.
   const order = DDD.sections.filter(s => s.id !== 'labs').flatMap(s => s.groups.flatMap(g => g.patterns.map(([id]) => id)));
   const linkedFrom = {};
   order.forEach((id, i) => {
@@ -72,13 +72,13 @@ for (const [proj, dir] of Object.entries(projects)) {
     for (const b of L.before || []) if (!order.includes(b)) fail(`${id}: "Read first" names ${b}, which does not exist`);
     if (L.sprint) linkedFrom[L.sprint] = i;
   });
-  for (const p of Object.values(DDD.patterns).filter(x => x.kind === 'sprint')) {
+  for (const p of Object.values(DDD.patterns).filter(x => x.kind === 'sprint' && x.sprint.proj === 'nexus')) {
     if (!(p.id in linkedFrom)) { fail(`no lesson links to ${p.id}`); continue; }
     for (const id of p.sprint.practices) if (order.indexOf(id) > linkedFrom[p.id]) fail(`${p.id} is linked before its lesson ${id}`);
   }
   for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
 
-  const solution = source('s3', 'Nexus.Diagnostics/RootCauseCase.cs').split('\n').map(l => l.trim());
+  const solution = source('nexus', 's3', 'Nexus.Diagnostics/RootCauseCase.cs').split('\n').map(l => l.trim());
   for (const l of DDD.patterns['root-cause-case'].lesson.code.split('\n').map(x => x.trim())) if (l && !l.startsWith('// ...') && !solution.includes(l)) fail(`root-cause-case shows a line that is not in the solution: ${l}`);
 }
 

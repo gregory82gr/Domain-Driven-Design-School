@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Context: bookkeeping. Where did the money come from, and where did it go? -->
+  <ItemGroup>
+    <ProjectReference Include="../Bank.Kernel/Bank.Kernel.csproj" />
+  </ItemGroup>
+</Project>

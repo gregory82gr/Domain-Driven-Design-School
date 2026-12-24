@@ -42,16 +42,20 @@ jobs:
           dotnet build "$RUNNER_TEMP/practice"
 
   labs:
-    name: Project (${{ matrix.sprint }})
+    name: Project (${{ matrix.project }}, ${{ matrix.sprint }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        project: [01-nexus, 02-bank]
         sprint: [sprint-1, sprint-2, sprint-3, sprint-4, sprint-5, sprint-6, sprint-7, sprint-8]
+        exclude: # the bank has six sprints
+          - { project: 02-bank, sprint: sprint-7 }
+          - { project: 02-bank, sprint: sprint-8 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
       - name: Starters red, solutions green
-        run: tools/check-labs.sh labs/01-nexus ${{ matrix.sprint }}
+        run: tools/check-labs.sh labs/${{ matrix.project }} ${{ matrix.sprint }}
