@@ -6,7 +6,7 @@ DDD.practice['context-ownership'] = [
     groups: [['fact', 'fact of another context'], ['copy', 'copy'], ['own', 'own conclusion']],
     items: [
       ['“This incident has to be reported.”', 'own', 'It follows from the rules of Compliance.'],
-      ['The verdict in the case, signed by an engineer', 'fact', 'Root Cause owns it.'],
+      ['The verdict in the case, signed by an engineer', 'fact', 'Diagnostics owns it.'],
       ['“FV-104, as of 14:20” in the report', 'copy', 'A photo with a date.'],
       ['“The report is late.”', 'own', 'Compliance knows the deadline, so it can decide this.'],
       ['The list of units that Plant maintains', 'fact', 'Plant decides which units exist.']],
@@ -17,9 +17,9 @@ DDD.practice['context-ownership'] = [
     task: 'Compliance believes that a verdict names the wrong valve. Put the steps in order.',
     items: [
       ['Compliance sends a request with its reason', 'It noticed something. What may it do?'],
-      ['An engineer checks the evidence again', 'The request is at Root Cause. Who decides?'],
+      ['An engineer checks the evidence again', 'The request is at Diagnostics. Who decides?'],
       ['The case gets a signed correction, and the old verdict stays readable', 'The mistake is confirmed. How is it corrected?'],
-      ['Root Cause announces the new verdict', 'The owner has a new fact. Who needs it?'],
+      ['Diagnostics announces the new verdict', 'The owner has a new fact. Who needs it?'],
       ['Compliance replaces its copy', 'The news has arrived.']],
     after: 'The report was wrong for a while. But at no time did it say something that nobody could explain.'
   },

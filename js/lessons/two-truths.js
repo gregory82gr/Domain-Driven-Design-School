@@ -65,16 +65,16 @@
     svg: '<rect class="fs c-violet fdash" x="10" y="34" width="210" height="206" rx="14"/>' + T(20, 24, 'Incident Analysis', { cls: 'fbold', a: 'start' }) +
       box('report', 24, 50, 182, 54, 'c-violet', 'IncidentReport', 'what is damaged?') + box('damage', 24, 124, 182, 48, 'c-violet', 'DamageFinding', 'RCP-1B bearing') +
       box('origin', 24, 184, 182, 46, 'c-amber', 'ReportedOrigin', 'a copy, read only') +
-      '<rect class="fs c-green fdash" x="260" y="34" width="210" height="206" rx="14"/>' + T(270, 24, 'Root Cause', { cls: 'fbold', a: 'start' }) +
+      '<rect class="fs c-green fdash" x="260" y="34" width="210" height="206" rx="14"/>' + T(270, 24, 'Diagnostics', { cls: 'fbold', a: 'start' }) +
       box('case', 274, 50, 182, 54, 'c-green', 'RootCauseCase', 'what started it?') + box('verdict', 274, 184, 182, 46, 'c-green', 'Verdict', 'FV-104, signed') +
       arrow(365, 104, 365, 182) + arrow(274, 207, 208, 207) +
-      T(240, 270, 'Root Cause owns the word \u201Cverdict\u201D.', { cls: 'fsm fmuted' }) + T(240, 292, 'Incident Analysis shows it, translated into its own words,', { cls: 'fsm fmuted' }) + T(240, 312, 'and never changes it.', { cls: 'fsm fmuted' }),
+      T(240, 270, 'Diagnostics owns the word \u201Cverdict\u201D.', { cls: 'fsm fmuted' }) + T(240, 292, 'Incident Analysis shows it, translated into its own words,', { cls: 'fsm fmuted' }) + T(240, 312, 'and never changes it.', { cls: 'fsm fmuted' }),
     parts: {
       report: ['IncidentReport', 'The model of the analysts. It has times, damage and actions. It has no field called cause.'],
       damage: ['DamageFinding', 'What the analysts used to call the primary cause. Now the name says what it is.'],
-      origin: ['ReportedOrigin', 'What Incident Analysis keeps of the verdict: the component and the date. If the verdict ever has to be corrected, that happens in Root Cause.'],
-      case: ['RootCauseCase', 'The model of the diagnosis: evidence, hypotheses, verdict. You will build it in lesson 3.'],
-      verdict: ['Verdict', 'The origin, with the name of the engineer who signed it. Only Root Cause can create one.']
+      origin: ['ReportedOrigin', 'What Incident Analysis keeps of the verdict: the component and the date. If the verdict ever has to be corrected, that happens in Diagnostics.'],
+      case: ['RootCauseCase', 'The model of the diagnosis: evidence, hypotheses, verdict. You will build it in the lesson about the aggregate.'],
+      verdict: ['Verdict', 'The origin, with the name of the engineer who signed it. Only Diagnostics can create one.']
     },
     caption: 'Each dashed line is a border of meaning. The arrow between them is a translation. Tap a part.'
   };
@@ -85,7 +85,8 @@
     tagline: 'Two screens of one system name two different causes. Find out why, and why better classes won\u2019t repair it.',
     lesson: {
       why: `<p>NEXUS-1 is a teaching demonstrator of a power plant console. One day the engineer on duty opens incident <b>EVT-2026-0418</b> on two screens. One says that a worn bearing caused it. The other says that it was a slow valve. Which part should be repaired tonight?</p>
-<p>Neither screen crashed, and every test was green. This lesson shows how correct programs can contradict each other, and the first tool of DDD against it.</p>`,
+<p>Neither screen crashed, and every test was green. This lesson shows how correct programs can contradict each other, and the first tool of DDD against it.</p>
+<p>Three people of the plant will come back in many lessons. <b>Ioanna</b> is a diagnosis engineer and knows how an investigation works. <b>Petros</b> works in operations and runs the nightly import. <b>Danai</b> audits the investigations and asks who decided what, and when.</p>`,
       concepts: [
         {
           title: 'The same incident, two answers',
@@ -128,7 +129,8 @@
           picture: '<p>A border between two countries doesn\u2019t stop anybody from traveling. It tells you which law holds on each side, and where you have to show your passport.</p>',
           see: { figure: map },
           name: `<p>A border inside which every word has one meaning is a <dfn>bounded context</dfn>. The two contexts share only the <b>id</b> of the incident. When a fact crosses the border, it is translated into the words of the other side.</p>
-<p>And each fact has <b>one owner</b>. Incident Analysis may show the verdict, but only Root Cause can issue one. A drawing of all contexts and their relationships is a <dfn>context map</dfn>.</p>
+<p>The names of the contexts are ours to choose. The screen is called Root Cause Graph, and the context behind it is called <b>Diagnostics</b>, because diagnosing is what its people do. A <em>root cause</em> is one word inside it.</p>
+<p>And each fact has <b>one owner</b>. Incident Analysis may show the verdict, but only Diagnostics can issue one. A drawing of all contexts and their relationships is a <dfn>context map</dfn>.</p>
 <p>A bounded context is a border of <b>meaning</b>. It is not automatically a microservice, a database or a folder. Here, two C# projects in the same program are enough.</p>`
         }
       ],
@@ -140,7 +142,7 @@
         'Let contexts refer to each other by id. Don\u2019t pass the objects of one model to another.',
         'Translate at one place, in a method with a name. If the other side changes, that is the only place you have to open.'
       ],
-      code: `namespace Nexus.RootCause
+      code: `namespace Nexus.Diagnostics
 {
     // The owner of the word. Only this context creates a verdict.
     public sealed record Verdict(string IncidentId, string Origin, string SignedBy, DateTimeOffset SignedAt);
@@ -164,7 +166,7 @@ namespace Nexus.IncidentAnalysis
         public void Add(DamageFinding finding) => _damage.Add(finding);
 
         // The border: the only method that knows both languages.
-        public void Learn(RootCause.Verdict verdict)
+        public void Learn(Diagnostics.Verdict verdict)
         {
             if (verdict.IncidentId != IncidentId)
                 throw new ArgumentException("This verdict is about another incident.", nameof(verdict));
@@ -185,15 +187,16 @@ namespace Nexus.IncidentAnalysis
         'A bounded context is a border inside which every word has one meaning.',
         'Every fact has one owner. Others keep an id, or a translated copy that they never change.'
       ],
-      next: 'nexus-1'
+      next: 'scattered-rules',
+      sprint: 'nexus-1'
     },
     quiz: [
       { q: 'Two screens show different causes for the same incident. What should you do first?', options: ['Show the average of both percentages', 'Ask each team what it means by cause', 'Delete the screen with the lower score', 'Move both screens to one shared class'], answer: 1, explain: 'Until you know if they answer the same question, you can\u2019t know if one of them is wrong.' },
       { q: 'What is a bounded context?', options: ['A program that is deployed on its own', 'A database with its own users', 'A border inside which every word has one meaning', 'A folder with the classes of one team'], answer: 2, explain: 'It is a border of meaning. It can later become a project, a service or a database, but it doesn\u2019t have to.' },
       { q: 'Two records give a different time for the same reactor trip. What is this most likely?', options: ['Two meanings, so we need two contexts', 'Normal, because every team has its own time', 'A reason for a shared class', 'A real contradiction: one record is wrong'], answer: 3, explain: 'The trip happened once. It is one question with two answers, so somebody has to correct a record.' },
-      { q: 'Incident Analysis wants to show the verdict of Root Cause. How?', options: ['It keeps a translated copy that it never changes', 'It writes its own verdict with the same name', 'It gets the RootCauseCase object and edits it', 'It asks the user to type the verdict again'], answer: 0, explain: 'Root Cause owns the verdict. Others can show it in their own words, but only the owner can change it.' },
+      { q: 'Incident Analysis wants to show the verdict of Diagnostics. How?', options: ['It keeps a translated copy that it never changes', 'It writes its own verdict with the same name', 'It gets the RootCauseCase object and edits it', 'It asks the user to type the verdict again'], answer: 0, explain: 'Diagnostics owns the verdict. Others can show it in their own words, but only the owner can change it.' },
       { q: 'Why was a well-encapsulated class Incident not enough?', options: ['Its fields should have been public', 'It was missing an interface', 'One class had to answer two different questions', 'It was too small for two teams'], answer: 2, explain: 'Encapsulation protects the field. It can\u2019t tell you that the field means two things.' },
-      { q: 'Which of these is a subdomain and not a bounded context?', options: ['The C# project Nexus.RootCause', 'Diagnosing faults, as an activity of the plant', 'The namespace in which verdict means a signed conclusion', 'An old program whose classes share one model'], answer: 1, explain: 'A subdomain is a part of the business and exists without software. A context is a border that we draw in the solution.' }
+      { q: 'What do the two contexts share about incident EVT-2026-0418?', options: ['The class RootCauseCase', 'Only its id', 'One table with a field for the cause', 'The percentages of the candidates'], answer: 1, explain: 'The id says which incident both are talking about. Everything else is translated when it crosses the border.' }
     ]
   });
 })();

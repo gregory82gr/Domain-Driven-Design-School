@@ -31,7 +31,7 @@
     all: 'Many fast tests for the rules, and a few slow ones where the outside begins.',
     sides: [['model', 'Model alone', 'no database, milliseconds'], ['db', 'With a real database', 'storage'], ['arch', 'Shape of the program', 'architecture test']],
     items: [
-      ['A flood needs more than ten alarms in ten minutes', '', 'model', 'Pure calculation.'],
+      ['A flood needs ten alarms in ten minutes', '', 'model', 'Pure calculation.'],
       ['A case comes back with its evidence', '', 'db', 'Only a real database can show it.'],
       ['The model doesn’t refer to EF Core', '', 'arch', 'It is about references and not about behavior.'],
       ['A closed case takes no more evidence', '', 'model', 'A rule of the aggregate.'],
@@ -68,7 +68,7 @@
             keep: 'If you find no good name, you probably don’t know yet which rule you are testing.'
           },
           see: { widget: 'teName' },
-          name: `<p>The usual form has three parts: <b>given</b> a situation, <b>when</b> something happens, <b>then</b> this must be true. It works especially well with <b>examples</b> that the experts have given you: “Eleven alarms in ten minutes are a flood, ten are not.”</p>`
+          name: `<p>The usual form has three parts: <b>given</b> a situation, <b>when</b> something happens, <b>then</b> this must be true. It works especially well with <b>examples</b> that the experts have given you: “Ten alarms in ten minutes are a flood, nine are not.”</p>`
         },
         {
           title: 'Which test where?',
@@ -85,7 +85,7 @@
           title: 'Edges and surprises',
           picture: '<p>A bridge isn’t tested with a bicycle. You put on it what it should just be able to carry, and then you calculate what happens beyond.</p>',
           see: { html: `<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Question</th><th>Example in NEXUS-1</th></tr></thead><tbody>
-<tr><td data-label="Question">What happens exactly at the limit?</td><td data-label="Example">10 alarms, and 11 alarms</td></tr>
+<tr><td data-label="Question">What happens exactly at the limit?</td><td data-label="Example">9 alarms, and 10 alarms</td></tr>
 <tr><td data-label="Question">And with nothing?</td><td data-label="Example">a case without evidence</td></tr>
 <tr><td data-label="Question">Twice in a row?</td><td data-label="Example">close a closed case</td></tr>
 <tr><td data-label="Question">In another order?</td><td data-label="Example">evidence arrives earlier than the alarm that belongs to it</td></tr>
@@ -103,13 +103,13 @@
         'Static, shared state makes tests depend on each other. In NEXUS-1, two test classes share a static console, so they must not run in parallel.',
         'Found an error? First write the test that shows it, and then repair the code.'
       ],
-      code: `public sealed class FloodRule(int moreThan, TimeSpan within)
+      code: `public sealed class FloodRule(int atLeast, TimeSpan within)
 {
     public bool IsFlood(IReadOnlyList<DateTimeOffset> alarms)
     {
         var sorted = alarms.Order().ToList();
-        for (var i = 0; i + moreThan < sorted.Count; i++)
-            if (sorted[i + moreThan] - sorted[i] <= within) return true;
+        for (var i = 0; i + atLeast <= sorted.Count; i++)
+            if (sorted[i + atLeast - 1] - sorted[i] <= within) return true;
         return false;
     }
 }
@@ -118,14 +118,14 @@
 public sealed class An_alarm_flood
 {
     private static readonly DateTimeOffset Start = new(2026, 4, 18, 9, 0, 0, TimeSpan.Zero);
-    private readonly FloodRule _rule = new(moreThan: 10, within: TimeSpan.FromMinutes(10));
+    private readonly FloodRule _rule = new(atLeast: 10, within: TimeSpan.FromMinutes(10));
 
     private static List<DateTimeOffset> Alarms(int count, double secondsApart) =>
         [.. Enumerable.Range(0, count).Select(i => Start.AddSeconds(i * secondsApart))];
 
-    public void is_more_than_ten_alarms_in_ten_minutes() => Expect(_rule.IsFlood(Alarms(11, secondsApart: 5)));
-    public void is_not_ten_alarms() => Expect(!_rule.IsFlood(Alarms(10, secondsApart: 5)));
-    public void is_not_eleven_alarms_in_an_hour() => Expect(!_rule.IsFlood(Alarms(11, secondsApart: 360)));
+    public void is_ten_alarms_in_ten_minutes() => Expect(_rule.IsFlood(Alarms(10, secondsApart: 5)));
+    public void is_not_nine_alarms() => Expect(!_rule.IsFlood(Alarms(9, secondsApart: 5)));
+    public void is_not_ten_alarms_in_an_hour() => Expect(!_rule.IsFlood(Alarms(10, secondsApart: 360)));
 
     /// <summary>A property: the order of arrival must not matter.</summary>
     public void does_not_depend_on_the_order()
@@ -141,7 +141,7 @@ public sealed class An_alarm_flood
 
     private static void Expect(bool promise) { if (!promise) throw new Exception("The promise was broken."); }
 }`,
-      codeNote: 'Read the names of the methods together with the name of the class: “An alarm flood is not ten alarms.”',
+      codeNote: 'Read the names of the methods together with the name of the class: “An alarm flood is not nine alarms.”',
       myths: [
         ['“100% coverage means that everything is right.”', 'It means that each line was executed. Whether somebody checked the result is another question.'],
         ['“Each class needs its own test class.”', 'Each <b>promise</b> needs a test. <code>Hypothesis</code> is tested through the case, like everybody else uses it.'],
@@ -154,7 +154,8 @@ public sealed class An_alarm_flood
         'Many tests for the model, a few with a real database, a few for the shape.',
         'See each test red once.'
       ],
-      next: 'nexus-5'
+      next: 'context-relationships',
+      sprint: 'nexus-6'
     },
     quiz: [
       { q: 'You reorganize the inside of a class, and the behavior stays the same. 40 tests turn red. What is the reason?', options: ['The tests check how instead of what', 'There are too few tests', 'The class has too many rules', 'The tests are too fast'], answer: 0, explain: 'They repeat the structure of the code. Tests about promises would have stayed green.' },

@@ -197,7 +197,7 @@
             keep: 'Being connected is not a reason to be inside. In a real plant, everything is connected to everything.'
           },
           see: { widget: 'rcSort' },
-          name: `<p>The border of an aggregate is a <dfn>consistency boundary</dfn>: everything inside is right together, after every save. What lies outside may follow a moment later.</p>
+          name: `<p>The border of an aggregate is a <dfn>consistency boundary</dfn>: everything inside is right together, after every save. What lies outside may follow a moment later. It is another kind of border than a bounded context. That one is about <b>meaning</b>, and many aggregates fit inside it.</p>
 <p>This is where DDD goes a step beyond encapsulation. An object protects its own fields. An aggregate protects a rule that covers <b>several</b> objects, and tells you what to load and save in one piece.</p>`
         },
         {
@@ -268,7 +268,8 @@
         'Ask the object to do something. Don\u2019t set its data.',
         'A rule belongs to the smallest thing that knows enough to check it.'
       ],
-      next: 'nexus-3'
+      next: 'aggregate-size',
+      sprint: 'nexus-3'
     },
     quiz: [
       { q: 'What is the difference between an aggregate and its root?', options: ['There is none, they are two names for one class', 'The aggregate is the whole group, the root is its only door', 'The root is the database table of the aggregate', 'The aggregate is the base class of the root'], answer: 1, explain: 'RootCauseCase is the root. The aggregate is the case together with its evidence, hypotheses and verdict.' },

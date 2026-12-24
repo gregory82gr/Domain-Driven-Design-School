@@ -131,7 +131,8 @@ public static class CauseEstablishedReader
         'Expand, move, contract.',
         'Old messages are translated at the door.'
       ],
-      next: 'nexus-7'
+      next: 'legacy',
+      sprint: 'nexus-8'
     },
     quiz: [
       { q: 'Which change is the most dangerous?', options: ['A new optional field', 'Another order of the fields', 'The same field with a new meaning', 'A longer name for the program'], answer: 2, explain: 'Nothing crashes, and nobody notices. The deadlines are simply wrong.' },

@@ -43,7 +43,7 @@ DDD.distinctions = [
     isB: 'Builds the model inside one boundary, with value objects, entities, aggregates and events.',
     cost: 'Teams that start with the tactical part get beautiful aggregates for a word that means three things.',
     cases: [
-      ['\u201CIncident Analysis and Root Cause should have separate models.\u201D', 'isA', 'It decides where a meaning ends.'],
+      ['\u201CIncident Analysis and Diagnostics should have separate models.\u201D', 'isA', 'It decides where a meaning ends.'],
       ['\u201CA confidence score should be a value object.\u201D', 'isB', 'It is a building block inside one model.'],
       ['\u201CWe buy the login system. We build the diagnosis ourselves.\u201D', 'isA', 'It decides where the effort goes.']]
   },
@@ -60,14 +60,14 @@ DDD.distinctions = [
   },
   /* ---------- boundaries ---------- */
   {
-    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['two-truths', 'subdomains', 'bounded-contexts', 'legacy'],
+    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['subdomains', 'bounded-contexts', 'legacy'],
     ask: 'Do we find it in the business, or do we decide it in the software?',
     isA: 'A part of the business problem, such as diagnosing faults. It was there before the software.',
     isB: 'A boundary that we draw in the solution. Inside it, every word has one meaning.',
     cost: 'They often match one to one, so they look like the same thing. In old systems one context may cover three subdomains, and seeing that is the first step to repairing it.',
     cases: [
       ['Finding the origin of a fault, as an activity of the plant', 'isA', 'People did it with paper before there was software.'],
-      ['The project <code>Nexus.RootCause</code>, where <em>verdict</em> means a signed conclusion', 'isB', 'It is a decision about software and language.'],
+      ['The project <code>Nexus.Diagnostics</code>, where <em>verdict</em> means a signed conclusion', 'isB', 'It is a decision about software and language.'],
       ['An old program in which alarms, causes and reports share one model', 'isB', 'It is one (too large) context that covers several subdomains.']]
   },
   {
@@ -80,6 +80,31 @@ DDD.distinctions = [
       ['Two C# projects in one process, each with its own class <code>Incident</code>', 'isA', 'There are two meanings and one deployment. That is fine.'],
       ['\u201CWe need ten copies of this part when traffic is high.\u201D', 'isB', 'Scaling is a reason to deploy something separately. It says nothing about meaning.'],
       ['\u201CHere <em>unit</em> means a reactor unit, there a unit of measurement.\u201D', 'isA', 'One word with two meanings is the clearest sign of a border.']]
+  },
+  {
+    id: 'context-schema', cat: 'boundary', a: 'Bounded context', b: 'Database schema', pages: ['bounded-contexts', 'schema-or-context', 'ef-core'],
+    ask: 'Does it say what a word means, or where a table is stored?',
+    isA: 'A border of meaning, with its own words, rules and code. It would still be there if the data were in files.',
+    isB: 'A named group of tables in a database, such as <code>dbo</code> or <code>sales</code> in SQL Server. It sorts names and permissions.',
+    cost: 'They often match, so they look like the same thing, but the relation is not one to one. You move tables into tidy schemas and believe that the models are separate. The next query joins all of them, and one class still has three meanings.',
+    cases: [
+      ['<code>CREATE SCHEMA diagnostics</code>', 'isB', 'It makes a place for tables. It decides nothing about meaning.'],
+      ['\u201CFor us, <em>unit</em> is a reactor unit. For the signal team it is \u00B0C.\u201D', 'isA', 'It is about the meaning of a word, and no table is mentioned.'],
+      ['The user of the reports may only read <code>compliance</code>', 'isB', 'A permission for a group of tables. It can protect the border of a context, if there is one.'],
+      ['Only the code of Diagnostics may decide how a case is closed', 'isA', 'It is about who owns a rule. The tables follow later.'],
+      ['Alarms and Diagnostics both keep their tables in <code>dbo</code>, and each writes only to its own', 'isA', 'Two borders of meaning in one schema. The border is real, although the database doesn\u2019t show it.']]
+  },
+  {
+    id: 'context-aggregate', cat: 'boundary', a: 'Bounded context', b: 'Aggregate', pages: ['aggregate-size', 'modular-monolith'],
+    ask: 'Is it about what a word means, or about what must be right together when we save?',
+    isA: 'A border of meaning. Inside it, every word has one meaning. It is large and usually holds several aggregates.',
+    isB: 'A border of consistency. Everything inside is loaded, checked and saved together. It is small and lies inside one context.',
+    cost: 'If you think a context is one aggregate, each save loads half the system. If you think each aggregate is a context, you translate between classes that speak the same language.',
+    cases: [
+      ['Diagnostics, where <em>verdict</em> always means a signed conclusion', 'isA', 'It is about the meaning of a word.'],
+      ['A case with its evidence, its hypotheses and its verdict', 'isB', 'No verdict without evidence: that must be true in every save.'],
+      ['Two cases that are saved separately and use the same words', 'isB', 'Two borders of consistency inside one border of meaning.'],
+      ['The point where <em>verdict</em> becomes <em>reported origin</em>', 'isA', 'A word is translated only where its meaning ends.']]
   },
   {
     id: 'language-glossary', cat: 'boundary', a: 'Ubiquitous language', b: 'Company glossary', pages: ['two-truths', 'ubiquitous-language'],
@@ -277,7 +302,7 @@ DDD.distinctions = [
       ['A case and the engineer who signed the verdict', 'isB', 'The case keeps who signed. The engineer has a life of their own.']]
   },
   {
-    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['root-cause-case', 'entities', 'ef-core'],
+    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['entities', 'ef-core'],
     ask: 'Does it come from the rules of the business, or from the way the data is stored?',
     isA: 'Something with an identity in the domain, and with behavior.',
     isB: 'A class that EF Core maps to a table and tracks. It needs a key, not a meaning.',
@@ -288,7 +313,7 @@ DDD.distinctions = [
       ['\u201CIt has a primary key, so it is an entity.\u201D', 'isB', 'That is how a database sees it. A value object may also be stored in a table with a key.']]
   },
   {
-    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['root-cause-case', 'domain-services', 'application-services'],
+    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['domain-services', 'application-services'],
     ask: 'Does it <em>decide</em> something about the business, or does it only arrange the work?',
     isA: 'A rule or calculation of the domain that belongs to no single object.',
     isB: 'Runs a use case: loads, asks the model, saves, writes the log. It decides nothing about the business.',
@@ -299,7 +324,7 @@ DDD.distinctions = [
       ['<code>if (evidence.Count == 0) return Error(...)</code> in a web controller', 'isA', 'This one is a rule of the domain in the wrong place. Here it doesn\u2019t even need a service: it belongs in the aggregate.']]
   },
   {
-    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['root-cause-case', 'scattered-rules', 'domain-services'],
+    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['scattered-rules', 'domain-services'],
     ask: 'Do you <em>ask</em> the object to do something, or do you <em>set</em> its data from outside?',
     isA: 'Objects with the data and the rules together. Methods have the names of business actions.',
     isB: 'Classes with only get and set. The rules live in services around them.',
@@ -473,7 +498,7 @@ DDD.distinctions = [
   },
   /* ---------- things that happen ---------- */
   {
-    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming', 'domain-events', 'integration-events'],
+    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['event-storming', 'domain-events', 'integration-events'],
     ask: 'Can somebody still say no?',
     isA: 'A request, in the imperative: <code>CloseCase</code>. It can be refused.',
     isB: 'A fact, in the past tense: <code>CaseClosed</code>. It can\u2019t be refused, only reacted to.',
@@ -495,7 +520,7 @@ DDD.distinctions = [
       ['The Compliance team asks you not to rename a field', 'isB', 'Others already depend on it.']]
   },
   {
-    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['root-cause-case', 'domain-events', 'event-sourcing'],
+    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['domain-events', 'event-sourcing'],
     ask: 'Is it there so that something else can happen, or so that somebody can check later?',
     isA: 'Tells the system that something happened, so that others can react.',
     isB: 'Tells a person who did what and when. Nothing depends on it, and nobody may change it.',
@@ -671,7 +696,7 @@ DDD.distinctions = [
     cost: 'Hours are lost on the wrong pump because it was at the top of the list.',
     cases: [
       ['The vibration of RCP-1B at 17:07:58', 'isA', 'It tells us only that this limit was reached first.'],
-      ['The valve FV-104 reacted too slowly and raised no alarm of its own', 'isB', 'A cause can be silent.'],
+      ['The valve FV-104 reacted too slowly and gave only one quiet warning, three minutes later', 'isB', 'A cause can be quiet and late.'],
       ['The top line of the alarm list', 'isA', 'A sorted list knows times, not reasons.']]
   }
 ];

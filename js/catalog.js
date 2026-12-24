@@ -23,7 +23,8 @@ DDD.sections = [
       ['bounded-contexts', 'Three meanings of Unit', 'How to choose a boundary, and three meanings of the word Unit.'],
       ['context-map', 'Drawing a context map', 'How to draw who depends on whom, and who decides.'],
       ['event-storming', 'Event storming', 'How to discover a domain together with the people who know it.'],
-      ['context-ownership', 'Who owns the truth?', 'How to give every fact one owner and let the others refer to it.']
+      ['context-ownership', 'Who owns the truth?', 'How to give every fact one owner and let the others refer to it.'],
+      ['schema-or-context', 'Schema or bounded context?', 'For people who know databases: why a group of tables is not a border of meaning.']
     ] }]
   },
   {

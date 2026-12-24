@@ -131,7 +131,8 @@ public sealed class CaseBoard(CaseDb db)
         'One database is enough in most cases.',
         'If a decision depends on a list, the model checks it again.'
       ],
-      next: 'testing'
+      next: 'testing',
+      sprint: 'nexus-5'
     },
     quiz: [
       { q: 'What does a read model contain?', options: ['All rules of the aggregate', 'Exactly the data that a view shows', 'The history of all changes', 'The connection to the database'], answer: 1, explain: 'No rules and no methods. It is made for one view.' },

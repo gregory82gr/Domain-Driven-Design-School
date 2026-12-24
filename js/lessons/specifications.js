@@ -154,7 +154,8 @@ public static class Usage
         'Searching needs an expression that EF Core can translate.',
         'A specification asks. An invariant forbids.'
       ],
-      next: 'nexus-4'
+      next: 'solution-structure',
+      sprint: 'nexus-4'
     },
     quiz: [
       { q: 'When is a specification worth its own class?', options: ['For each Where clause', 'When the condition has a name and several users', 'For the invariants of an aggregate', 'Whenever a class has more than one if'], answer: 1, explain: 'The name and the reuse are the profit. A single comparison doesn’t need it.' },

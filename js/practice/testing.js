@@ -14,15 +14,15 @@ DDD.practice.testing = [
   },
   {
     kind: 'sort', title: 'Would the test notice it?',
-    task: 'The rule: more than 10 alarms within 10 minutes are a flood. You have only one test: 50 alarms in one minute are a flood. Which mistakes does it notice?',
+    task: 'The rule: 10 or more alarms within 10 minutes are a flood. You have only one test: 50 alarms in one minute are a flood. Which mistakes does it notice?',
     groups: [['yes', 'noticed'], ['no', 'not noticed']],
     items: [
-      ['<code>&gt;=</code> instead of <code>&gt;</code>', 'no', '50 is far away from the limit.'],
+      ['<code>&gt;</code> instead of <code>&gt;=</code>', 'no', '50 is far away from the limit.'],
       ['The rule always answers no', 'yes', 'Here it would turn red.'],
       ['The rule always answers yes', 'no', 'There is no test in which the answer should be no.'],
       ['The window is one hour instead of ten minutes', 'no', 'One minute fits into both.'],
       ['Alarms are counted only up to 5', 'yes', 'Then there would never be a flood.']],
-    after: 'You need the edges, 10 and 11, and at least one example for “no”.'
+    after: 'You need the edges, 9 and 10, and at least one example for “no”.'
   },
   {
     kind: 'gaps', title: 'Always true',
