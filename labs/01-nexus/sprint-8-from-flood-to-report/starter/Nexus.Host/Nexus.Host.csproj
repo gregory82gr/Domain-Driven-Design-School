@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Connects the contexts. The only project that knows all of them. -->
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Alarms/Nexus.Alarms.csproj" />
+    <ProjectReference Include="../Nexus.Diagnostics/Nexus.Diagnostics.csproj" />
+    <ProjectReference Include="../Nexus.Compliance/Nexus.Compliance.csproj" />
+  </ItemGroup>
+</Project>

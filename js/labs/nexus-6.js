@@ -109,7 +109,7 @@
           'I can name a good reason for each type in the kernel.',
           'The host contains no rule.'
         ],
-        next: '<p>The contexts are separate, but they still talk to each other directly, in memory. If the program stops at the wrong moment, a message is lost. Sprint 7 makes that impossible.</p>'
+        next: '<p>The contexts are separate, but they still talk to each other directly, in memory. If the program stops at the wrong moment, a message is lost. <a href="#/labs/nexus-7">Sprint 7</a> changes that.</p>'
       }
     }
   });

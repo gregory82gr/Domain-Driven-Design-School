@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The way of an incident from the investigation to the report, seen from above. -->
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Kernel/Nexus.Kernel.csproj" />
+  </ItemGroup>
+</Project>

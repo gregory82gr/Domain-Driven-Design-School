@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- What contexts promise to each other. Simple values only, and no reference to anything. -->
+</Project>

@@ -1,0 +1,15 @@
+<Solution>
+  <Project Path="Nexus.Alarms/Nexus.Alarms.csproj" />
+  <Project Path="Nexus.Compliance/Nexus.Compliance.csproj" />
+  <Project Path="Nexus.Compliance.Storage/Nexus.Compliance.Storage.csproj" />
+  <Project Path="Nexus.Contracts/Nexus.Contracts.csproj" />
+  <Project Path="Nexus.Diagnostics/Nexus.Diagnostics.csproj" />
+  <Project Path="Nexus.FollowUp/Nexus.FollowUp.csproj" />
+  <Project Path="Nexus.FollowUp.Storage/Nexus.FollowUp.Storage.csproj" />
+  <Project Path="Nexus.Host/Nexus.Host.csproj" />
+  <Project Path="Nexus.Kernel/Nexus.Kernel.csproj" />
+  <Project Path="Nexus.Messaging/Nexus.Messaging.csproj" />
+  <Project Path="Nexus.Spec/Nexus.Spec.csproj" />
+  <Project Path="Nexus.Storage/Nexus.Storage.csproj" />
+  <Project Path="Nexus.Tests/Nexus.Tests.csproj" />
+</Solution>

@@ -21,8 +21,10 @@ const stages = {}, tests = {};
 readdirSync(DIR).filter(n => n.startsWith('sprint-')).sort().forEach((sprint, i) => {
   const starter = join(DIR, sprint, 'starter'), solution = join(DIR, sprint, 'solution');
   const from = model(starter);
-  if (i && JSON.stringify(from) !== JSON.stringify(stages['s' + i])) throw new Error(`${starter} is not the solution of the sprint before it`);
-  stages['s' + i] = from;
+  // A starter continues from the solution before it. Only an agreed contract may already be there.
+  const own = Object.fromEntries(Object.entries(from).filter(([f]) => !f.startsWith('Nexus.Contracts/') || (i && f in stages['s' + i])));
+  if (i && JSON.stringify(own) !== JSON.stringify(stages['s' + i])) throw new Error(`${starter} is not the solution of the sprint before it`);
+  if (!i) stages.s0 = from;
   stages['s' + (i + 1)] = model(solution);
   tests['s' + (i + 1)] = Object.fromEntries(Object.entries(sources(solution, SPEC)).map(([p, id]) => [p.slice(SPEC.length + 1), id]));
   for (const kind of [starter, solution]) for (const suite of [TESTS, SPEC]) sources(kind, suite); // kept so that check-static can compare every file

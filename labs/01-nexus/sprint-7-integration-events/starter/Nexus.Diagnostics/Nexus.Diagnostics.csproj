@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Context: investigations. Knows neither alarms nor reports. -->
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Kernel/Nexus.Kernel.csproj" />
+  </ItemGroup>
+</Project>
