@@ -57,7 +57,8 @@ DDD.sections = [
         ['entities', 'Entities', 'How something can change completely and still be the same thing.', 'What stays the same?', { 'Identity': 'identity', 'Life cycle': 'life-cycle' }]
       ] },
       { name: 'Aggregates', patterns: [
-        ['root-cause-case', 'Aggregates', 'How one object keeps the rules of a whole group, and how to test it.', 'A case that guards itself', { 'Invariant': 'invariant', 'Command': 'command' }],
+        ['root-cause-case', 'Aggregates', 'How one object keeps the rules of a whole group, and how to test it.', 'A case that guards itself', { 'Command': 'command' }],
+        ['invariants', 'Invariants', 'How to find the rules that are always true, and keep them so.', 'The house with four doors', { 'Invariant': 'invariant', 'Precondition': 'precondition', 'Postcondition': 'postcondition', 'Design by Contract': 'design-by-contract' }],
         ['aggregate-roots', 'Aggregate roots', 'Why a group of objects has one door, how to choose it, and how to keep the windows closed.', 'One door for the whole house', { 'Aggregate root': 'aggregate-root', 'Local identity': 'local-identity', 'Encapsulation': 'encapsulation' }],
         ['aggregate-size', 'Aggregate boundaries', 'How to find the smallest boundary that still keeps the rules.', 'How big is an aggregate?', { 'Consistency boundary': 'consistency-boundary', 'Reference by identity': 'reference-by-id' }]
       ] },
@@ -156,6 +157,21 @@ DDD.companions = {
   'process-manager': 'Sagas come from a database paper by Garcia-Molina and Salem (1987), the process manager from Hohpe and Woolf (2003). DDD systems use them to coordinate work between aggregates and contexts.',
   'event-sourcing': 'Described by Martin Fowler in 2005 and spread in the DDD community by Greg Young. You can do DDD without it.',
   'context-to-service': 'A style for running software, described by James Lewis and Martin Fowler in 2014. A bounded context can become a service, and it doesn\u2019t have to.'
+};
+
+/* Where some concepts of DDD itself have their roots. Shown under the title of the lesson. Years are checked against sources;
+   the table is in the overview of Why DDD ("Where the ideas come from"). */
+DDD.origins = {
+  'model-driven-design': 'Eric Evans, 2003. The idea that a program is a model of a part of the world is as old as Simula (1967).',
+  'scattered-rules': 'Martin Fowler described Domain Model and Transaction Script as patterns in 2002. Evans built his whole approach on the first one in 2003.',
+  'bounded-contexts': 'Eric Evans, 2003. This is one of the ideas that DDD really added.',
+  'value-objects': 'Fowler listed Value Object as a pattern in 2002. Evans made it a building block of the model in 2003.',
+  invariants: 'Older than DDD: Hoare\u2019s rules for data (1972) and Meyer\u2019s Design by Contract (from 1986). Evans uses them to draw the border of an aggregate.',
+  'domain-events': 'Not in Evans\u2019s book of 2003 as a pattern. He added it to his DDD Reference later.',
+  repositories: 'In Fowler\u2019s book of 2002 and in Evans\u2019s book of 2003. For Evans, there is one for each aggregate that needs it.',
+  modules: 'David Parnas asked in 1972 how to divide a program into modules. DDD adds that their names belong to the language of the domain.',
+  'supple-design': 'Evans, 2003. Assertions come from Design by Contract, and questions without side effects from Meyer\u2019s separation of commands and queries.',
+  'solution-structure': 'Evans describes a layered architecture. Ports and adapters come from Alistair Cockburn (2005).'
 };
 
 DDD.findCatalogEntry = function (id) {

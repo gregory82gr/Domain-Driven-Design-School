@@ -4,7 +4,7 @@ An offline-ready web app that teaches **Domain-Driven Design in C#** with one ex
 
 **Open it:** https://gregory82gr.github.io/Domain-Driven-Design-School/
 
-46 lessons in four parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
+47 lessons in four parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
 
 | Part | What you get |
 | --- | --- |

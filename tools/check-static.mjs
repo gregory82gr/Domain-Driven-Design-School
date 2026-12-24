@@ -86,6 +86,7 @@ for (const [proj, dir] of Object.entries(projects)) {
     if (!DDD.patterns[id].lesson.critical.includes('The limit')) fail(`${id}: the box about critical systems names no limit`);
   }
   for (const id of Object.keys(DDD.companions)) if (!order.includes(id)) fail(`the companion ${id} is no lesson`);
+  for (const id of Object.keys(DDD.origins)) if (!order.includes(id) || DDD.companions[id]) fail(`the origin of ${id} has no lesson, or the lesson is a companion`);
   for (const s of Object.values(DDD.movedSections)) if (!DDD.sections.some(x => x.id === s)) fail(`an old section moved to ${s}, which does not exist`);
   for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
 

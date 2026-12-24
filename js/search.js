@@ -8,6 +8,7 @@ window.DDD = window.DDD || {};
 
   /* Abbreviations and everyday words that don't appear in a page's title. */
   const ALIASES = {
+    invariants: 'rule always true contract precondition postcondition consistency hoare meyer eiffel',
     'three-designs': 'difference strategic tactical technical compare versus overview halves',
     'not-a-luxury': 'worth it benefits cost time manager convince importance why bother', 'model-driven-design': 'mdd refactoring breakthrough analysis model', distillation: 'highlighted segregated abstract core vision',
     'large-scale-structure': 'layers metaphor framework knowledge level', modules: 'namespace package folder cohesion coupling', 'supple-design': 'clean code pure function side effects naming',

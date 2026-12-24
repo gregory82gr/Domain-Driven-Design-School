@@ -144,6 +144,7 @@
     if (parts[0] === 'about') return { view: 'about' };
     if (parts[0] === 'index') return { view: 'index' };
     if (parts[0] === 'concepts') return { view: 'concepts' };
+    if (parts[0] === 'history') return { view: 'section', section: 'why', anchor: 'th-where-the-ideas-come-from' };
     if (parts[0] === 'critical') return { view: 'critical' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
@@ -285,7 +286,7 @@
             ...parts.map((s, i) => pathStep(i + 1, s.title, s.subtitle, s.id, groupIds(s.id))),
             pathStep(parts.length + 1, 'The projects', 'Real .NET code with failing tests. NEXUS-1 goes with the lessons. The bank is for afterwards.', 'labs', labs)))),
       h('h2', { class: 'group-title' }, 'The concepts of DDD'),
-      h('p', { class: 'muted' }, 'Go straight to the one you need. More terms, such as shared kernel or invariant, are on ', h('a', { href: '#/concepts' }, 'All DDD concepts'), '.'),
+      h('p', { class: 'muted' }, 'Go straight to the one you need. More terms, such as shared kernel or knowledge level, are on ', h('a', { href: '#/concepts' }, 'All DDD concepts'), '.'),
       h('section', { class: 'cards sections' }, ...DDD.sections.map(sec => {
         const st = sectionStats(sec);
         const shown = sec.groups.map(g => [g.name, sec.id === 'labs' ? g.patterns.filter(([id]) => available(id) && DDD.patterns[id].kind === 'labproject') : g.patterns]).filter(([, ps]) => ps.length);
@@ -313,7 +314,7 @@
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'All DDD concepts')),
       h('header', { class: 'pattern-head' }, h('h1', null, 'All DDD concepts'),
         h('p', { class: 'lead' }, 'The standard terms, by the part of design they belong to. A name in bold is a lesson. The words under it are explained in the glossary.'),
-        h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/technical' }, 'Where each one comes from'), '.')),
+        h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/technical' }, 'Where each one comes from'), '. The ideas of DDD itself have a ', h('a', { href: '#/history' }, 'history'), ' too.')),
       ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
         h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)), h('p', { class: 'muted' }, sec.subtitle),
         h('div', { class: 'concept-grid' }, ...sec.groups.map(g => h('div', null, h('h3', null, g.name),
@@ -418,7 +419,7 @@
   /* ---------- help & glossary ---------- */
   function jumpTo(anchor) {
     if (!anchor) { window.scrollTo(0, 0); return; }
-    const el = document.getElementById('h-' + anchor) || document.getElementById('g-' + anchor);
+    const el = document.getElementById('h-' + anchor) || document.getElementById('g-' + anchor) || document.getElementById(anchor);
     if (!el) return;
     if (el.tagName === 'DETAILS') el.open = true;
     requestAnimationFrame(() => {
@@ -608,7 +609,8 @@
         cat.story ? h('p', { class: 'story' }, cat.story) : null,
         h('p', { class: 'lead' }, p.tagline),
         cat.intent.replace(/\.$/, '') === p.tagline.replace(/\.$/, '') ? null : h('p', { class: 'intent' }, h('b', null, p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : 'You will learn: '), cat.intent),
-        DDD.companions[p.id] ? h('p', { class: 'origin small' }, h('span', { class: 'pill companion' }, 'Companion'), ' ', DDD.companions[p.id]) : null),
+        DDD.companions[p.id] ? h('p', { class: 'origin small' }, h('span', { class: 'pill companion' }, 'Companion'), ' ', DDD.companions[p.id])
+          : DDD.origins[p.id] ? h('p', { class: 'origin small' }, h('b', null, 'Where it comes from: '), DDD.origins[p.id], ' ', h('a', { href: '#/history' }, 'The whole history')) : null),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },

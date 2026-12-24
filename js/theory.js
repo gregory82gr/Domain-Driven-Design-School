@@ -134,6 +134,27 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
 <p>Every lesson has a box about this subject, with its limit. All of them together are on the page <a href="#/critical">DDD in critical systems</a>.</p>`
       },
       {
+        title: 'Where the ideas come from',
+        html: `<p>DDD didn\u2019t begin with an empty page. Many of its building blocks are older, and some of its neighbors came later. Whoever knows the history understands better what is really new in it.</p>
+<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Year</th><th>Who and what</th><th>What DDD uses today</th></tr></thead><tbody>
+<tr><th>1967</th><td data-label="Who and what"><b>Simula</b>, by Ole-Johan Dahl and Kristen Nygaard, brings classes and objects, in order to simulate parts of the world</td><td data-label="What DDD uses today">a program can be a model</td></tr>
+<tr><th>1969, 1972</th><td data-label="Who and what"><b>Tony Hoare</b> describes how to reason about programs, and rules that data always keep</td><td data-label="What DDD uses today"><a href="#/tactical/invariants">invariants</a></td></tr>
+<tr><th>1972</th><td data-label="Who and what"><b>David Parnas</b> asks by which <a href="https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html" target="_blank" rel="noopener">criteria</a> a system should be divided into modules, and recommends hiding decisions</td><td data-label="What DDD uses today"><a href="#/tactical/modules">modules</a>, encapsulation</td></tr>
+<tr><th>from 1986</th><td data-label="Who and what"><b>Bertrand Meyer</b>: <a href="https://www.kth.se/social/files/59526bfb56be5b4f17000807/meyer-92-contracts.pdf" target="_blank" rel="noopener">Design by Contract</a>, with his language Eiffel and a well-known book in 1988</td><td data-label="What DDD uses today">invariants of a class, assertions</td></tr>
+<tr><th>1987</th><td data-label="Who and what"><b>Hector Garcia-Molina and Kenneth Salem</b> describe sagas for long transactions in databases</td><td data-label="What DDD uses today"><a href="#/technical/process-manager">sagas</a> (companion)</td></tr>
+<tr><th>2002</th><td data-label="Who and what"><b>Martin Fowler</b>, <a href="https://martinfowler.com/eaaCatalog/" target="_blank" rel="noopener"><em>Patterns of Enterprise Application Architecture</em></a></td><td data-label="What DDD uses today">names for domain model, repository, value object, unit of work</td></tr>
+<tr><th><b>2003</b></th><td data-label="Who and what"><b>Eric Evans</b>, <em>Domain-Driven Design</em></td><td data-label="What DDD uses today">ubiquitous language, bounded context, aggregate, core domain, and one approach that connects everything</td></tr>
+<tr><th>2003</th><td data-label="Who and what"><b>Gregor Hohpe and Bobby Woolf</b>, <em>Enterprise Integration Patterns</em></td><td data-label="What DDD uses today">process manager and idempotent receiver (companions)</td></tr>
+<tr><th>2005</th><td data-label="Who and what"><b>Alistair Cockburn</b>: ports and adapters. <b>Martin Fowler</b>: event sourcing</td><td data-label="What DDD uses today"><a href="#/technical/solution-structure">architecture</a>, <a href="#/technical/event-sourcing">event sourcing</a> (companion)</td></tr>
+<tr><th>2011, 2013</th><td data-label="Who and what"><b>Vaughn Vernon</b>: <a href="https://www.dddcommunity.org/library/vernon_2011/" target="_blank" rel="noopener"><em>Effective Aggregate Design</em></a>, then <em>Implementing Domain-Driven Design</em></td><td data-label="What DDD uses today"><a href="#/tactical/aggregate-size">small aggregates</a></td></tr>
+<tr><th>2013</th><td data-label="Who and what"><b>Alberto Brandolini</b> <a href="https://ziobrando.blogspot.ca/2013/11/introducing-event-storming.html" target="_blank" rel="noopener">introduces event storming</a></td><td data-label="What DDD uses today"><a href="#/strategic/event-storming">event storming</a> (companion)</td></tr>
+<tr><th>2014</th><td data-label="Who and what"><b>James Lewis and Martin Fowler</b> describe microservices</td><td data-label="What DDD uses today">many new readers for bounded contexts</td></tr>
+<tr><th>2015</th><td data-label="Who and what"><b>Eric Evans</b>, <a href="https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf" target="_blank" rel="noopener"><em>DDD Reference</em></a></td><td data-label="What DDD uses today">a short list of all patterns, now with domain events</td></tr>
+</tbody></table></div>
+<p><b>So what did Evans add?</b> The older ideas mostly ask how to build a program <b>correctly</b>. He put another question in front: <b>what does the business mean?</b> An invariant is the best example. The word comes from the theory of programs. In DDD, the experts tell you the rule, and the rule tells you where the border of an aggregate lies.</p>
+<p class="muted small">This is a selection, not a complete history. Under the titles of many lessons, you find a line about the origin of the concept.</p>`
+      },
+      {
         title: 'What we build on',
         reading: [
           ['Eric Evans, <em>Domain-Driven Design</em> (2003).', 'The original. Its second half, about boundaries, is what most teams discover too late.'],

@@ -468,7 +468,7 @@ DDD.distinctions = [
   },
   /* ---------- rules ---------- */
   {
-    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case', 'specifications', 'application-services'],
+    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'invariants', 'specifications', 'application-services'],
     ask: 'Can you check it by looking at the input alone, or do you need to know the state of the object?',
     isA: 'Asks: does this input make sense at all? It runs at the border, and wrong input is normal there.',
     isB: 'A rule that must be true for the object, always. If it is ever broken, the program has a bug.',
@@ -523,7 +523,7 @@ DDD.distinctions = [
       ['A deadline starts after a case is closed', 'isB', 'If it begins a moment later, nobody is hurt.']]
   },
   {
-    id: 'spec-invariant', cat: 'rules', a: 'Specification', b: 'Invariant', pages: ['specifications'],
+    id: 'spec-invariant', cat: 'rules', a: 'Specification', b: 'Invariant', pages: ['specifications', 'invariants'],
     ask: 'If the answer is no, is something wrong?',
     isA: 'A question about an object: does it meet the condition?',
     isB: 'A condition for existing at all. The change is refused.',
@@ -620,7 +620,7 @@ DDD.distinctions = [
       ['\u201CWe found a gap: nobody knows what happens without a verdict.\u201D', 'isA', 'Finding gaps is what the wall is for.']]
   },
   {
-    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming', 'specifications', 'domain-events', 'process-manager'],
+    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['invariants', 'event-storming', 'specifications', 'domain-events', 'process-manager'],
     ask: 'Is it a reaction after something happened, or a condition that always holds?',
     isA: '\u201CWhenever this happens, do that.\u201D The next step may come a little later.',
     isB: '\u201CThis is never otherwise.\u201D It is true in every saved state.',

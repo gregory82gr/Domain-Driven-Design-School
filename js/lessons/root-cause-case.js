@@ -268,7 +268,7 @@
         'Ask the object to do something. Don\u2019t set its data.',
         'A rule belongs to the smallest thing that knows enough to check it.'
       ],
-      next: 'aggregate-roots',
+      next: 'invariants',
       sprint: 'nexus-3'
     },
     quiz: [

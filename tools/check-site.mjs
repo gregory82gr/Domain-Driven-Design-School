@@ -56,7 +56,7 @@ async function crawl(page) {
   if (await p.$('.sidebar details[open]')) problems.push('The sidebar does not start collapsed');
   const sec = '.side-sec.c-green';
   await p.click(sec + ' > summary');
-  for (const name of ['Value objects', 'Aggregates', 'Aggregate roots', 'Repositories']) if (!await p.locator(sec + ' .side-link', { hasText: name }).first().isVisible()) problems.push(`The menu of tactical design does not show ${name}`);
+  for (const name of ['Value objects', 'Aggregates', 'Invariants', 'Aggregate roots', 'Repositories']) if (!await p.locator(sec + ' .side-link', { hasText: name }).first().isVisible()) problems.push(`The menu of tactical design does not show ${name}`);
   await p.locator(sec + ' .side-link', { hasText: 'Aggregate roots' }).click();
   await p.waitForSelector(sec + ' .side-link.active', { state: 'attached' });
   const opened = await p.$$eval('.sidebar details[open]', xs => xs.length);
@@ -69,7 +69,7 @@ async function crawl(page) {
   await labs.locator('.side-group > summary').first().click();
   if (!await link.isVisible()) problems.push('A project does not open in the menu');
   // Links that were shared before the parts got their new names still open the lesson.
-  for (const [old, now] of [['#/evolving/legacy', '#/technical/legacy'], ['#/contexts/outbox/practice', '#/technical/outbox/practice'], ['#/application/ef-core', '#/technical/ef-core'], ['#/contexts/context-map', '#/strategic/context-map'], ['#/evolving', '#/technical']]) {
+  for (const [old, now] of [['#/evolving/legacy', '#/technical/legacy'], ['#/contexts/outbox/practice', '#/technical/outbox/practice'], ['#/application/ef-core', '#/technical/ef-core'], ['#/contexts/context-map', '#/strategic/context-map'], ['#/evolving', '#/technical'], ['#/history', '#/why']]) {
     await p.goto(BASE + old);
     await p.reload();
     await p.waitForSelector('main h1');
@@ -87,7 +87,7 @@ if (stubs.length) problems.push(`no file registers ${stubs.join(', ')}`);
 // Search: well-known words must lead to their page, Ctrl+K must work, and the index must be complete.
 problems.push(...await page.evaluate(() => {
   const out = [];
-  const expect = { agregate: '#/tactical/root-cause-case', 'primitive obsession': '#/tactical/value-objects', 'bounded context': '#/strategic/bounded-contexts', 'aggregate root': '#/tactical/aggregate-roots', saga: '#/technical/process-manager', 'entity or value object': '#/distinctions/entity-value', 'object-oriented design': '#/distinctions/ood-ddd' };
+  const expect = { agregate: '#/tactical/root-cause-case', 'primitive obsession': '#/tactical/value-objects', 'bounded context': '#/strategic/bounded-contexts', invariant: '#/tactical/invariants', 'aggregate root': '#/tactical/aggregate-roots', saga: '#/technical/process-manager', 'entity or value object': '#/distinctions/entity-value', 'object-oriented design': '#/distinctions/ood-ddd' };
   for (const [q, href] of Object.entries(expect)) {
     const top = DDD.search.query(q).list.slice(0, 3).map(r => r.e.href);
     if (!top.includes(href)) out.push(`searching "${q}" does not put ${href} in the first three results (${top.join(', ')})`);
@@ -164,7 +164,7 @@ async function takeTest(sec) {
     const walk = x => {
       if (typeof x === 'string') { for (const m of x.matchAll(/href="#\/([^"]*)"/g)) {
         const [a, b] = m[1].split('/');
-        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
+        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical', 'history'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
         if (!ok) out.add(m[0]);
       } } else if (x && typeof x === 'object' && !seen.has(x)) { seen.add(x); Object.values(x).forEach(walk); }
     };
