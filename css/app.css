@@ -966,3 +966,5 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .word-btn.yes { border-style: solid; font-weight: 700; }
 .word-btn.no { text-decoration: line-through; opacity: .75; }
 .wrap-btn { white-space: normal; text-align: left; }
+
+label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0; }

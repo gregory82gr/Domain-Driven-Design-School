@@ -24,7 +24,7 @@ DDD.help = [
 
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
-  <li><b>Sections</b>: seven levels, from the reason for DDD to the C# project. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them. Pages marked \u201CComing soon\u201D are planned.</li>
+  <li><b>Sections</b>: seven levels, from the reason for DDD to the C# project. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them.</li>
   <li><b>Overview</b>: the first page of a section explains its big ideas. The one of <a href="#/why">Why DDD</a> compares DDD with object-oriented design.</li>
   <li><b>Fine distinctions</b>: <a href="#/distinctions">pairs of concepts</a> that are easy to confuse. The ones that belong to a lesson also appear inside it.</li>
   <li><b>In critical systems</b>: a box in every lesson about what the idea offers there, and where its limits are.</li>

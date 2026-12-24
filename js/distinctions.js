@@ -60,7 +60,7 @@ DDD.distinctions = [
   },
   /* ---------- boundaries ---------- */
   {
-    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['two-truths', 'subdomains', 'bounded-contexts'],
+    id: 'subdomain-context', cat: 'boundary', a: 'Subdomain', b: 'Bounded context', pages: ['two-truths', 'subdomains', 'bounded-contexts', 'legacy'],
     ask: 'Do we find it in the business, or do we decide it in the software?',
     isA: 'A part of the business problem, such as diagnosing faults. It was there before the software.',
     isB: 'A boundary that we draw in the solution. Inside it, every word has one meaning.',
@@ -71,7 +71,7 @@ DDD.distinctions = [
       ['An old program in which alarms, causes and reports share one model', 'isB', 'It is one (too large) context that covers several subdomains.']]
   },
   {
-    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths', 'bounded-contexts', 'nexus-6'],
+    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths', 'bounded-contexts', 'nexus-6', 'context-to-service', 'modular-monolith'],
     ask: 'Is it a border of meaning, or a unit that you deploy?',
     isA: 'A border of meaning and ownership. It can be a project inside one program.',
     isB: 'A program that is deployed and runs on its own, and talks to others over a network.',
@@ -159,7 +159,7 @@ DDD.distinctions = [
       ['<code>CasesInMemory</code>', 'isB', 'A second adapter for the same port, for tests.']]
   },
   {
-    id: 'acl-adapter', cat: 'boundary', a: 'Anti-corruption layer', b: 'Adapter pattern', pages: ['anti-corruption-layer'],
+    id: 'acl-adapter', cat: 'boundary', a: 'Anti-corruption layer', b: 'Adapter pattern', pages: ['anti-corruption-layer', 'legacy'],
     ask: 'Does it protect a meaning, or fit a shape?',
     isA: 'Translates words, units and codes, so that no foreign meaning gets in.',
     isB: 'Makes one interface look like another one.',
@@ -189,6 +189,36 @@ DDD.distinctions = [
     cases: [
       ['<code>unitId</code> is added', 'isA', 'Whoever doesn\u2019t need it doesn\u2019t see it.'],
       ['<code>establishedAt</code> is now in local time', 'isB', 'Same form, other fact.']]
+  },
+  {
+    id: 'logical-physical', cat: 'boundary', a: 'Clear border', b: 'Network in between', pages: ['modular-monolith', 'context-to-service'],
+    ask: 'Is it about who may know what, or about where something runs?',
+    isA: 'A module with its own language and its own data.',
+    isB: 'A separate program that is reached over a network.',
+    cost: 'A mess is cut into services, and now it is a mess with timeouts.',
+    cases: [
+      ['Alarms and Diagnostics are projects that don\u2019t refer to each other', 'isA', 'They run in one program, and the border holds.'],
+      ['Twelve services that can only be released together', 'isB', 'A network without a border.']]
+  },
+  {
+    id: 'context-deployment', cat: 'boundary', a: 'Bounded context', b: 'Deployment unit', pages: ['context-to-service'],
+    ask: 'Is it about meaning or about delivery?',
+    isA: 'Within it, each word has one meaning.',
+    isB: 'It is built, delivered and started as a whole.',
+    cost: 'Somebody counts the contexts and orders the same number of servers.',
+    cases: [
+      ['In here, \u201Cunit\u201D means a reactor', 'isA', 'Language.'],
+      ['Four contexts start with one <code>dotnet run</code>', 'isB', 'One unit with four contexts.']]
+  },
+  {
+    id: 'strangler-rewrite', cat: 'boundary', a: 'Grow around', b: 'Rewrite', pages: ['legacy'],
+    ask: 'If the project is stopped tomorrow, what is left?',
+    isA: 'Small parts replace the old ones, and each one is in use immediately.',
+    isB: 'Everything is new, and it is switched on at the end.',
+    cost: 'After 20 months there are two unfinished systems.',
+    cases: [
+      ['Since March, verdicts have been handled by the new model', 'isA', 'It would stay useful, whatever comes.'],
+      ['The new system will go live when everything is finished', 'isB', 'Until then nobody has anything from it.']]
   },
   /* ---------- building blocks ---------- */
   {
@@ -431,6 +461,16 @@ DDD.distinctions = [
       ['<code>CasesInMemory</code> with a dictionary', 'isA', 'You can put in a case and find it again.'],
       ['<code>Verify(r => r.Save(), Times.Once())</code>', 'isB', 'It checks a call.']]
   },
+  {
+    id: 'characterization-spec', cat: 'rules', a: 'Characterization test', b: 'Specification test', pages: ['legacy', 'testing'],
+    ask: 'Does it say how it is, or how it should be?',
+    isA: 'Holds on to today\u2019s behavior, including the errors.',
+    isB: 'Says what the experts want.',
+    cost: 'An old error gets a green test and is taken for a rule.',
+    cases: [
+      ['<code>Known_bug_percent_wins_over_score</code>', 'isA', 'Everybody knows that it is wrong.'],
+      ['<code>A_case_without_evidence_cannot_be_closed</code>', 'isB', 'Ioanna has said so.']]
+  },
   /* ---------- things that happen ---------- */
   {
     id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming', 'domain-events', 'integration-events'],
@@ -455,7 +495,7 @@ DDD.distinctions = [
       ['The Compliance team asks you not to rename a field', 'isB', 'Others already depend on it.']]
   },
   {
-    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['root-cause-case', 'domain-events'],
+    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['root-cause-case', 'domain-events', 'event-sourcing'],
     ask: 'Is it there so that something else can happen, or so that somebody can check later?',
     isA: 'Tells the system that something happened, so that others can react.',
     isB: 'Tells a person who did what and when. Nothing depends on it, and nobody may change it.',
@@ -466,7 +506,7 @@ DDD.distinctions = [
       ['A refused attempt that a security officer wants to see', 'isB', 'Nothing changed in the domain, but somebody wants a record.']]
   },
   {
-    id: 'storming-sourcing', cat: 'happens', a: 'Event storming', b: 'Event sourcing', pages: ['event-storming'],
+    id: 'storming-sourcing', cat: 'happens', a: 'Event storming', b: 'Event sourcing', pages: ['event-storming', 'event-sourcing'],
     ask: 'Is it something that people do, or a way to store data?',
     isA: 'A workshop: people put events on a wall to understand a domain.',
     isB: 'A way to store data: the events are saved, and the state is calculated from them.',
@@ -509,7 +549,7 @@ DDD.distinctions = [
       ['A list of ids that were already handled', 'isB', 'Repetitions are recognized.']]
   },
   {
-    id: 'delivered-effect', cat: 'happens', a: 'Delivered once', b: 'Effect once', pages: ['outbox', 'inbox'],
+    id: 'delivered-effect', cat: 'happens', a: 'Delivered once', b: 'Effect once', pages: ['outbox', 'inbox', 'context-to-service'],
     ask: 'Do you count the messages, or what they cause?',
     isA: 'The message travels exactly one time. A network that can fail can\u2019t promise it.',
     isB: 'It may arrive several times, but only the first one changes something.',
@@ -557,6 +597,26 @@ DDD.distinctions = [
     cases: [
       ['\u201C12 open cases (as of 17:08)\u201D', 'isA', 'Honest, even at 17:09.'],
       ['0 bar, because the sensor gave no answer', 'isB', 'This pressure never existed.']]
+  },
+  {
+    id: 'decide-apply', cat: 'happens', a: 'Decide', b: 'Apply', pages: ['event-sourcing'],
+    ask: 'May it still be refused?',
+    isA: 'Checks the rules and creates an event.',
+    isB: 'Changes the state according to an event. It never refuses.',
+    cost: 'A new rule in the wrong place, and old cases can\u2019t be loaded any more.',
+    cases: [
+      ['<code>Sign(cause, by, at)</code> refuses without evidence', 'isA', 'Nothing has happened yet.'],
+      ['Loading a case from its events', 'isB', 'All of it happened long ago.']]
+  },
+  {
+    id: 'event-sourcing-messaging', cat: 'happens', a: 'Event sourcing', b: 'Sending events', pages: ['event-sourcing', 'integration-events'],
+    ask: 'Remember, or tell?',
+    isA: 'The events are the storage of one aggregate.',
+    isB: 'The events are messages for others.',
+    cost: 'Others read your inner history, and you can never change it again.',
+    cases: [
+      ['The balance is calculated from all bookings', 'isA', 'For ourselves.'],
+      ['<code>CauseEstablishedV1</code> goes to Compliance', 'isB', 'For others, in agreed words.']]
   },
   /* ---------- NEXUS-1 ---------- */
   {

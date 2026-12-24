@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v0.5.0';
+const VERSION = 'v1.0.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -36,16 +36,20 @@ const ASSETS = [
   './js/lessons/context-map.js',
   './js/lessons/context-ownership.js',
   './js/lessons/context-relationships.js',
+  './js/lessons/context-to-service.js',
   './js/lessons/contract-versions.js',
   './js/lessons/domain-events.js',
   './js/lessons/domain-services.js',
   './js/lessons/ef-core.js',
   './js/lessons/entities.js',
+  './js/lessons/event-sourcing.js',
   './js/lessons/event-storming.js',
   './js/lessons/eventual-consistency.js',
   './js/lessons/factories.js',
   './js/lessons/inbox.js',
   './js/lessons/integration-events.js',
+  './js/lessons/legacy.js',
+  './js/lessons/modular-monolith.js',
   './js/lessons/outbox.js',
   './js/lessons/process-manager.js',
   './js/lessons/read-models.js',
@@ -70,16 +74,20 @@ const ASSETS = [
   './js/practice/context-map.js',
   './js/practice/context-ownership.js',
   './js/practice/context-relationships.js',
+  './js/practice/context-to-service.js',
   './js/practice/contract-versions.js',
   './js/practice/domain-events.js',
   './js/practice/domain-services.js',
   './js/practice/ef-core.js',
   './js/practice/entities.js',
+  './js/practice/event-sourcing.js',
   './js/practice/event-storming.js',
   './js/practice/eventual-consistency.js',
   './js/practice/factories.js',
   './js/practice/inbox.js',
   './js/practice/integration-events.js',
+  './js/practice/legacy.js',
+  './js/practice/modular-monolith.js',
   './js/practice/outbox.js',
   './js/practice/process-manager.js',
   './js/practice/read-models.js',
