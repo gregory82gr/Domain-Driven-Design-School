@@ -986,6 +986,10 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .word-btn.yes { border-style: solid; font-weight: 700; }
 .word-btn.no { text-decoration: line-through; opacity: .75; }
 .wrap-btn { white-space: normal; text-align: left; }
+.mq-card, .mq-card * { overflow-wrap: anywhere; }
 
 label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0; }
 .stage pre.code { min-height: 0; margin: 10px 0; padding: 12px; }
+.crit-item { border-top: 1px solid var(--line, #d5d9e2); }
+.crit-item > summary { padding: .65rem 0; font-weight: 600; cursor: pointer; }
+.panel.concepts + .panel.concepts, .critical + .panel.concepts { margin-top: 16px; }

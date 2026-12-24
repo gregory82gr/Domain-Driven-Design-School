@@ -19,7 +19,7 @@ const page = await open();
 // The first visit loads the app shell only: no content of any page.
 const early = await page.evaluate(() => performance.getEntriesByType('resource').map(e => new URL(e.name).pathname).filter(p => p.endsWith('.js') && !/\/sw\.js$/.test(p)));
 if (early.length > 8) problems.push(`Home loads ${early.length} scripts: ${early.join(', ')}`);
-const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/distinctions',
+const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/distinctions', '#/concepts', '#/critical',
   ...DDD.sections.map(s => '#/' + s.id),
   ...DDD.sections.filter(s => s.id === 'tactical').map(s => `#/${s.id}/test`),
   ...Object.values(DDD.patterns).map(p => `#/${p.section}/${p.id}`)]);
@@ -48,23 +48,33 @@ async function crawl(page) {
  }
 }
 
-// The sidebar starts closed, sections and groups open one by one, and what is open survives navigation.
+// The sidebar starts closed. A part shows all its concepts at once under chapter headings, and what is open survives navigation.
+// Only the projects have groups that open one by one.
 {
   const p = await open();
   await p.click('#menuBtn');
   if (await p.$('.sidebar details[open]')) problems.push('The sidebar does not start collapsed');
-  const group = '.side-sec.c-green .side-group';
-  await p.click('.side-sec.c-green > summary');
-  if (await p.$(group + '[open]')) problems.push('Opening a section also opens its groups');
-  if (await p.locator(group + ' .side-link').first().isVisible()) problems.push('A closed group shows its pages');
-  await p.locator(group + ' > summary').first().click();
-  await p.locator(group + ' .side-link').first().click();
-  await p.waitForSelector(group + ' .side-link.active', { state: 'attached' });
+  const sec = '.side-sec.c-green';
+  await p.click(sec + ' > summary');
+  for (const name of ['Value objects', 'Aggregates', 'Aggregate roots', 'Repositories']) if (!await p.locator(sec + ' .side-link', { hasText: name }).first().isVisible()) problems.push(`The menu of tactical design does not show ${name}`);
+  await p.locator(sec + ' .side-link', { hasText: 'Aggregate roots' }).click();
+  await p.waitForSelector(sec + ' .side-link.active', { state: 'attached' });
   const opened = await p.$$eval('.sidebar details[open]', xs => xs.length);
-  if (opened !== 2) problems.push(`After opening a page ${opened} sidebar parts are open, expected its section and group`);
+  if (opened !== 1) problems.push(`After opening a page ${opened} sidebar parts are open, expected its section`);
   await p.click('#menuBtn');
-  await p.locator(group + ' > summary').first().click();
-  if (await p.locator(group + ' .side-link').first().isVisible()) problems.push('A sidebar group does not close');
+  const labs = p.locator('.side-sec', { has: p.locator('.side-group') });
+  await labs.locator('> summary').click();
+  const link = labs.locator('.side-group .side-link').first();
+  if (await link.isVisible()) problems.push('A closed group shows its pages');
+  await labs.locator('.side-group > summary').first().click();
+  if (!await link.isVisible()) problems.push('A project does not open in the menu');
+  // Links that were shared before the parts got their new names still open the lesson.
+  for (const [old, now] of [['#/evolving/legacy', '#/technical/legacy'], ['#/contexts/outbox/practice', '#/technical/outbox/practice'], ['#/application/ef-core', '#/technical/ef-core'], ['#/contexts/context-map', '#/strategic/context-map'], ['#/evolving', '#/technical']]) {
+    await p.goto(BASE + old);
+    await p.reload();
+    await p.waitForSelector('main h1');
+    if (!p.url().endsWith(now)) problems.push(`${old} opens ${p.url()}, expected ${now}`);
+  }
   await p.close();
 }
 
@@ -77,7 +87,7 @@ if (stubs.length) problems.push(`no file registers ${stubs.join(', ')}`);
 // Search: well-known words must lead to their page, Ctrl+K must work, and the index must be complete.
 problems.push(...await page.evaluate(() => {
   const out = [];
-  const expect = { agregate: '#/tactical/root-cause-case', 'primitive obsession': '#/tactical/value-objects', 'bounded context': '#/why/two-truths', 'entity or value object': '#/distinctions/entity-value', 'object-oriented design': '#/distinctions/ood-ddd' };
+  const expect = { agregate: '#/tactical/root-cause-case', 'primitive obsession': '#/tactical/value-objects', 'bounded context': '#/strategic/bounded-contexts', 'aggregate root': '#/tactical/aggregate-roots', saga: '#/technical/process-manager', 'entity or value object': '#/distinctions/entity-value', 'object-oriented design': '#/distinctions/ood-ddd' };
   for (const [q, href] of Object.entries(expect)) {
     const top = DDD.search.query(q).list.slice(0, 3).map(r => r.e.href);
     if (!top.includes(href)) out.push(`searching "${q}" does not put ${href} in the first three results (${top.join(', ')})`);
@@ -154,7 +164,7 @@ async function takeTest(sec) {
     const walk = x => {
       if (typeof x === 'string') { for (const m of x.matchAll(/href="#\/([^"]*)"/g)) {
         const [a, b] = m[1].split('/');
-        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
+        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
         if (!ok) out.add(m[0]);
       } } else if (x && typeof x === 'object' && !seen.has(x)) { seen.add(x); Object.values(x).forEach(walk); }
     };

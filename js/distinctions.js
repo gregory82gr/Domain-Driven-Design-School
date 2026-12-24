@@ -38,7 +38,7 @@ DDD.distinctions = [
       ['The habits of an experienced operator', 'isA', 'They belong to the world. We may choose to model some of them.']]
   },
   {
-    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: ['when-ddd'],
+    id: 'strategic-tactical', cat: 'big', a: 'Strategic design', b: 'Tactical design', pages: ['three-designs', 'when-ddd'],
     ask: 'Does it draw a border, or does it build something inside one?',
     isA: 'Finds the parts of the business, where each meaning holds, and how the parts work together.',
     isB: 'Builds the model inside one boundary, with value objects, entities, aggregates and events.',
@@ -49,7 +49,7 @@ DDD.distinctions = [
       ['\u201CWe buy the login system. We build the diagnosis ourselves.\u201D', 'isA', 'It decides where the effort goes.']]
   },
   {
-    id: 'tactical-technical', cat: 'big', a: 'Tactical design', b: 'Technical design', pages: ['solution-structure'],
+    id: 'tactical-technical', cat: 'big', a: 'Tactical design', b: 'Technical design', pages: ['three-designs', 'solution-structure'],
     ask: 'Would an expert of the domain have an opinion about it?',
     isA: 'Gives form to the rules of the business: which objects exist, and what they refuse.',
     isB: 'Keeps the model running: storage, messages, tests, deployment. The rules stay the same if you change it.',

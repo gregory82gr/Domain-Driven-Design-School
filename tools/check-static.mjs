@@ -76,6 +76,17 @@ for (const [proj, dir] of Object.entries(projects)) {
     if (!(p.id in linkedFrom)) { fail(`no lesson links to ${p.id}`); continue; }
     for (const id of p.sprint.practices) if (order.indexOf(id) > linkedFrom[p.id]) fail(`${p.id} is linked before its lesson ${id}`);
   }
+  // Terms of the catalog are in the glossary, companions and old sections lead to something real, and the menu name is the name on the page.
+  const terms = new Set(DDD.glossary.map(g => g.id));
+  for (const id of order) {
+    const c = DDD.findCatalogEntry(id);
+    for (const [word, t] of Object.entries(c.terms)) if (!terms.has(t)) fail(`${id}: "${word}" names the glossary term ${t}, which does not exist`);
+    if (DDD.patterns[id].name !== c.name) fail(`${id} is called "${DDD.patterns[id].name}" on the page and "${c.name}" in the menu`);
+    if (DDD.patterns[id].category !== c.group.name) fail(`${id} says it is in "${DDD.patterns[id].category}", and the menu says "${c.group.name}"`);
+    if (!DDD.patterns[id].lesson.critical.includes('The limit')) fail(`${id}: the box about critical systems names no limit`);
+  }
+  for (const id of Object.keys(DDD.companions)) if (!order.includes(id)) fail(`the companion ${id} is no lesson`);
+  for (const s of Object.values(DDD.movedSections)) if (!DDD.sections.some(x => x.id === s)) fail(`an old section moved to ${s}, which does not exist`);
   for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
 
   const solution = source('nexus', 's3', 'Nexus.Diagnostics/RootCauseCase.cs').split('\n').map(l => l.trim());

@@ -64,6 +64,7 @@
     sidebar.innerHTML = '';
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'),
       h('a', { class: 'side-link home' + (route.view === 'concepts' ? ' active' : ''), href: '#/concepts' }, 'All DDD concepts'),
+      h('a', { class: 'side-link home' + (route.view === 'critical' ? ' active' : ''), href: '#/critical' }, 'DDD in critical systems'),
       h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'));
     for (const sec of DDD.sections) {
       const st = sectionStats(sec);
@@ -143,6 +144,7 @@
     if (parts[0] === 'about') return { view: 'about' };
     if (parts[0] === 'index') return { view: 'index' };
     if (parts[0] === 'concepts') return { view: 'concepts' };
+    if (parts[0] === 'critical') return { view: 'critical' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
     // A page may have moved to another section since a link to it was shared: its id decides, not the section in the link.
@@ -162,7 +164,7 @@
   function pageTitle(r) {
     const sec = DDD.sections.find(s => s.id === r.section);
     const name = r.view === 'pattern' ? `${DDD.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'test' ? `${sec.title} mixed test`
-      : { index: 'Index', concepts: 'All DDD concepts', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+      : { index: 'Index', concepts: 'All DDD concepts', critical: 'DDD in critical systems', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'DDD School';
   }
 
@@ -221,6 +223,7 @@
     else if (r.view === 'about') viewAbout();
     else if (r.view === 'index') DDD.search.viewIndex(main, { isDone });
     else if (r.view === 'concepts') viewConcepts();
+    else if (r.view === 'critical') viewCritical();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DDD.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
@@ -266,7 +269,7 @@
         h('h1', null, 'Learn DDD by ', h('span', { class: 'grad' }, 'repairing a system that contradicts itself')),
         h('p', { class: 'lead' }, 'NEXUS-1 is a demonstrator of a power plant console. Two of its screens name two different causes for the same incident. You will find out why, give every word one meaning, and move the rules into C# code that can\u2019t be talked out of them.'),
         h('div', { class: 'hero-actions' },
-          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/two-truths' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
+          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/not-a-luxury' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
           h('a', { class: 'btn btn-lg', href: '#/why' }, 'OOD and DDD: what each is for'),
           h('a', { class: 'btn btn-lg', href: '#/distinctions' }, 'Fine distinctions'),
           h('a', { class: 'btn btn-lg', href: '#/labs' }, 'C# projects'),
@@ -319,6 +322,23 @@
             return h('li', null, available(id) ? h('a', { class: 'concept-link', href: `#/${sec.id}/${id}` }, name) : h('span', { class: 'muted' }, name), DDD.companions[id] ? h('span', { class: 'pill companion' }, 'Companion') : null,
               terms.length ? h('div', { class: 'concept-terms' }, ...terms.flatMap(([word, term], i) => [i ? ' \u00B7 ' : '', h('a', { href: '#/glossary/' + term }, word)])) : null);
           }))))))));
+  }
+
+  /* The "In critical systems" boxes of all lessons on one page. */
+  function viewCritical() {
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'DDD in critical systems')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'DDD in critical systems'),
+        h('p', { class: 'lead' }, 'Nuclear plants, aircraft, satellites, banks: what each concept offers there, and where its limit is. Every lesson has such a box. Here they are together.')),
+      h('section', { class: 'panel prose critical' }, h('h2', null, 'Read this first'),
+        h('p', null, 'What you find here are reasoned arguments, not measured results. It is well documented that misunderstood requirements cause serious faults, and DDD works on exactly that. We found no study that measures if DDD makes a system safer.'),
+        h('p', null, 'DDD doesn\u2019t replace hazard analysis, standards such as DO-178C, or formal methods. It fits best in the software around a safety function. The studies are in the ', h('a', { href: '#/why' }, 'overview of Why DDD'), '.')),
+      ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
+        h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)),
+        ...sec.groups.flatMap(g => g.patterns).filter(([id]) => (DDD.patterns[id].lesson || {}).critical).map(([id, name]) => h('details', { class: 'crit-item' },
+          h('summary', null, name),
+          h('div', { class: 'prose', html: DDD.patterns[id].lesson.critical }),
+          h('p', null, h('a', { href: `#/${sec.id}/${id}` }, 'Open the lesson \u2192')))))));
   }
 
   const badgeClass = p => 'badge-cat cat-' + p.category.toLowerCase().replace(/[^a-z]+/g, '-');
@@ -413,7 +433,7 @@
     if (r.section === 'labs') return 'labs';
     if (r.view === 'test') return 'quiz';
     if (r.view === 'pattern') return { practice: 'practice', quiz: 'quiz' }[r.tab] || 'learn';
-    if (r.view === 'section' || r.view === 'concepts') return 'organize';
+    if (r.view === 'section' || r.view === 'concepts' || r.view === 'critical') return 'organize';
     if (r.view === 'index') return 'search';
     if (r.view === 'glossary' || r.view === 'distinctions') return r.view;
     return 'start';

@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v1.3.0';
+const VERSION = 'v1.4.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -61,6 +61,7 @@ const ASSETS = [
   './js/lessons/model-driven-design.js',
   './js/lessons/modular-monolith.js',
   './js/lessons/modules.js',
+  './js/lessons/not-a-luxury.js',
   './js/lessons/outbox.js',
   './js/lessons/process-manager.js',
   './js/lessons/read-models.js',
@@ -74,6 +75,7 @@ const ASSETS = [
   './js/lessons/subdomains.js',
   './js/lessons/supple-design.js',
   './js/lessons/testing.js',
+  './js/lessons/three-designs.js',
   './js/lessons/two-truths.js',
   './js/lessons/ubiquitous-language.js',
   './js/lessons/value-objects.js',
@@ -108,6 +110,7 @@ const ASSETS = [
   './js/practice/model-driven-design.js',
   './js/practice/modular-monolith.js',
   './js/practice/modules.js',
+  './js/practice/not-a-luxury.js',
   './js/practice/outbox.js',
   './js/practice/process-manager.js',
   './js/practice/read-models.js',
@@ -121,6 +124,7 @@ const ASSETS = [
   './js/practice/subdomains.js',
   './js/practice/supple-design.js',
   './js/practice/testing.js',
+  './js/practice/three-designs.js',
   './js/practice/two-truths.js',
   './js/practice/ubiquitous-language.js',
   './js/practice/value-objects.js',

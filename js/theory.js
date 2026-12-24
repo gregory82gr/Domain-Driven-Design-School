@@ -29,7 +29,19 @@ window.DDD = window.DDD || {};
   <li><b>Draw borders around meanings.</b> A word may mean something else in another part of the business. Each meaning gets its own model.</li>
   <li><b>Let the model keep the rules.</b> A rule lives in one place, in the object it protects, so that nobody can forget it.</li>
 </ol>
-<p>None of the three needs a framework. In this school you do them in plain C#.</p>`
+<p>None of the three needs a framework. In this school you do them in plain C#.</p>
+<p>Is this a luxury for teams with much time? No, where rules are many or mistakes are expensive. The first lesson, <a href="#/why/not-a-luxury">Why DDD is not a luxury</a>, separates what a project can\u2019t skip from what it may leave out.</p>`
+      },
+      {
+        title: 'The three parts of this school',
+        html: `<p>The chapters of the menu carry the established names of DDD, so you can look up a concept directly. They are ordered by the question they answer:</p>
+<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Part</th><th>The question</th><th>You work with</th><th>Its main concepts</th></tr></thead><tbody>
+<tr><th><a href="#/strategic">Strategic design</a></th><td data-label="The question">What does it mean, and where does this meaning end?</td><td data-label="You work with">experts and other teams</td><td data-label="Its main concepts">ubiquitous language, subdomains, bounded contexts, context maps</td></tr>
+<tr><th><a href="#/tactical">Tactical design</a></th><td data-label="The question">Which rules must hold, and who guards them?</td><td data-label="You work with">the model inside one border</td><td data-label="Its main concepts">value objects, entities, aggregates and their roots, domain events, repositories</td></tr>
+<tr><th><a href="#/technical">Technical design</a></th><td data-label="The question">How does the model run, get stored and talk to others?</td><td data-label="You work with">the program around the model</td><td data-label="Its main concepts">layers, application services, EF Core, messages, evolution</td></tr>
+</tbody></table></div>
+<p>The lesson <a href="#/why/three-designs">Strategic, tactical and technical design</a> follows one wish through all three and shows how to tell them apart.</p>
+<p>The first two are the usual halves of DDD. The name \u201Ctechnical design\u201D is our own, and some of its patterns come from elsewhere. They carry the mark <span class="pill companion">Companion</span>. Every standard term, from abstract core to value object, is on one page: <a href="#/concepts">All DDD concepts</a>.</p>`
       },
       {
         title: 'Object-oriented design and DDD',
@@ -118,7 +130,8 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
 </ul>
 <h3>Where it fits</h3>
 <p>The link is most direct in <b>banking</b>. One published example is the <a href="https://arxiv.org/pdf/1704.04173" target="_blank" rel="noopener">currency exchange system of Danske Bank</a>, which was divided with the help of bounded contexts. In <b>nuclear, aviation and space</b>, it fits best in the software <b>around</b> the safety function: monitoring, planning, analysis and digital twins.</p>
-<p>DDD doesn\u2019t replace hazard analysis, safety standards such as DO-178C for aircraft, or formal verification. It can give them a clearer model to start from. NEXUS-1, our example, is a teaching system for monitoring. It is not a reactor protection system.</p>`
+<p>DDD doesn\u2019t replace hazard analysis, safety standards such as DO-178C for aircraft, or formal verification. It can give them a clearer model to start from. NEXUS-1, our example, is a teaching system for monitoring. It is not a reactor protection system.</p>
+<p>Every lesson has a box about this subject, with its limit. All of them together are on the page <a href="#/critical">DDD in critical systems</a>.</p>`
       },
       {
         title: 'What we build on',
@@ -131,13 +144,13 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
       }
     ],
     strategic: [{
-      title: 'What this level is about',
-      html: `<p>Strategic design comes before classes. It asks where a word changes its meaning, which part of the business deserves the best work, and who owns each fact. You met the idea in <a href="#/why/two-truths">One incident, two truths</a>.</p>
+      title: 'What this part is about',
+      html: `<p>Strategic design comes before classes. It asks where a word changes its meaning, which part of the business deserves the best work, and who owns each fact. You met the idea in <a href="#/why/two-truths">DDD in one example</a>.</p>
 <p><b>Don\u2019t confuse it with architecture.</b> Architecture decides how programs run and communicate. Strategic design decides what each part <em>means</em>. One can change without the other. More pairs like this are in <a href="#/distinctions">Fine distinctions</a>.</p>
 <p><b>Don\u2019t confuse it with the layout of a database either.</b> If you know SQL Server, a bounded context may look like a schema. They are related, but not one to one. <a href="#/strategic/schema-or-context">Schema or bounded context?</a> explains it from the point of view of a database developer.</p>`
     }],
     tactical: [{
-      title: 'What this level is about',
+      title: 'What this part is about',
       html: `<p>Tactical design builds the model <b>inside</b> one border. Most of its tools answer a single question:</p>
 <div class="table-scroll"><table class="notation vs-table">
 <thead><tr><th>Building block</th><th>The question it answers</th><th>In NEXUS-1</th></tr></thead>
@@ -145,15 +158,44 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
 <tr><th>Value object</th><td data-label="The question it answers">What does this value mean, and which values are possible?</td><td data-label="In NEXUS-1"><code>SignalTag</code>, <code>ConfidenceScore</code></td></tr>
 <tr><th>Entity</th><td data-label="The question it answers">What stays the same thing while its data changes?</td><td data-label="In NEXUS-1"><code>Hypothesis</code></td></tr>
 <tr><th>Aggregate</th><td data-label="The question it answers">What must be right together, in every save?</td><td data-label="In NEXUS-1"><code>RootCauseCase</code> with its evidence</td></tr>
+<tr><th>Repository</th><td data-label="The question it answers">Where do I get a whole aggregate, and where do I give it back?</td><td data-label="In NEXUS-1"><code>ICaseRepository</code></td></tr>
+<tr><th>Module</th><td data-label="The question it answers">Which ideas belong to one chapter?</td><td data-label="In NEXUS-1"><code>Nexus.Diagnostics</code></td></tr>
 <tr><th>Domain event</th><td data-label="The question it answers">What happened that others may want to know?</td><td data-label="In NEXUS-1"><code>CaseClosed</code></td></tr>
 <tr><th>Domain service</th><td data-label="The question it answers">Where does a rule go that belongs to no single object?</td><td data-label="In NEXUS-1">Ranking the causes with the causal graph</td></tr>
 </tbody></table></div>`
     }, {
       title: 'Where to begin',
-      html: `<p>Read <a href="#/tactical/value-objects">Value objects</a> first, then <a href="#/tactical/entities">Entities</a> and <a href="#/tactical/root-cause-case">The aggregate</a>. Value objects are the cheapest step in the whole of DDD: you can introduce one today, in any codebase, and nobody has to agree with a new architecture.</p>`
+      html: `<p>Read <a href="#/tactical/value-objects">Value objects</a> first, then <a href="#/tactical/entities">Entities</a> and <a href="#/tactical/root-cause-case">Aggregates</a>. Value objects are the cheapest step in the whole of DDD: you can introduce one today, in any codebase, and nobody has to agree with a new architecture.</p>`
     }],
-    application: [{ title: 'What this level is about', html: '<p>A model does nothing on its own. Something has to load it, ask it and save it. This level builds that part, and shows how to keep the business rules from leaking into it.</p>' }, { title: 'Who decides what?', html: '<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Part</th><th>Decides</th><th>Never decides</th></tr></thead><tbody><tr><th>Page, import</th><td data-label="Decides">how something is shown or read</td><td data-label="Never decides">whether it is allowed</td></tr><tr><th>Application service</th><td data-label="Decides">the order of the steps, and the transaction</td><td data-label="Never decides">rules of the business</td></tr><tr><th>Model</th><td data-label="Decides">what is right and what is refused</td><td data-label="Never decides">where it is stored</td></tr><tr><th>Storage</th><td data-label="Decides">tables, keys, conversions</td><td data-label="Never decides">what the values mean</td></tr></tbody></table></div><p>If a decision is in the wrong row, it will sooner or later exist twice. Continue with <a href="#/technical/solution-structure">Projects and dependencies</a>.</p>' }],
-    contexts: [{ title: 'What this level is about', html: '<p>Once every meaning has its own model, the models have to talk to each other. This level is about contracts and translation, and about messages that arrive late, twice or never.</p>' }, { title: 'What can go wrong, and what helps', html: '<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Problem</th><th>Helps</th></tr></thead><tbody><tr><th>Foreign words move into the model</th><td data-label="Helps"><a href="#/strategic/anti-corruption-layer">anti-corruption layer</a></td></tr><tr><th>A message gets lost</th><td data-label="Helps"><a href="#/technical/outbox">outbox</a></td></tr><tr><th>A message arrives twice</th><td data-label="Helps"><a href="#/technical/inbox">inbox</a></td></tr><tr><th>Two parts disagree for a moment</th><td data-label="Helps">an agreed <a href="#/technical/eventual-consistency">limit for the delay</a></td></tr><tr><th>Nothing happens, and nobody notices</th><td data-label="Helps"><a href="#/technical/process-manager">process manager</a> with a clock</td></tr><tr><th>The message changes</th><td data-label="Helps"><a href="#/technical/contract-versions">versions of the contract</a></td></tr></tbody></table></div><p>You need none of these inside a single context. That is a good reason not to draw more borders than necessary.</p>' }],
-    evolving: [{ title: 'What this level is about', html: '<p>Very few people start with an empty folder. This level brings a model into a system that already runs, and asks calmly when a system should be split at all.</p>' }, { title: 'A sensible order', html: '<ol><li>Hold on to what the old code does, with tests.</li><li>Find the core that hurts and changes often, and model it behind a border.</li><li>Divide the program into modules. No network yet.</li><li>Separate a module only when you can name what you will be able to do afterwards.</li></ol><p>You may stop after each step. Many good systems stop after the third one.</p><p>If your question is \u201COne program or microservices?\u201D, read <a href="#/technical/modular-monolith">The modular monolith</a>, <a href="#/technical/context-to-service">When a context becomes a service</a> and <a href="#/technical/stay-or-split">Stay or split?</a> in this order.</p>' }]
+    technical: [{
+      title: 'What this part is about',
+      html: `<p>A model does nothing on its own. Something has to load it, ask it and save it. Models in different contexts have to talk to each other. And all of it has to run and change for years. This part builds the software <b>around</b> the model, so that the rules stay inside.</p>
+<p><b>A word about the name.</b> Strategic and tactical design are the usual two halves of DDD. \u201CTechnical design\u201D is the name of this school for everything that connects the model with the rest of the program. You won\u2019t find it as a third half in other books.</p>`
+    }, {
+      title: 'What is DDD here, and what comes from elsewhere',
+      html: `<p>Sagas, outbox or CQRS are often mentioned together with DDD, so people think that they are parts of it. They aren\u2019t. They are good neighbors: they solve problems that appear when you take aggregates and bounded contexts seriously. In this school they carry the mark <span class="pill companion">Companion</span>.</p>
+<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Pattern</th><th>Where it comes from</th><th>Why it is here</th></tr></thead><tbody>
+<tr><th><a href="#/technical/read-models">CQRS</a></th><td data-label="Where it comes from">Greg Young, building on Bertrand Meyer\u2019s separation of commands and queries. Not in Evans\u2019s book.</td><td data-label="Why it is here">Screens need other data than rules do.</td></tr>
+<tr><th><a href="#/technical/event-sourcing">Event sourcing</a></th><td data-label="Where it comes from"><a href="https://martinfowler.com/eaaDev/EventSourcing.html" target="_blank" rel="noopener">Martin Fowler</a> described it in 2005. The idea is much older: bookkeeping works like this.</td><td data-label="Why it is here">A history that can be explained.</td></tr>
+<tr><th><a href="#/technical/process-manager">Saga</a></th><td data-label="Where it comes from">Research on databases: H. Garcia-Molina and K. Salem, 1987</td><td data-label="Why it is here">Long processes across several aggregates or contexts</td></tr>
+<tr><th><a href="#/technical/process-manager">Process manager</a>, <a href="#/technical/inbox">idempotent receiver</a></th><td data-label="Where it comes from">G. Hohpe and B. Woolf, <em>Enterprise Integration Patterns</em> (2003)</td><td data-label="Why it is here">The basis of the inbox: a message may arrive twice.</td></tr>
+<tr><th><a href="#/technical/outbox">Outbox</a> and <a href="#/technical/inbox">inbox</a></th><td data-label="Where it comes from">The practice of messaging systems</td><td data-label="Why it is here">So that domain events really arrive in other contexts</td></tr>
+<tr><th><a href="#/technical/concurrency">Optimistic concurrency</a></th><td data-label="Where it comes from">Databases and enterprise applications</td><td data-label="Why it is here">It protects an aggregate when two people save.</td></tr>
+<tr><th><a href="#/technical/solution-structure">Ports and adapters</a></th><td data-label="Where it comes from">Alistair Cockburn, 2005. Evans himself describes a layered architecture.</td><td data-label="Why it is here">It keeps the model free of technology.</td></tr>
+<tr><th><a href="#/technical/context-to-service">Microservices</a></th><td data-label="Where it comes from">Made popular by J. Lewis and M. Fowler in 2014</td><td data-label="Why it is here">Bounded contexts are often used to find their borders.</td></tr>
+<tr><th><a href="#/strategic/event-storming">Event storming</a></th><td data-label="Where it comes from">Alberto Brandolini, from the DDD community</td><td data-label="Why it is here">A workshop that finds events, borders and questions.</td></tr>
+</tbody></table></div>
+<p><b>From DDD itself</b> come the layered architecture that isolates the model, the application service as a thin layer, and domain events. Repositories are DDD too: their interface belongs to <a href="#/tactical/repositories">tactical design</a>, and their code with EF Core is shown here.</p>
+<p>You can do very good DDD without a single companion.</p>`
+    }, {
+      title: 'Who decides what?',
+      html: `<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Part</th><th>Decides</th><th>Never decides</th></tr></thead><tbody><tr><th>Page, import</th><td data-label="Decides">how something is shown or read</td><td data-label="Never decides">whether it is allowed</td></tr><tr><th>Application service</th><td data-label="Decides">the order of the steps, and the transaction</td><td data-label="Never decides">rules of the business</td></tr><tr><th>Model</th><td data-label="Decides">what is right and what is refused</td><td data-label="Never decides">where it is stored</td></tr><tr><th>Storage</th><td data-label="Decides">tables, keys, conversions</td><td data-label="Never decides">what the values mean</td></tr></tbody></table></div><p>If a decision is in the wrong row, it will sooner or later exist twice. Continue with <a href="#/technical/solution-structure">Layers, ports and adapters</a>.</p>`
+    }, {
+      title: 'What can go wrong between contexts, and what helps',
+      html: `<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Problem</th><th>Helps</th></tr></thead><tbody><tr><th>Foreign words move into the model</th><td data-label="Helps"><a href="#/strategic/anti-corruption-layer">anti-corruption layer</a></td></tr><tr><th>A message gets lost</th><td data-label="Helps"><a href="#/technical/outbox">outbox</a></td></tr><tr><th>A message arrives twice</th><td data-label="Helps"><a href="#/technical/inbox">inbox</a></td></tr><tr><th>Two parts disagree for a moment</th><td data-label="Helps">an agreed <a href="#/technical/eventual-consistency">limit for the delay</a></td></tr><tr><th>Nothing happens, and nobody notices</th><td data-label="Helps"><a href="#/technical/process-manager">process manager</a> with a clock</td></tr><tr><th>The message changes</th><td data-label="Helps"><a href="#/technical/contract-versions">versions of the contract</a></td></tr></tbody></table></div><p>You need none of these inside a single context. That is a good reason not to draw more borders than necessary.</p>`
+    }, {
+      title: 'A sensible order for an existing system',
+      html: `<p>Very few people start with an empty folder.</p><ol><li>Hold on to what the old code does, with tests.</li><li>Find the core that hurts and changes often, and model it behind a border.</li><li>Divide the program into modules. No network yet.</li><li>Separate a module only when you can name what you will be able to do afterwards.</li></ol><p>You may stop after each step. Many good systems stop after the third one.</p><p>If your question is \u201COne program or microservices?\u201D, read <a href="#/technical/modular-monolith">Modular monolith</a>, <a href="#/technical/context-to-service">Microservices</a> and <a href="#/technical/stay-or-split">Monolith or microservices?</a> in this order.</p>`
+    }]
   };
 })();

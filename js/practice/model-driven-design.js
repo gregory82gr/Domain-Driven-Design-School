@@ -34,9 +34,9 @@ public static class [[SafeMode]]
     private static readonly TimeSpan LongestSilence = TimeSpan.[[FromHours]](24);
 
     public static bool IsNeeded(decimal chargePercent, TimeSpan sinceLastContact) =>
-        chargePercent < [[LowestCharge]] [[||]] sinceLastContact > LongestSilence;
+        chargePercent < [[LowestCharge]] || sinceLastContact > LongestSilence;
 }`,
-    hints: ['the word of the engineers.', 'the unit is in the name of the method.', 'not the bare number: the limit has a name.', 'one of the two is enough.'],
+    hints: ['the word of the engineers.', 'the unit is in the name of the method.', 'not the bare number: the limit has a name.'],
     after: 'Now there is one place to discuss. The limits here are invented. The next question to the engineers: how does the satellite get out of safe mode again?'
   }
 ];

@@ -8,6 +8,9 @@ window.DDD = window.DDD || {};
 
   /* Abbreviations and everyday words that don't appear in a page's title. */
   const ALIASES = {
+    'three-designs': 'difference strategic tactical technical compare versus overview halves',
+    'not-a-luxury': 'worth it benefits cost time manager convince importance why bother', 'model-driven-design': 'mdd refactoring breakthrough analysis model', distillation: 'highlighted segregated abstract core vision',
+    'large-scale-structure': 'layers metaphor framework knowledge level', modules: 'namespace package folder cohesion coupling', 'supple-design': 'clean code pure function side effects naming',
     'two-truths': 'bounded context incident contradiction two meanings strategic design', 'value-objects': 'primitive obsession record struct immutable equality',
     'root-cause-case': 'aggregate root invariant consistency boundary encapsulation rich model anemic', 'lab-nexus': 'project exercise download code', 'lab-bank': 'project fintech banking finance money', 'bank-1': 'money rounding cents currency iban decimal double', 'bank-2': 'overdraft hold reservation card funds', 'bank-3': 'double entry bookkeeping accounting journal debit credit', 'bank-4': 'timeout sepa iso 20022 transfer unknown', 'bank-5': 'idempotency idempotent duplicate crash double spending', 'bank-6': 'microservices monolith split services adr',
     'ef-core': 'database persistence orm dbcontext mapping owned conversion sqlite repository', concurrency: 'rowversion optimistic lock lost update etag', 'solution-structure': 'clean architecture hexagonal onion layers ports adapters dependency inversion', 'application-services': 'use case command handler mediatr transaction controller', 'read-models': 'cqrs query projection list dto', testing: 'unit test mock fake xunit property based given when then', 'nexus-5': 'ef core sqlite database', 'nexus-6': 'modular monolith architecture test shared kernel compliance', outbox: 'reliable messaging dual write relay at least once transactional', inbox: 'idempotent idempotency duplicate deduplication exactly once', 'context-relationships': 'partnership customer supplier conformist open host published language', 'anti-corruption-layer': 'acl adapter facade translate legacy units', 'integration-events': 'message broker rabbitmq kafka contract published language', 'eventual-consistency': 'delay stale reconciliation compensation', 'process-manager': 'saga workflow orchestration choreography deadline timer', 'contract-versions': 'versioning schema upcaster backward forward compatible', legacy: 'brownfield old system strangler fig refactoring rewrite migration bubble shadow', 'modular-monolith': 'microservices module internal big ball of mud distributed', 'context-to-service': 'microservice split deployment availability size', 'event-sourcing': 'event store stream replay snapshot projection marten history', 'nexus-7': 'outbox inbox', 'nexus-8': 'process manager saga deadline', 'event-storming': 'workshop sticky notes brandolini hot spot policy',
@@ -68,6 +71,7 @@ window.DDD = window.DDD || {};
     add({ type: 'guide', title: 'Fine distinctions', desc: 'Pairs of concepts that are easy to confuse, with the question that tells them apart.', where: 'Menu', alias: 'difference compare versus confuse', href: '#/distinctions' });
     for (const s of DDD.sections) if (s.id === 'tactical') add({ type: 'guide', title: s.title + ' mixed test', desc: 'Ten random questions from all the quizzes of the section.', alias: 'exam quiz exercise random questions', where: s.title, color: s.color, href: `#/${s.id}/test` });
     for (const x of DDD.help || []) add({ type: 'guide', title: x.title, alias: x.id === 'transfer' ? 'export import sync backup phone' : '', desc: strip(x.html).slice(0, 400), where: 'Help', href: '#/help/' + x.id });
+    add({ type: 'guide', title: 'DDD in critical systems', desc: 'What each concept offers in nuclear plants, aircraft, satellites and banks, and where its limit is.', where: 'Menu', alias: 'safety nuclear aerospace satellite banking finance space aviation', href: '#/critical' });
     add({ type: 'guide', title: 'All DDD concepts', desc: 'The standard terms of strategic, tactical and technical design, with the lesson for each one.', where: 'Menu', alias: 'terminology patterns map chapters', href: '#/concepts' });
     add({ type: 'guide', title: 'Index', desc: 'Every page, by section or from A to Z.', where: 'Menu', alias: 'contents list all pages', href: '#/index' });
     add({ type: 'guide', title: 'About', desc: 'Who made the app, its sources and its license.', where: 'Menu', alias: 'author creator books license version', href: '#/about' });
@@ -121,7 +125,7 @@ window.DDD = window.DDD || {};
       let s = 0;
       for (const w of words) { const x = score(e, w); if (!x) return null; s += x; }
       s /= words.length;
-      if (e.t === n || e.t === phrase) s += 40;
+      if (e.t === n || e.t === phrase || e.t === n + 's') s += 40;
       else if (e.t.startsWith(phrase + ' ')) s += 5;
       else if (words.length > 1 && e.t.includes(phrase)) s += 8;
       else if (words.length > 1 && e.a.includes(phrase)) s += 6;

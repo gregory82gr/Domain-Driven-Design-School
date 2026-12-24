@@ -12,8 +12,10 @@ DDD.sections = [
     blurb: 'What Domain-Driven Design is for, how it differs from object-oriented design, and when you are better off without it.',
     groups: [
       { name: 'Foundations', patterns: [
+        ['not-a-luxury', 'Why DDD is not a luxury', 'What a project can\u2019t skip, what it may leave out, and what is really known about it.', '\u201CWhen we have time\u201D', { 'Domain-Driven Design': 'ddd' }],
         ['two-truths', 'DDD in one example', 'Why two correct programs can contradict each other, and what a bounded context is.', 'One incident, two truths', { 'Domain': 'domain' }],
         ['scattered-rules', 'Domain model', 'How business rules end up in screens, jobs and queries, and what a domain model is.', 'Rules with no home', { 'Rich model': 'rich-model', 'Business rule': 'business-rule', 'Transaction script': 'transaction-script' }],
+        ['three-designs', 'Strategic, tactical and technical design', 'How the three kinds of design differ, who answers which question, and what happens when one is missing.', 'Three questions about one wish', { 'Strategic design': 'strategic-design', 'Tactical design': 'tactical-design', 'Technical design': 'technical-design' }],
         ['model-driven-design', 'Model-driven design', 'Why the model you talk about and the code that runs should be one thing.', 'The diagram that lied', { 'Hands-on modelers': 'hands-on-modelers', 'Refactoring toward deeper insight': 'deeper-insight', 'Continuous integration': 'continuous-integration' }],
         ['when-ddd', 'When to use DDD', 'How to recognize software that is better served by something simpler.', 'When not to use DDD', { 'Essential complexity': 'essential-complexity', 'CRUD': 'crud' }]
       ] }
