@@ -200,7 +200,7 @@
     const r = parse();
     // An old link gets its new address, so that bookmarks and copied links are right from now on.
     const [, first, rest] = location.hash.match(/^#\/([^/]+)(.*)$/) || [];
-    if (r.section && first !== r.section) history.replaceState(null, '', `#/${r.section}${rest}`);
+    if (r.section && first !== r.section && first !== 'history') history.replaceState(null, '', `#/${r.section}${rest}`);
     const key = [r.view, r.section, r.pattern].join('/');
     const mine = ++visit;
     failed = false;

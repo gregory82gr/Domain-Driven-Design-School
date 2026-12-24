@@ -69,12 +69,16 @@ async function crawl(page) {
   await labs.locator('.side-group > summary').first().click();
   if (!await link.isVisible()) problems.push('A project does not open in the menu');
   // Links that were shared before the parts got their new names still open the lesson.
-  for (const [old, now] of [['#/evolving/legacy', '#/technical/legacy'], ['#/contexts/outbox/practice', '#/technical/outbox/practice'], ['#/application/ef-core', '#/technical/ef-core'], ['#/contexts/context-map', '#/strategic/context-map'], ['#/evolving', '#/technical'], ['#/history', '#/why']]) {
+  for (const [old, now] of [['#/evolving/legacy', '#/technical/legacy'], ['#/contexts/outbox/practice', '#/technical/outbox/practice'], ['#/application/ef-core', '#/technical/ef-core'], ['#/contexts/context-map', '#/strategic/context-map'], ['#/evolving', '#/technical']]) {
     await p.goto(BASE + old);
     await p.reload();
     await p.waitForSelector('main h1');
     if (!p.url().endsWith(now)) problems.push(`${old} opens ${p.url()}, expected ${now}`);
   }
+  await p.goto(BASE + '#/history');
+  await p.reload();
+  await p.waitForSelector('#th-where-the-ideas-come-from');
+  await p.waitForFunction(() => document.querySelector('#th-where-the-ideas-come-from').getBoundingClientRect().top < 300, null, { timeout: 4000 }).catch(() => problems.push('#/history does not show the history'));
   await p.close();
 }
 
