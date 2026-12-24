@@ -2,6 +2,7 @@ using Nexus.Diagnostics;
 using Xunit;
 
 // What the system does today, including the parts that look wrong. These tests are a safety net, not a wish list.
+[Collection("NexusConsole")]     // the console is static: classes that use it must not run at the same time
 public class CharacterizationTests
 {
     private static readonly DateTimeOffset T = new(2026, 4, 18, 17, 7, 58, TimeSpan.Zero);
