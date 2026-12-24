@@ -5,7 +5,7 @@ DDD.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
 <p><b>DDD School</b> teaches Domain-Driven Design in C# with one example that grows: NEXUS-1, a demonstrator of a power plant console. It is free, works offline and keeps your progress only on this device.</p>
 <p>You should be able to read C#: classes, interfaces, lists. You don\u2019t need to know DDD or power plants.</p>
-<h3>A path through the first edition (6 to 9 hours)</h3>
+<h3>A good first path (6 to 9 hours)</h3>
 <ol class="path">
   <li><a href="#/why"><b>Overview</b></a>: how DDD differs from object-oriented design, what each one is for, and what is known about DDD in critical systems.</li>
   <li><a href="#/why/two-truths"><b>One incident, two truths</b></a>: why two correct programs can contradict each other.</li>
@@ -14,6 +14,7 @@ DDD.help = [
   <li><a href="#/tactical/root-cause-case"><b>The aggregate</b></a>, then <a href="#/labs/nexus-3"><b>sprint 3</b></a>.</li>
   <li><a href="#/distinctions"><b>Fine distinctions</b></a>: whenever two words look the same to you.</li>
 </ol>
+<p>After that, follow the levels from top to bottom. Each lesson links to the next one.</p>
 <h3>Studying one lesson (about 20 minutes, plus practice)</h3>
 <ol>
   <li>Read <b>Learn</b>, and play with every tool. Guess first, then press.</li>

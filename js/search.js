@@ -10,7 +10,9 @@ window.DDD = window.DDD || {};
   const ALIASES = {
     'two-truths': 'bounded context incident contradiction two meanings strategic design', 'value-objects': 'primitive obsession record struct immutable equality',
     'root-cause-case': 'aggregate root invariant consistency boundary encapsulation rich model anemic', 'lab-nexus': 'project exercise download code',
-    'ef-core': 'database persistence orm dbcontext', concurrency: 'rowversion optimistic lock', outbox: 'reliable messaging', 'event-storming': 'workshop sticky notes'
+    'ef-core': 'database persistence orm dbcontext', concurrency: 'rowversion optimistic lock', outbox: 'reliable messaging', 'event-storming': 'workshop sticky notes brandolini hot spot policy',
+    'scattered-rules': 'transaction script duplicate business logic service layer anemic', 'when-ddd': 'crud overkill cost complexity ddd-lite', 'ubiquitous-language': 'glossary naming words synonym homonym interview',
+    subdomains: 'core domain supporting generic priorities buy build', 'bounded-contexts': 'border boundary unit namespace project', 'context-map': 'upstream downstream conformist shared kernel customer supplier', 'context-ownership': 'source of truth copy owner data'
   };
   const STOP = new Set('a an and are do does for how i in is it of on or the to what when which why with'.split(' '));
   const TYPES = [['page', 'Lessons'], ['idea', 'Ideas inside lessons'], ['term', 'Glossary'], ['lab', 'Labs'], ['guide', 'Overviews and help']];

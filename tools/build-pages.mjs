@@ -1,6 +1,6 @@
 // Writes js/pages.js: what the app must know about every page before the page itself is loaded
 // (name, tagline, category, number of quiz questions) and the file that holds it.
-// Run from the repository root after adding or renaming a page: node tools/build-pages.mjs
+// Also updates the list of scripts in sw.js. Run from the repository root after adding or renaming a page: node tools/build-pages.mjs
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
@@ -46,5 +46,9 @@ ${stubs.map(s => '  ' + s).join(',\n')}
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync('js/pages.js', buildPages());
-  console.log('js/pages.js written');
+  // sw.js saves every script for offline use, so its list follows the files.
+  const scripts = dir => readdirSync(dir, { withFileTypes: true }).flatMap(f => f.isDirectory() ? scripts(`${dir}/${f.name}`) : [`${dir}/${f.name}`]);
+  const list = scripts('js').sort().map(f => `  './${f}',\n`).join('');
+  writeFileSync('sw.js', readFileSync('sw.js', 'utf8').replace(/(?:  '\.\/js\/[^']+',\n)+/, () => list));
+  console.log('js/pages.js and the list in sw.js written');
 }

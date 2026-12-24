@@ -727,7 +727,7 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 
 .mq-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .mq-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-top: 4px solid #0284c7; border-radius: 10px; background: var(--bg); }
-.mq-card.c-violet { border-top-color: #7c3aed; } .mq-card.c-green { border-top-color: #16a34a; } .mq-card.c-rose { border-top-color: #e11d48; }
+.mq-card.c-violet { border-top-color: #7c3aed; } .mq-card.c-green { border-top-color: #16a34a; } .mq-card.c-rose { border-top-color: #e11d48; } .mq-card.c-amber { border-top-color: #f59e0b; }
 .mq-card.off { opacity: .6; border-top-style: dashed; }
 .mq-card code { overflow-wrap: anywhere; }
 
@@ -954,8 +954,15 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
   .vs-table, .vs-table tbody, .vs-table tr, .vs-table td, .vs-table tbody th { display: block; width: 100%; }
   .vs-table thead { display: none; }
   .vs-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .vs-table td, .vs-table tbody th { border: 0; padding: 3px 0; }
+  .notation.vs-table td, .notation.vs-table tbody th { border: 0; padding: 3px 0; background: none; }
   .vs-table tbody th { font-size: 1.02rem; }
   .vs-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: var(--accent); }
 }
 .tab-panel > .panel + .panel, .tab-panel > .panel + .btn-row, .main > div > .panel + .panel { margin-top: 14px; }
+
+/* An interview with words that can be tapped */
+.talk { margin: 0; line-height: 2.1; font-size: 1.05rem; }
+.word-btn { font: inherit; color: inherit; background: var(--surface-2, transparent); border: 1px dashed currentColor; border-radius: 6px; padding: 0 .35em; cursor: pointer; }
+.word-btn.yes { border-style: solid; font-weight: 700; }
+.word-btn.no { text-decoration: line-through; opacity: .75; }
+.wrap-btn { white-space: normal; text-align: left; }

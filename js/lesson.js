@@ -57,6 +57,20 @@ window.DDD = window.DDD || {};
     return widget(view, out, h('div', { class: 'btn-row' }, btn('Start over', reset)));
   };
 
+  /* Choose a case and see its cards: cases are { key: [label, [[cls, title, detail, text]...], what it says] }. */
+  W.cases = ({ label, start, cases }) => {
+    const pick = choice(label, Object.entries(cases).map(([k, [text]]) => [k, text]), k => show(k));
+    const view = h('div', { class: 'mq-cards' }), out = says();
+    function show(k) {
+      pick.mark(k);
+      view.replaceChildren(...cases[k][1].map(([cls, title, sub, text]) => card(cls, title, sub, text ? h('span', null, text) : null)));
+      out.textContent = cases[k][2];
+    }
+    show(Object.keys(cases)[0]);
+    if (start) out.textContent = start + ' ' + out.textContent;
+    return widget(pick.el, view, out);
+  };
+
   DDD.renderLesson = function (root, p, ctx) {
     const L = p.lesson;
     const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
