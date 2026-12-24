@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Nexus.Diagnostics/Nexus.Diagnostics.csproj" />
+  <Project Path="Nexus.Spec/Nexus.Spec.csproj" />
+  <Project Path="Nexus.Storage/Nexus.Storage.csproj" />
+  <Project Path="Nexus.Tests/Nexus.Tests.csproj" />
+</Solution>

@@ -71,7 +71,7 @@ DDD.distinctions = [
       ['An old program in which alarms, causes and reports share one model', 'isB', 'It is one (too large) context that covers several subdomains.']]
   },
   {
-    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths', 'bounded-contexts'],
+    id: 'context-service', cat: 'boundary', a: 'Bounded context', b: 'Microservice', pages: ['two-truths', 'bounded-contexts', 'nexus-6'],
     ask: 'Is it a border of meaning, or a unit that you deploy?',
     isA: 'A border of meaning and ownership. It can be a project inside one program.',
     isB: 'A program that is deployed and runs on its own, and talks to others over a network.',
@@ -147,6 +147,17 @@ DDD.distinctions = [
       ['\u201CFV-104, as of 14:20\u201D in the report of Compliance', 'isB', 'The time says that it is a photo.'],
       ['\u201CThis must be reported within 30 days\u201D, decided by Compliance', 'isA', 'It is a conclusion of its own rules, so Compliance owns it.']]
   },
+  {
+    id: 'port-adapter', cat: 'boundary', a: 'Port', b: 'Adapter', pages: ['solution-structure'],
+    ask: 'Does it say what is needed, or how it is done?',
+    isA: 'An interface in the words of the model.',
+    isB: 'A class that fulfills it with a certain technology.',
+    cost: 'If the interface lies next to the database, the model has to refer to the database after all.',
+    cases: [
+      ['<code>ICaseRepository</code>', 'isA', '\u201CI need a place for cases.\u201D'],
+      ['<code>CasesInDatabase</code>', 'isB', '\u201CI do it with EF Core.\u201D'],
+      ['<code>CasesInMemory</code>', 'isB', 'A second adapter for the same port, for tests.']]
+  },
   /* ---------- building blocks ---------- */
   {
     id: 'entity-value', cat: 'model', a: 'Entity', b: 'Value object', pages: ['value-objects', 'entities'],
@@ -204,7 +215,7 @@ DDD.distinctions = [
       ['A case and the engineer who signed the verdict', 'isB', 'The case keeps who signed. The engineer has a life of their own.']]
   },
   {
-    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['root-cause-case', 'entities'],
+    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['root-cause-case', 'entities', 'ef-core'],
     ask: 'Does it come from the rules of the business, or from the way the data is stored?',
     isA: 'Something with an identity in the domain, and with behavior.',
     isB: 'A class that EF Core maps to a table and tracks. It needs a key, not a meaning.',
@@ -215,7 +226,7 @@ DDD.distinctions = [
       ['\u201CIt has a primary key, so it is an entity.\u201D', 'isB', 'That is how a database sees it. A value object may also be stored in a table with a key.']]
   },
   {
-    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['root-cause-case', 'domain-services'],
+    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['root-cause-case', 'domain-services', 'application-services'],
     ask: 'Does it <em>decide</em> something about the business, or does it only arrange the work?',
     isA: 'A rule or calculation of the domain that belongs to no single object.',
     isB: 'Runs a use case: loads, asks the model, saves, writes the log. It decides nothing about the business.',
@@ -237,7 +248,7 @@ DDD.distinctions = [
       ['Private setters everywhere, but a public method <code>SetStatus(string)</code>', 'isB', 'It only looks closed. The caller still decides everything.']]
   },
   {
-    id: 'create-load', cat: 'model', a: 'Creating', b: 'Loading', pages: ['factories'],
+    id: 'create-load', cat: 'model', a: 'Creating', b: 'Loading', pages: ['factories', 'ef-core'],
     ask: 'Does something new exist in the domain, or do we only remember it?',
     isA: 'A new thing is born. All rules of today apply, and it is announced.',
     isB: 'A known thing returns from storage. Nothing has happened.',
@@ -258,9 +269,41 @@ DDD.distinctions = [
       ['<code>IReport CreateReport(authority)</code> chooses one of four classes', 'isB', 'The caller only knows the interface.'],
       ['<code>ConfidenceScore.FromPercent(66)</code>', 'isA', 'The name says how the number is meant.']]
   },
+  {
+    id: 'repository-dao', cat: 'model', a: 'Repository', b: 'Table access', pages: ['ef-core'],
+    ask: 'Does a whole aggregate come out, or rows?',
+    isA: 'A collection of whole aggregates: find one, add one.',
+    isB: 'Methods for reading and writing a table (often called DAO).',
+    cost: 'Somebody loads and changes a hypothesis without its case, and the rules of the case are never asked.',
+    cases: [
+      ['<code>ICaseRepository.Find(id)</code>', 'isA', 'The case comes with everything inside its border.'],
+      ['<code>HypothesisTable.UpdateScore(id, score)</code>', 'isB', 'A part changes, and the root doesn\u2019t know.'],
+      ['A search with 12 optional filters for a list', 'isB', 'Useful, but it is a query. It has no place in the repository.']]
+  },
+  {
+    id: 'read-write-model', cat: 'model', a: 'Model for changing', b: 'Read model', pages: ['read-models'],
+    ask: 'Is something being decided, or only shown?',
+    isA: 'Guards rules, whole aggregates.',
+    isB: 'Has the shape of a screen, no rules.',
+    cost: 'If one class does both, the model fills up with colors and counters, and the lists are slow.',
+    cases: [
+      ['<code>RootCauseCase</code>', 'isA', 'It refuses what isn\u2019t allowed.'],
+      ['<code>CaseLine(Id, UnitId, EvidenceCount)</code>', 'isB', 'It has exactly what one line on the screen shows.'],
+      ['An auditor wants a table of all verdicts of last year', 'isB', 'Nothing changes.']]
+  },
+  {
+    id: 'cqs-cqrs', cat: 'model', a: 'CQS', b: 'CQRS', pages: ['read-models'],
+    ask: 'Is it about one method, or about the structure of the system?',
+    isA: 'A method either changes something or answers something.',
+    isB: 'Changing and reading take different ways through the system.',
+    cost: 'People hear CQRS, think of two databases, and miss the simple idea behind it.',
+    cases: [
+      ['<code>Status</code> answers and changes nothing', 'isA', 'A rule for each single method.'],
+      ['<code>CaseBoard</code> for lists, <code>DiagnosticsDesk</code> for commands', 'isB', 'Two ways, one database.']]
+  },
   /* ---------- rules ---------- */
   {
-    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case', 'specifications'],
+    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case', 'specifications', 'application-services'],
     ask: 'Can you check it by looking at the input alone, or do you need to know the state of the object?',
     isA: 'Asks: does this input make sense at all? It runs at the border, and wrong input is normal there.',
     isB: 'A rule that must be true for the object, always. If it is ever broken, the program has a bug.',
@@ -304,7 +347,7 @@ DDD.distinctions = [
       ['\u201CA text has at most 80 characters\u201D, because the column is that long', 'isB', 'Ask first. If an expert gave the limit, it would be a business rule.']]
   },
   {
-    id: 'now-later', cat: 'rules', a: 'Right at once', b: 'Right a moment later', pages: ['aggregate-size'],
+    id: 'now-later', cat: 'rules', a: 'Right at once', b: 'Right a moment later', pages: ['aggregate-size', 'read-models'],
     ask: 'What happens if it is broken for one minute?',
     isA: 'Immediate consistency: true in every saved state, inside one aggregate.',
     isB: 'Eventual consistency: between aggregates, after a delay that somebody has accepted.',
@@ -324,6 +367,37 @@ DDD.distinctions = [
       ['A case is neglected after 30 days without activity', 'isA', 'A neglected case is still a valid case.'],
       ['A verdict has a signature', 'isB', 'Without it, there is no verdict.'],
       ['Show all incidents that must be reported', 'isA', 'We are looking for some of them, and the others are fine.']]
+  },
+  {
+    id: 'access-domain-permission', cat: 'rules', a: 'Access right', b: 'Rule about who may', pages: ['application-services'],
+    ask: 'Would the rule also exist with paper and pen?',
+    isA: 'Protects the software: who may use this function?',
+    isB: 'Belongs to the business: who may make this decision?',
+    cost: 'The four-eyes principle hides in a login filter, and the import goes around it.',
+    cases: [
+      ['Only engineers see the page for cases', 'isA', 'It is about a page.'],
+      ['Nobody approves their own report', 'isB', 'Older than any computer.'],
+      ['After 15 minutes you are logged out', 'isA', 'It protects an open screen.']]
+  },
+  {
+    id: 'same-moment-think-time', cat: 'rules', a: 'Collision when saving', b: 'Outdated decision', pages: ['concurrency'],
+    ask: 'Milliseconds between two programs, or minutes in front of a screen?',
+    isA: 'Two requests load and save at the same moment. The database notices.',
+    isB: 'A person decides based on an old picture. Only the version on the screen shows it.',
+    cost: 'You add a concurrency token, feel safe, and still get verdicts that contradict the evidence.',
+    cases: [
+      ['Two servers save the same case within 5 ms', 'isA', 'The second one finds another version.'],
+      ['Petros signs after lunch what he read before lunch', 'isB', 'The program loads the new version and is happy.']]
+  },
+  {
+    id: 'fake-mock', cat: 'rules', a: 'Fake', b: 'Mock', pages: ['testing'],
+    ask: 'Does the test look at the result or at the calls?',
+    isA: 'A simple version that really works.',
+    isB: 'A stand-in that records how it was called.',
+    cost: 'Tests with many mocks repeat the code. Each change makes them red, although no promise was broken.',
+    cases: [
+      ['<code>CasesInMemory</code> with a dictionary', 'isA', 'You can put in a case and find it again.'],
+      ['<code>Verify(r => r.Save(), Times.Once())</code>', 'isB', 'It checks a call.']]
   },
   /* ---------- things that happen ---------- */
   {
@@ -427,7 +501,7 @@ DDD.distinctions = [
       ['\u201C0.66 is higher than 0.07, so look at the valve first.\u201D', 'isA', 'That is exactly what a ranking is good for.']]
   },
   {
-    id: 'recommendation-command', cat: 'nexus', a: 'Recommendation', b: 'Command', pages: [],
+    id: 'recommendation-command', cat: 'nexus', a: 'Recommendation', b: 'Command', pages: ['application-services'],
     ask: 'Does something happen if no person agrees?',
     isA: 'Advice. A person reads it and decides.',
     isB: 'A request to act that goes to the part that will act.',

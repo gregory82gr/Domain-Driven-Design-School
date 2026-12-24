@@ -18,11 +18,19 @@ DDD.pageFiles = {
   "domain-services": {"section":"tactical","src":"lessons/domain-services","practice":true},
   "factories": {"section":"tactical","src":"lessons/factories","practice":true},
   "specifications": {"section":"tactical","src":"lessons/specifications","practice":true},
+  "solution-structure": {"section":"application","src":"lessons/solution-structure","practice":true},
+  "application-services": {"section":"application","src":"lessons/application-services","practice":true},
+  "ef-core": {"section":"application","src":"lessons/ef-core","practice":true},
+  "concurrency": {"section":"application","src":"lessons/concurrency","practice":true},
+  "read-models": {"section":"application","src":"lessons/read-models","practice":true},
+  "testing": {"section":"application","src":"lessons/testing","practice":true},
   "lab-nexus": {"section":"labs","src":"labs/nexus"},
   "nexus-1": {"section":"labs","src":"labs/nexus"},
   "nexus-2": {"section":"labs","src":"labs/nexus"},
   "nexus-3": {"section":"labs","src":"labs/nexus"},
-  "nexus-4": {"section":"labs","src":"labs/nexus-4"}
+  "nexus-4": {"section":"labs","src":"labs/nexus-4"},
+  "nexus-5": {"section":"labs","src":"labs/nexus-5"},
+  "nexus-6": {"section":"labs","src":"labs/nexus-6"}
 };
 [
   {"id":"two-truths","section":"why","kind":"lesson","name":"One incident, two truths","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},
@@ -42,9 +50,17 @@ DDD.pageFiles = {
   {"id":"domain-services","section":"tactical","kind":"lesson","name":"Domain services","category":"Behavior","tagline":"Some rules belong to no single object. Give them a home of their own, and don’t let that home swallow everything else.","quizCount":5,"stub":true},
   {"id":"factories","section":"tactical","kind":"lesson","name":"Factories","category":"Creation","tagline":"An object that is half finished will be used half finished. Create things that are right from their first moment.","quizCount":5,"stub":true},
   {"id":"specifications","section":"tactical","kind":"lesson","name":"Specifications","category":"Behavior","tagline":"A condition with a name can be discussed, tested, combined and used in more than one place. But not every if deserves one.","quizCount":5,"stub":true},
+  {"id":"solution-structure","section":"application","kind":"lesson","name":"Projects and dependencies","category":"Structure","tagline":"Turn one arrow around, and your model becomes independent of the database, the web and every framework.","quizCount":5,"stub":true},
+  {"id":"application-services","section":"application","kind":"lesson","name":"Application services","category":"Use cases","tagline":"Load, ask, save, tell. The class that runs a use case should be almost boring, and that is a compliment.","quizCount":5,"stub":true},
+  {"id":"ef-core","section":"application","kind":"lesson","name":"EF Core without bending the model","category":"Storage","tagline":"Private setters, read-only lists, value objects: EF Core can store them all. The mapping adapts to the model, and not the other way round.","quizCount":5,"stub":true},
+  {"id":"concurrency","section":"application","kind":"lesson","name":"Two people, one case","category":"Storage","tagline":"Nobody made a mistake, and still the result is wrong. A small number notices it.","quizCount":5,"stub":true},
+  {"id":"read-models","section":"application","kind":"lesson","name":"Read models","category":"Reading","tagline":"Aggregates guard changes. A list on the screen changes nothing, so it doesn’t need them.","quizCount":5,"stub":true},
+  {"id":"testing","section":"application","kind":"lesson","name":"Tests that speak the language","category":"Tests","tagline":"A good test reads like a rule. When it is red, you know which promise was broken.","quizCount":5,"stub":true},
   {"id":"lab-nexus","section":"labs","kind":"labproject","name":"NEXUS-1: the project","category":"Project","tagline":"Turn a static class that anybody can change into a model that guards itself.","quizCount":0,"stub":true},
   {"id":"nexus-1","section":"labs","kind":"sprint","name":"Sprint 1: A net before the trapeze","category":"Project","tagline":"Make the code testable without changing what it does, not even its bugs.","quizCount":0,"stub":true},
   {"id":"nexus-2","section":"labs","kind":"sprint","name":"Sprint 2: Values that mean something","category":"Project","tagline":"Replace strings, decimals and pairs of dates with types that can’t be wrong.","quizCount":0,"stub":true},
   {"id":"nexus-3","section":"labs","kind":"sprint","name":"Sprint 3: A case that guards itself","category":"Project","tagline":"Move the rules of an investigation from the callers into the aggregate RootCauseCase.","quizCount":0,"stub":true},
-  {"id":"nexus-4","section":"labs","kind":"sprint","name":"Sprint 4: Alarm floods and domain events","category":"Project","tagline":"Give the model a voice. Floods and cases announce what happened, and others react without touching the model.","quizCount":0,"stub":true}
+  {"id":"nexus-4","section":"labs","kind":"sprint","name":"Sprint 4: Alarm floods and domain events","category":"Project","tagline":"Give the model a voice. Floods and cases announce what happened, and others react without touching the model.","quizCount":0,"stub":true},
+  {"id":"nexus-5","section":"labs","kind":"sprint","name":"Sprint 5: A database that doesn’t bend the model","category":"Project","tagline":"Store cases with EF Core, and let two engineers work on the same one without losing anything.","quizCount":0,"stub":true},
+  {"id":"nexus-6","section":"labs","kind":"sprint","name":"Sprint 6: Separate contexts","category":"Project","tagline":"Turn one project into three contexts with a small shared kernel, and let a test guard the borders.","quizCount":0,"stub":true}
 ].forEach(DDD.registerPattern);

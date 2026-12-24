@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Knows the model and the database. The model knows neither this project nor EF Core. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Diagnostics/Nexus.Diagnostics.csproj" />
+  </ItemGroup>
+</Project>

@@ -82,7 +82,7 @@ const at = process.argv.indexOf('--emit');
 if (at > 0) {
   const dir = process.argv[at + 1];
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'Practice.csproj'), '<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup>\n    <TargetFramework>net10.0</TargetFramework>\n    <OutputType>Library</OutputType>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>\n');
+  writeFileSync(join(dir, 'Practice.csproj'), '<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup>\n    <TargetFramework>net10.0</TargetFramework>\n    <OutputType>Library</OutputType>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />\n  </ItemGroup>\n</Project>\n');
   writeFileSync(join(dir, 'Practice.cs'), '' + code.join('\n'));
 }
 console.log(`Checked ${steps} practice steps, ${code.length} pieces of C#.`);

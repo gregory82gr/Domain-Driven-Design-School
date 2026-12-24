@@ -109,7 +109,7 @@
           'I can explain the difference between a command and an event with an example from this sprint.',
           'Nowhere does the code treat the first alarm as the cause.'
         ],
-        next: '<p>The model can speak, and forgets everything when the program ends. In sprint 5 it gets a database, and two engineers who save the same case.</p>'
+        next: '<p>The model can speak, and forgets everything when the program ends. In <a href="#/labs/nexus-5">sprint 5</a> it gets a database, and two engineers who save the same case.</p>'
       }
     }
   });
