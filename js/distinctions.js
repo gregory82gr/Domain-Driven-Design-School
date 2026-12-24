@@ -149,7 +149,7 @@ DDD.distinctions = [
   },
   /* ---------- building blocks ---------- */
   {
-    id: 'entity-value', cat: 'model', a: 'Entity', b: 'Value object', pages: ['value-objects'],
+    id: 'entity-value', cat: 'model', a: 'Entity', b: 'Value object', pages: ['value-objects', 'entities'],
     ask: 'If two of them have exactly the same data, do you still care which is which?',
     isA: 'You care. It has an identity that stays the same while its data changes.',
     isB: 'You don\u2019t. It is only its values, so two equal ones can replace each other.',
@@ -160,7 +160,7 @@ DDD.distinctions = [
       ['A hypothesis whose confidence went from 7% to 40%', 'isA', 'It changed, and it is still the same hypothesis.']]
   },
   {
-    id: 'value-record', cat: 'model', a: 'Value object', b: 'C# record', pages: ['value-objects'],
+    id: 'value-record', cat: 'model', a: 'Value object', b: 'C# record', pages: ['value-objects', 'entities'],
     ask: 'Is it an idea of the domain, or a feature of the language?',
     isA: 'An idea: a value with a meaning, a rule and no identity.',
     isB: 'A tool of C#: a type that gets equality by value for free. It knows nothing about your rules.',
@@ -182,7 +182,7 @@ DDD.distinctions = [
       ['A row of the nightly import with the text \u201C66,0\u201D', 'isB', 'It becomes a <code>ConfidenceScore</code> only after it has been read and checked.']]
   },
   {
-    id: 'aggregate-root', cat: 'model', a: 'Aggregate', b: 'Aggregate root', pages: ['root-cause-case'],
+    id: 'aggregate-root', cat: 'model', a: 'Aggregate', b: 'Aggregate root', pages: ['root-cause-case', 'aggregate-size'],
     ask: 'Do you mean the whole house, or its front door?',
     isA: 'The whole group: the case with its evidence, its hypotheses and its verdict.',
     isB: 'The one entity of the group that others may talk to: <code>RootCauseCase</code>.',
@@ -193,7 +193,7 @@ DDD.distinctions = [
       ['The class with the method <code>CloseWithVerdict</code>', 'isB', 'Commands go to the root, which checks the rules of the group.']]
   },
   {
-    id: 'aggregate-graph', cat: 'model', a: 'Aggregate', b: 'Connected objects', pages: ['root-cause-case'],
+    id: 'aggregate-graph', cat: 'model', a: 'Aggregate', b: 'Connected objects', pages: ['root-cause-case', 'aggregate-size'],
     ask: 'Must they be right <em>together</em> at the moment you save, or do they only know each other?',
     isA: 'A group with common rules that must hold in every save.',
     isB: 'Things that have a relationship. Almost everything in a domain is connected to almost everything else.',
@@ -204,7 +204,7 @@ DDD.distinctions = [
       ['A case and the engineer who signed the verdict', 'isB', 'The case keeps who signed. The engineer has a life of their own.']]
   },
   {
-    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['root-cause-case'],
+    id: 'ef-ddd-entity', cat: 'model', a: 'DDD entity', b: 'EF Core entity', pages: ['root-cause-case', 'entities'],
     ask: 'Does it come from the rules of the business, or from the way the data is stored?',
     isA: 'Something with an identity in the domain, and with behavior.',
     isB: 'A class that EF Core maps to a table and tracks. It needs a key, not a meaning.',
@@ -215,7 +215,7 @@ DDD.distinctions = [
       ['\u201CIt has a primary key, so it is an entity.\u201D', 'isB', 'That is how a database sees it. A value object may also be stored in a table with a key.']]
   },
   {
-    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['root-cause-case'],
+    id: 'domain-app-service', cat: 'model', a: 'Domain service', b: 'Application service', pages: ['root-cause-case', 'domain-services'],
     ask: 'Does it <em>decide</em> something about the business, or does it only arrange the work?',
     isA: 'A rule or calculation of the domain that belongs to no single object.',
     isB: 'Runs a use case: loads, asks the model, saves, writes the log. It decides nothing about the business.',
@@ -226,7 +226,7 @@ DDD.distinctions = [
       ['<code>if (evidence.Count == 0) return Error(...)</code> in a web controller', 'isA', 'This one is a rule of the domain in the wrong place. Here it doesn\u2019t even need a service: it belongs in the aggregate.']]
   },
   {
-    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['root-cause-case', 'scattered-rules'],
+    id: 'rich-anemic', cat: 'model', a: 'Rich model', b: 'Anemic model', pages: ['root-cause-case', 'scattered-rules', 'domain-services'],
     ask: 'Do you <em>ask</em> the object to do something, or do you <em>set</em> its data from outside?',
     isA: 'Objects with the data and the rules together. Methods have the names of business actions.',
     isB: 'Classes with only get and set. The rules live in services around them.',
@@ -236,9 +236,31 @@ DDD.distinctions = [
       ['<code>rootCauseCase.CloseWithVerdict("FV-104", "engineer-2210", now)</code>', 'isA', 'The case decides if that is possible.'],
       ['Private setters everywhere, but a public method <code>SetStatus(string)</code>', 'isB', 'It only looks closed. The caller still decides everything.']]
   },
+  {
+    id: 'create-load', cat: 'model', a: 'Creating', b: 'Loading', pages: ['factories'],
+    ask: 'Does something new exist in the domain, or do we only remember it?',
+    isA: 'A new thing is born. All rules of today apply, and it is announced.',
+    isB: 'A known thing returns from storage. Nothing has happened.',
+    cost: 'If both use the same path, old cases are announced again, or can\u2019t be opened any more because of a rule that is newer than they are.',
+    cases: [
+      ['An engineer opens a case', 'isA', 'It exists from this moment.'],
+      ['EF Core builds a <code>RootCauseCase</code> from a row', 'isB', 'The case was opened long ago.'],
+      ['After a restart, the open floods are read again', 'isB', 'They never stopped existing.']]
+  },
+  {
+    id: 'factory-pattern', cat: 'model', a: 'Factory in DDD', b: 'Factory Method pattern', pages: ['factories'],
+    ask: 'Is it about keeping rules, or about hiding a class?',
+    isA: 'Creates something so that all its rules hold from the first moment.',
+    isB: 'Creates something without the caller knowing the concrete class.',
+    cost: 'You look for class hierarchies where a static method with a good name would do.',
+    cases: [
+      ['<code>RootCauseCase.Open(id, unit, now)</code>', 'isA', 'The class is no secret. The rules are the point.'],
+      ['<code>IReport CreateReport(authority)</code> chooses one of four classes', 'isB', 'The caller only knows the interface.'],
+      ['<code>ConfidenceScore.FromPercent(66)</code>', 'isA', 'The name says how the number is meant.']]
+  },
   /* ---------- rules ---------- */
   {
-    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case'],
+    id: 'validation-invariant', cat: 'rules', a: 'Input validation', b: 'Invariant', pages: ['value-objects', 'root-cause-case', 'specifications'],
     ask: 'Can you check it by looking at the input alone, or do you need to know the state of the object?',
     isA: 'Asks: does this input make sense at all? It runs at the border, and wrong input is normal there.',
     isB: 'A rule that must be true for the object, always. If it is ever broken, the program has a bug.',
@@ -281,9 +303,31 @@ DDD.distinctions = [
       ['\u201CNo cause is ruled out without a reason\u201D', 'isA', 'The auditor wants the reason, with or without a computer.'],
       ['\u201CA text has at most 80 characters\u201D, because the column is that long', 'isB', 'Ask first. If an expert gave the limit, it would be a business rule.']]
   },
+  {
+    id: 'now-later', cat: 'rules', a: 'Right at once', b: 'Right a moment later', pages: ['aggregate-size'],
+    ask: 'What happens if it is broken for one minute?',
+    isA: 'Immediate consistency: true in every saved state, inside one aggregate.',
+    isB: 'Eventual consistency: between aggregates, after a delay that somebody has accepted.',
+    cost: 'If everything must be right at once, everything ends up in one giant aggregate and people block each other.',
+    cases: [
+      ['A closed case has evidence', 'isA', 'There is no second in which it may be otherwise.'],
+      ['The dashboard shows how many cases are open', 'isB', 'The number may be ten seconds old.'],
+      ['A deadline starts after a case is closed', 'isB', 'If it begins a moment later, nobody is hurt.']]
+  },
+  {
+    id: 'spec-invariant', cat: 'rules', a: 'Specification', b: 'Invariant', pages: ['specifications'],
+    ask: 'If the answer is no, is something wrong?',
+    isA: 'A question about an object: does it meet the condition?',
+    isB: 'A condition for existing at all. The change is refused.',
+    cost: 'If an invariant becomes a specification, somebody will forget to ask.',
+    cases: [
+      ['A case is neglected after 30 days without activity', 'isA', 'A neglected case is still a valid case.'],
+      ['A verdict has a signature', 'isB', 'Without it, there is no verdict.'],
+      ['Show all incidents that must be reported', 'isA', 'We are looking for some of them, and the others are fine.']]
+  },
   /* ---------- things that happen ---------- */
   {
-    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming'],
+    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming', 'domain-events'],
     ask: 'Can somebody still say no?',
     isA: 'A request, in the imperative: <code>CloseCase</code>. It can be refused.',
     isB: 'A fact, in the past tense: <code>CaseClosed</code>. It can\u2019t be refused, only reacted to.',
@@ -294,7 +338,7 @@ DDD.distinctions = [
       ['<code>SendReportEvent</code>', 'isA', 'The name says event, but it tells somebody what to do.']]
   },
   {
-    id: 'domain-integration-event', cat: 'happens', a: 'Domain event', b: 'Integration event', pages: [],
+    id: 'domain-integration-event', cat: 'happens', a: 'Domain event', b: 'Integration event', pages: ['domain-events'],
     ask: 'Who listens: your own context, or somebody else\u2019s?',
     isA: 'For the inside. It uses the types of the model and can change whenever the model changes.',
     isB: 'For others. It is a contract with simple types, versions and only what others need.',
@@ -305,7 +349,7 @@ DDD.distinctions = [
       ['The Compliance team asks you not to rename a field', 'isB', 'Others already depend on it.']]
   },
   {
-    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['root-cause-case'],
+    id: 'event-audit', cat: 'happens', a: 'Domain event', b: 'Audit entry', pages: ['root-cause-case', 'domain-events'],
     ask: 'Is it there so that something else can happen, or so that somebody can check later?',
     isA: 'Tells the system that something happened, so that others can react.',
     isB: 'Tells a person who did what and when. Nothing depends on it, and nobody may change it.',
@@ -327,7 +371,7 @@ DDD.distinctions = [
       ['\u201CWe found a gap: nobody knows what happens without a verdict.\u201D', 'isA', 'Finding gaps is what the wall is for.']]
   },
   {
-    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming'],
+    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming', 'specifications', 'domain-events'],
     ask: 'Is it a reaction after something happened, or a condition that always holds?',
     isA: '\u201CWhenever this happens, do that.\u201D The next step may come a little later.',
     isB: '\u201CThis is never otherwise.\u201D It is true in every saved state.',
@@ -337,9 +381,20 @@ DDD.distinctions = [
       ['A closed case has a verdict', 'isB', 'There is no moment in which it may be different.'],
       ['Whenever ten alarms come in ten minutes, a flood is declared', 'isA', 'A reaction to events.']]
   },
+  {
+    id: 'ddd-csharp-event', cat: 'happens', a: 'Domain event', b: 'C# event', pages: ['domain-events'],
+    ask: 'Is it a fact in the domain, or a mechanism of the language?',
+    isA: 'An object that says what happened. It is collected, and told after the save.',
+    isB: 'A list of methods that are called immediately, while the change is still going on.',
+    cost: 'With the keyword <code>event</code>, listeners hear of changes that are never saved.',
+    cases: [
+      ['<code>public event EventHandler? Closed;</code>', 'isB', 'It calls the subscribers at once.'],
+      ['<code>record CaseClosed(string CaseId, Verdict Verdict)</code>', 'isA', 'A fact made of values.'],
+      ['A button reports that it was clicked', 'isB', 'For user interfaces, the mechanism is exactly right.']]
+  },
   /* ---------- NEXUS-1 ---------- */
   {
-    id: 'cause-symptom', cat: 'nexus', a: 'Root cause', b: 'Symptom', pages: ['two-truths'],
+    id: 'cause-symptom', cat: 'nexus', a: 'Root cause', b: 'Symptom', pages: ['two-truths', 'domain-services'],
     ask: 'If you repaired only this, would the rest still have happened?',
     isA: 'Where the chain started. In our incident: the valve FV-104.',
     isB: 'Something that went wrong because of it, even if it is louder, more damaged or first on the list.',
@@ -381,5 +436,16 @@ DDD.distinctions = [
       ['\u201CLowering the power by 5% would help.\u201D', 'isA', 'Nothing happens until an operator decides.'],
       ['The operator presses <b>Approve</b>', 'isB', 'Now somebody has asked for the action.'],
       ['The output of a learning program', 'isA', 'It may be good advice. In NEXUS-1 it always stays advice.']]
+  },
+  {
+    id: 'first-alarm-cause', cat: 'nexus', a: 'First alarm', b: 'Root cause', pages: ['domain-events', 'domain-services'],
+    ask: 'Is it about the order of messages, or about what led to what?',
+    isA: 'The signal that crossed its limit first.',
+    isB: 'Where the chain begins. It may raise its alarm late, or never.',
+    cost: 'Hours are lost on the wrong pump because it was at the top of the list.',
+    cases: [
+      ['The vibration of RCP-1B at 17:07:58', 'isA', 'It tells us only that this limit was reached first.'],
+      ['The valve FV-104 reacted too slowly and raised no alarm of its own', 'isB', 'A cause can be silent.'],
+      ['The top line of the alarm list', 'isA', 'A sorted list knows times, not reasons.']]
   }
 ];

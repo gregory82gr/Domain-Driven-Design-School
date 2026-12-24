@@ -1,6 +1,7 @@
 using Nexus.Diagnostics;
 using Xunit;
 
+[Collection("NexusConsole")]     // the console is static: classes that use it must not run at the same time
 public class Sprint1_SafetyNetTests
 {
     private sealed class FixedClock(DateTimeOffset now) : IClock

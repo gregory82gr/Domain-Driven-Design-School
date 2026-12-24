@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v0.2.0';
+const VERSION = 'v0.3.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -20,15 +20,22 @@ const ASSETS = [
   './js/help.js',
   './js/labs.js',
   './js/labs/code-nexus.js',
+  './js/labs/nexus-4.js',
   './js/labs/nexus.js',
   './js/labs/overview.js',
   './js/lesson.js',
+  './js/lessons/aggregate-size.js',
   './js/lessons/bounded-contexts.js',
   './js/lessons/context-map.js',
   './js/lessons/context-ownership.js',
+  './js/lessons/domain-events.js',
+  './js/lessons/domain-services.js',
+  './js/lessons/entities.js',
   './js/lessons/event-storming.js',
+  './js/lessons/factories.js',
   './js/lessons/root-cause-case.js',
   './js/lessons/scattered-rules.js',
+  './js/lessons/specifications.js',
   './js/lessons/subdomains.js',
   './js/lessons/two-truths.js',
   './js/lessons/ubiquitous-language.js',
@@ -37,12 +44,18 @@ const ASSETS = [
   './js/loader.js',
   './js/pages.js',
   './js/practice.js',
+  './js/practice/aggregate-size.js',
   './js/practice/bounded-contexts.js',
   './js/practice/context-map.js',
   './js/practice/context-ownership.js',
+  './js/practice/domain-events.js',
+  './js/practice/domain-services.js',
+  './js/practice/entities.js',
   './js/practice/event-storming.js',
+  './js/practice/factories.js',
   './js/practice/root-cause-case.js',
   './js/practice/scattered-rules.js',
+  './js/practice/specifications.js',
   './js/practice/subdomains.js',
   './js/practice/two-truths.js',
   './js/practice/ubiquitous-language.js',

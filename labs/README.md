@@ -7,6 +7,7 @@ One small .NET 10 project that you improve in sprints. The instructions, with di
 | [1: A net before the trapeze](01-nexus/sprint-1-safety-net) | a static class with public data | a testable class with the same behavior, bugs included |
 | [2: Values that mean something](01-nexus/sprint-2-value-objects) | strings, decimals, pairs of dates | `SignalTag`, `ConfidenceScore`, `TimeWindow`, `Evidence` |
 | [3: A case that guards itself](01-nexus/sprint-3-aggregate) | rules that live in the callers | the aggregate `RootCauseCase` |
+| [4: Alarm floods and domain events](01-nexus/sprint-4-domain-events) | a desk that writes all the news itself | the aggregate `AlarmFlood`, domain events and listeners |
 
 ## How a sprint works
 
