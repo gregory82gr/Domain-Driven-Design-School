@@ -24,13 +24,23 @@ DDD.pageFiles = {
   "concurrency": {"section":"application","src":"lessons/concurrency","practice":true},
   "read-models": {"section":"application","src":"lessons/read-models","practice":true},
   "testing": {"section":"application","src":"lessons/testing","practice":true},
+  "context-relationships": {"section":"contexts","src":"lessons/context-relationships","practice":true},
+  "anti-corruption-layer": {"section":"contexts","src":"lessons/anti-corruption-layer","practice":true},
+  "integration-events": {"section":"contexts","src":"lessons/integration-events","practice":true},
+  "outbox": {"section":"contexts","src":"lessons/outbox","practice":true},
+  "inbox": {"section":"contexts","src":"lessons/inbox","practice":true},
+  "eventual-consistency": {"section":"contexts","src":"lessons/eventual-consistency","practice":true},
+  "process-manager": {"section":"contexts","src":"lessons/process-manager","practice":true},
+  "contract-versions": {"section":"contexts","src":"lessons/contract-versions","practice":true},
   "lab-nexus": {"section":"labs","src":"labs/nexus"},
   "nexus-1": {"section":"labs","src":"labs/nexus"},
   "nexus-2": {"section":"labs","src":"labs/nexus"},
   "nexus-3": {"section":"labs","src":"labs/nexus"},
   "nexus-4": {"section":"labs","src":"labs/nexus-4"},
   "nexus-5": {"section":"labs","src":"labs/nexus-5"},
-  "nexus-6": {"section":"labs","src":"labs/nexus-6"}
+  "nexus-6": {"section":"labs","src":"labs/nexus-6"},
+  "nexus-7": {"section":"labs","src":"labs/nexus-7"},
+  "nexus-8": {"section":"labs","src":"labs/nexus-8"}
 };
 [
   {"id":"two-truths","section":"why","kind":"lesson","name":"One incident, two truths","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},
@@ -56,11 +66,21 @@ DDD.pageFiles = {
   {"id":"concurrency","section":"application","kind":"lesson","name":"Two people, one case","category":"Storage","tagline":"Nobody made a mistake, and still the result is wrong. A small number notices it.","quizCount":5,"stub":true},
   {"id":"read-models","section":"application","kind":"lesson","name":"Read models","category":"Reading","tagline":"Aggregates guard changes. A list on the screen changes nothing, so it doesn’t need them.","quizCount":5,"stub":true},
   {"id":"testing","section":"application","kind":"lesson","name":"Tests that speak the language","category":"Tests","tagline":"A good test reads like a rule. When it is red, you know which promise was broken.","quizCount":5,"stub":true},
+  {"id":"context-relationships","section":"contexts","kind":"lesson","name":"Relationships between teams","category":"Teams","tagline":"Before you decide on a technology between two contexts, find out how the two teams stand to each other.","quizCount":5,"stub":true},
+  {"id":"anti-corruption-layer","section":"contexts","kind":"lesson","name":"The anti-corruption layer","category":"Translation","tagline":"Use the old system, but don’t let its words, codes and tricks move in with you.","quizCount":5,"stub":true},
+  {"id":"integration-events","section":"contexts","kind":"lesson","name":"Integration events","category":"Messages","tagline":"Inside you speak freely. What you tell other contexts is a contract, and it deserves its own words.","quizCount":5,"stub":true},
+  {"id":"outbox","section":"contexts","kind":"lesson","name":"Outbox","category":"Messages","tagline":"Save the change and its message together in your own database. Sending can wait, forgetting can’t happen.","quizCount":5,"stub":true},
+  {"id":"inbox","section":"contexts","kind":"lesson","name":"Inbox","category":"Messages","tagline":"Messages arrive twice. Make sure that twice has the same effect as once.","quizCount":5,"stub":true},
+  {"id":"eventual-consistency","section":"contexts","kind":"lesson","name":"A moment of disagreement","category":"Time","tagline":"For a short time, two contexts say different things. Decide with the business how long that may last.","quizCount":5,"stub":true},
+  {"id":"process-manager","section":"contexts","kind":"lesson","name":"Process managers","category":"Time","tagline":"Some things take days and pass through several contexts. Somebody has to know where they are, and notice when nothing happens.","quizCount":5,"stub":true},
+  {"id":"contract-versions","section":"contexts","kind":"lesson","name":"Contracts that change","category":"Contracts","tagline":"A message is still being read when its sender has long moved on. Change it so that nobody falls over.","quizCount":5,"stub":true},
   {"id":"lab-nexus","section":"labs","kind":"labproject","name":"NEXUS-1: the project","category":"Project","tagline":"Turn a static class that anybody can change into a model that guards itself.","quizCount":0,"stub":true},
   {"id":"nexus-1","section":"labs","kind":"sprint","name":"Sprint 1: A net before the trapeze","category":"Project","tagline":"Make the code testable without changing what it does, not even its bugs.","quizCount":0,"stub":true},
   {"id":"nexus-2","section":"labs","kind":"sprint","name":"Sprint 2: Values that mean something","category":"Project","tagline":"Replace strings, decimals and pairs of dates with types that can’t be wrong.","quizCount":0,"stub":true},
   {"id":"nexus-3","section":"labs","kind":"sprint","name":"Sprint 3: A case that guards itself","category":"Project","tagline":"Move the rules of an investigation from the callers into the aggregate RootCauseCase.","quizCount":0,"stub":true},
   {"id":"nexus-4","section":"labs","kind":"sprint","name":"Sprint 4: Alarm floods and domain events","category":"Project","tagline":"Give the model a voice. Floods and cases announce what happened, and others react without touching the model.","quizCount":0,"stub":true},
   {"id":"nexus-5","section":"labs","kind":"sprint","name":"Sprint 5: A database that doesn’t bend the model","category":"Project","tagline":"Store cases with EF Core, and let two engineers work on the same one without losing anything.","quizCount":0,"stub":true},
-  {"id":"nexus-6","section":"labs","kind":"sprint","name":"Sprint 6: Separate contexts","category":"Project","tagline":"Turn one project into three contexts with a small shared kernel, and let a test guard the borders.","quizCount":0,"stub":true}
+  {"id":"nexus-6","section":"labs","kind":"sprint","name":"Sprint 6: Separate contexts","category":"Project","tagline":"Turn one project into three contexts with a small shared kernel, and let a test guard the borders.","quizCount":0,"stub":true},
+  {"id":"nexus-7","section":"labs","kind":"sprint","name":"Sprint 7: Messages that don’t get lost","category":"Project","tagline":"Two contexts, two databases, and a power cut at the worst moment. Nothing gets lost, and nothing happens twice.","quizCount":0,"stub":true},
+  {"id":"nexus-8","section":"labs","kind":"sprint","name":"Sprint 8: From alarm to compliance","category":"Project","tagline":"Follow an incident over days and three contexts, and notice when nothing happens.","quizCount":0,"stub":true}
 ].forEach(DDD.registerPattern);

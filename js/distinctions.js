@@ -137,7 +137,7 @@ DDD.distinctions = [
       ['Instrumentation names the signals that Alarms uses', 'isA', 'A new name there means work here.']]
   },
   {
-    id: 'owner-copy', cat: 'boundary', a: 'Source of truth', b: 'Copy', pages: ['context-ownership'],
+    id: 'owner-copy', cat: 'boundary', a: 'Source of truth', b: 'Copy', pages: ['context-ownership', 'integration-events'],
     ask: 'May this place change the fact?',
     isA: 'The one context whose rules decide the fact.',
     isB: 'A photo of the fact, with a source and a time. It is replaced and never edited.',
@@ -148,7 +148,7 @@ DDD.distinctions = [
       ['\u201CThis must be reported within 30 days\u201D, decided by Compliance', 'isA', 'It is a conclusion of its own rules, so Compliance owns it.']]
   },
   {
-    id: 'port-adapter', cat: 'boundary', a: 'Port', b: 'Adapter', pages: ['solution-structure'],
+    id: 'port-adapter', cat: 'boundary', a: 'Port', b: 'Adapter', pages: ['solution-structure', 'anti-corruption-layer'],
     ask: 'Does it say what is needed, or how it is done?',
     isA: 'An interface in the words of the model.',
     isB: 'A class that fulfills it with a certain technology.',
@@ -157,6 +157,38 @@ DDD.distinctions = [
       ['<code>ICaseRepository</code>', 'isA', '\u201CI need a place for cases.\u201D'],
       ['<code>CasesInDatabase</code>', 'isB', '\u201CI do it with EF Core.\u201D'],
       ['<code>CasesInMemory</code>', 'isB', 'A second adapter for the same port, for tests.']]
+  },
+  {
+    id: 'acl-adapter', cat: 'boundary', a: 'Anti-corruption layer', b: 'Adapter pattern', pages: ['anti-corruption-layer'],
+    ask: 'Does it protect a meaning, or fit a shape?',
+    isA: 'Translates words, units and codes, so that no foreign meaning gets in.',
+    isB: 'Makes one interface look like another one.',
+    cost: 'Everything fits, and <code>if (prio == 7)</code> still spreads through your model.',
+    cases: [
+      ['<code>PRIO = 7</code> becomes <code>SensorState.UnderRepair</code>', 'isA', 'The code has disappeared.'],
+      ['<code>int GetPriority() => row.PRIO</code>', 'isB', 'Another shape, the same foreign word.'],
+      ['PSI is converted to bar at the door', 'isA', 'Behind it there is only one unit.']]
+  },
+  {
+    id: 'conformist-customer', cat: 'boundary', a: 'Conformist', b: 'Customer/supplier', pages: ['context-relationships'],
+    ask: 'Is your request heard?',
+    isA: 'You take their model as it is.',
+    isB: 'They plan for what you need.',
+    cost: 'You wait a year for a field from a team that has never promised you anything.',
+    cases: [
+      ['The form of the authority', 'isA', 'Nobody asks us.'],
+      ['Ioanna\u2019s team has planned our field for March', 'isB', 'It is in their plan.'],
+      ['Their build runs our tests', 'isB', 'They want to know if they break something for us.']]
+  },
+  {
+    id: 'new-field-new-meaning', cat: 'boundary', a: 'New field', b: 'New meaning', pages: ['contract-versions'],
+    ask: 'Would an old reader still understand the rest correctly?',
+    isA: 'Something is added. Tolerant readers ignore it.',
+    isB: 'The same name now says something else. That needs a new version.',
+    cost: 'Nothing crashes, and all deadlines are two hours wrong.',
+    cases: [
+      ['<code>unitId</code> is added', 'isA', 'Whoever doesn\u2019t need it doesn\u2019t see it.'],
+      ['<code>establishedAt</code> is now in local time', 'isB', 'Same form, other fact.']]
   },
   /* ---------- building blocks ---------- */
   {
@@ -347,7 +379,7 @@ DDD.distinctions = [
       ['\u201CA text has at most 80 characters\u201D, because the column is that long', 'isB', 'Ask first. If an expert gave the limit, it would be a business rule.']]
   },
   {
-    id: 'now-later', cat: 'rules', a: 'Right at once', b: 'Right a moment later', pages: ['aggregate-size', 'read-models'],
+    id: 'now-later', cat: 'rules', a: 'Right at once', b: 'Right a moment later', pages: ['aggregate-size', 'read-models', 'eventual-consistency'],
     ask: 'What happens if it is broken for one minute?',
     isA: 'Immediate consistency: true in every saved state, inside one aggregate.',
     isB: 'Eventual consistency: between aggregates, after a delay that somebody has accepted.',
@@ -401,7 +433,7 @@ DDD.distinctions = [
   },
   /* ---------- things that happen ---------- */
   {
-    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming', 'domain-events'],
+    id: 'command-event', cat: 'happens', a: 'Command', b: 'Domain event', pages: ['root-cause-case', 'event-storming', 'domain-events', 'integration-events'],
     ask: 'Can somebody still say no?',
     isA: 'A request, in the imperative: <code>CloseCase</code>. It can be refused.',
     isB: 'A fact, in the past tense: <code>CaseClosed</code>. It can\u2019t be refused, only reacted to.',
@@ -412,7 +444,7 @@ DDD.distinctions = [
       ['<code>SendReportEvent</code>', 'isA', 'The name says event, but it tells somebody what to do.']]
   },
   {
-    id: 'domain-integration-event', cat: 'happens', a: 'Domain event', b: 'Integration event', pages: ['domain-events'],
+    id: 'domain-integration-event', cat: 'happens', a: 'Domain event', b: 'Integration event', pages: ['domain-events', 'integration-events'],
     ask: 'Who listens: your own context, or somebody else\u2019s?',
     isA: 'For the inside. It uses the types of the model and can change whenever the model changes.',
     isB: 'For others. It is a contract with simple types, versions and only what others need.',
@@ -445,7 +477,7 @@ DDD.distinctions = [
       ['\u201CWe found a gap: nobody knows what happens without a verdict.\u201D', 'isA', 'Finding gaps is what the wall is for.']]
   },
   {
-    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming', 'specifications', 'domain-events'],
+    id: 'policy-invariant', cat: 'happens', a: 'Policy', b: 'Invariant', pages: ['event-storming', 'specifications', 'domain-events', 'process-manager'],
     ask: 'Is it a reaction after something happened, or a condition that always holds?',
     isA: '\u201CWhenever this happens, do that.\u201D The next step may come a little later.',
     isB: '\u201CThis is never otherwise.\u201D It is true in every saved state.',
@@ -465,6 +497,66 @@ DDD.distinctions = [
       ['<code>public event EventHandler? Closed;</code>', 'isB', 'It calls the subscribers at once.'],
       ['<code>record CaseClosed(string CaseId, Verdict Verdict)</code>', 'isA', 'A fact made of values.'],
       ['A button reports that it was clicked', 'isB', 'For user interfaces, the mechanism is exactly right.']]
+  },
+  {
+    id: 'outbox-inbox', cat: 'happens', a: 'Outbox', b: 'Inbox', pages: ['outbox', 'inbox'],
+    ask: 'Which side are you on?',
+    isA: 'At the sender: nothing gets lost.',
+    isB: 'At the receiver: nothing has an effect twice.',
+    cost: 'With only one of them, messages are lost or work twice.',
+    cases: [
+      ['A row that is saved with the change and waits to be sent', 'isA', 'Sending can be repeated.'],
+      ['A list of ids that were already handled', 'isB', 'Repetitions are recognized.']]
+  },
+  {
+    id: 'delivered-effect', cat: 'happens', a: 'Delivered once', b: 'Effect once', pages: ['outbox', 'inbox'],
+    ask: 'Do you count the messages, or what they cause?',
+    isA: 'The message travels exactly one time. A network that can fail can\u2019t promise it.',
+    isB: 'It may arrive several times, but only the first one changes something.',
+    cost: 'You buy \u201Cexactly once\u201D, leave out the inbox, and get double bookings on the day of the outage.',
+    cases: [
+      ['The relay sends again after a power cut, and the inbox recognizes the id', 'isB', 'Two deliveries, one report.'],
+      ['\u201COur network never loses an answer\u201D', 'isA', 'That would have to be true for this promise.']]
+  },
+  {
+    id: 'rollback-compensation', cat: 'happens', a: 'Rollback', b: 'Compensation', pages: ['eventual-consistency', 'process-manager'],
+    ask: 'Has anybody else seen it?',
+    isA: 'As if it had never been there.',
+    isB: 'Something new corrects what has happened, and both stay visible.',
+    cost: 'Somebody deletes a row, and others go on working with what it once said.',
+    cases: [
+      ['Saving fails, and nothing is committed', 'isA', 'Nobody has seen it.'],
+      ['A wrong booking is booked back', 'isB', 'Both lines are in the statement.']]
+  },
+  {
+    id: 'policy-process', cat: 'happens', a: 'Policy', b: 'Process manager', pages: ['process-manager'],
+    ask: 'Does it need a memory?',
+    isA: 'Whenever this happens, do that.',
+    isB: 'Follows one case over time and knows what has already happened.',
+    cost: 'A deadline hides in an event handler and is forgotten at the next restart.',
+    cases: [
+      ['Whenever a flood is detected, open a case', 'isA', 'One sentence.'],
+      ['Remind once if there is no cause after 72 hours', 'isB', 'It has to know the beginning, and whether it has already reminded.']]
+  },
+  {
+    id: 'choreography-orchestration', cat: 'happens', a: 'Choreography', b: 'Orchestration', pages: ['process-manager'],
+    ask: 'Can you point to the place that knows the whole way?',
+    isA: 'Everybody reacts to their neighbor.',
+    isB: 'One place knows the steps.',
+    cost: 'With ten steps danced freely, nobody can say where an order is right now.',
+    cases: [
+      ['Compliance reacts to \u201Ccause established\u201D', 'isA', 'Nobody has told it to.'],
+      ['A process books the flight, then the hotel, and cancels if necessary', 'isB', 'It leads the way.']]
+  },
+  {
+    id: 'stale-wrong', cat: 'happens', a: 'Old', b: 'Wrong', pages: ['eventual-consistency'],
+    ask: 'Was it ever true?',
+    isA: 'It was true a moment ago.',
+    isB: 'It was never true.',
+    cost: 'If the age isn\u2019t shown, old looks exactly like current, and that is what makes it wrong.',
+    cases: [
+      ['\u201C12 open cases (as of 17:08)\u201D', 'isA', 'Honest, even at 17:09.'],
+      ['0 bar, because the sensor gave no answer', 'isB', 'This pressure never existed.']]
   },
   /* ---------- NEXUS-1 ---------- */
   {

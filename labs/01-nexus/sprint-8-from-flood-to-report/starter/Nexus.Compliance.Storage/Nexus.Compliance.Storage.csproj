@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The database of Compliance, and the door through which messages arrive. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Compliance/Nexus.Compliance.csproj" />
+    <ProjectReference Include="../Nexus.Contracts/Nexus.Contracts.csproj" />
+    <ProjectReference Include="../Nexus.Messaging/Nexus.Messaging.csproj" />
+  </ItemGroup>
+</Project>

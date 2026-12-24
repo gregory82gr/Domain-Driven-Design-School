@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Context: reports to the authority. Has its own words for what it learns from others. -->
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Kernel/Nexus.Kernel.csproj" />
+  </ItemGroup>
+</Project>
