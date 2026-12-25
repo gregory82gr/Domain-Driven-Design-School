@@ -59,7 +59,7 @@
           guide: {
             see: 'Seven parts from the software around a power plant, and four responsibilities.',
             play: ['For each part ask: “Is it what we <b>have</b>, what <b>happens</b>, what we <b>conclude</b>, or what we <b>want</b>?”'],
-            keep: 'The lower a layer, the slower it changes and the less it knows about the others.'
+            keep: 'A layer refers only to the layers below it, and the things inside one layer change at a similar pace.'
           },
           see: { widget: 'lsLayers' },
           name: `<p><dfn>Responsibility layers</dfn> divide the <b>domain</b>, and not the technology. Don’t confuse them with the layers of an architecture (user interface, application, model, infrastructure). Those exist inside each context. These four go through the whole system.</p>

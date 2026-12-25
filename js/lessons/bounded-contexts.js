@@ -63,7 +63,7 @@
     tagline: 'One word, three teams, one bloated class. Find the border between meanings and draw it in C#.',
     lesson: {
       why: `<p>NEXUS-1 has a class <code>Unit</code>. The plant team stored reactor units in it. Then the signal team needed “unit” for °C and bar, and the class existed already. Later the training team added its course units. Now the class has eight fields, and in every object most of them are empty.</p>
-<p>In the lesson about two truths you saw a border from above. Now you learn how to <b>find</b> it, and how it looks in code.</p>`,
+<p>In <a href="#/why/two-truths">DDD in one example</a> you saw a border from above. Now you learn how to <b>find</b> it, and how it looks in code.</p>`,
       before: ['ubiquitous-language', 'subdomains'],
       concepts: [
         {
@@ -165,7 +165,7 @@ namespace Nexus.Diagnostics
     // no Unit here: the case keeps only the identity of the reactor unit
     public sealed record CaseSubject(string CaseId, Nexus.Plant.UnitId AffectedUnit);
 }`,
-      codeNote: 'One of the units is an entity and the other a value object. Even that differs between contexts. In a real solution, each namespace is a project of its own.',
+      codeNote: 'One of the units is an entity and the other a value object. Even that differs between contexts. A factor is enough for bar or km/h. A unit such as °C would also need an offset. In a real solution, each namespace is a project of its own.',
       myths: [
         ['“A bounded context is a microservice.”', 'It is a border of meaning. One process can contain ten contexts, and that is a good start.'],
         ['“Two classes with the same name are duplicate code.”', 'They are two ideas. Compare the rules and not the names.'],

@@ -22,8 +22,8 @@
   });
 
   const RAW = [
-    ['TAGNAME', '"fv_104.pos"', 'SignalTag', 'U1.FW.FV104.POS', 'The words differ, so there is a table with names.'],
-    ['VAL', '"0,74"', 'decimal', '0.74', 'A comma from another country. The layer knows it, and nobody else has to.'],
+    ['TAGNAME', '"pt_104.val"', 'SignalTag', 'U1.FW.PT104.VAL', 'The words differ, so there is a table with names.'],
+    ['VAL', '"74,0"', 'decimal', '74.0', 'A comma from another country. The layer knows it, and nobody else has to.'],
     ['UNIT', '"PSI"', 'Pressure', '5.10 bar', 'Units are converted exactly once, at the border.'],
     ['PRIO', '7', 'SensorState', 'UnderRepair', 'A trick of the old system gets an honest name.'],
     ['TS', '"18.04.26 19:07"', 'DateTimeOffset', '17:07 UTC', 'Local time of the plant. If you don’t know it, you must not guess it.'],
@@ -89,7 +89,7 @@
           title: 'Translating is more than renaming',
           picture: '<p>A good interpreter doesn’t translate “break a leg” word for word.</p>',
           guide: {
-            see: 'One row of the old export, field by field.',
+            see: 'Six fields from the old export, each with an example value.',
             play: ['Tap all six fields. Which one would hurt most if the translation were wrong?'],
             keep: 'Words, units, times, codes and gaps: each of them carries a meaning that you have to know.'
           },

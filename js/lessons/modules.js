@@ -7,7 +7,7 @@
     label: 'How is the model divided?',
     cases: {
       kind: ['By kind of class', [['c-rose', 'Entities', '14 classes', 'RootCauseCase, Alarm, Unit, …'], ['c-rose', 'ValueObjects', '31 classes', 'Verdict, SignalTag, TimeWindow, …'], ['c-rose', 'Services', '9 classes', 'CausalRanking, FloodPolicy, …']], 'A change to investigations touches all three folders. And the folders tell you that this is a program with entities. You knew that.'],
-      meaning: ['By meaning', [['c-green', 'Investigations', '12 classes', 'RootCauseCase, Hypothesis, Verdict, …'], ['c-green', 'Floods', '6 classes', 'AlarmFlood, FloodPolicy, …'], ['c-green', 'Causality', '5 classes', 'CausalGraph, CausalRanking, …']], 'A change to investigations stays in one folder. And an engineer can read the names of the folders as a table of contents of their own work.']
+      meaning: ['By meaning', [['c-green', 'Investigations', '26 classes', 'RootCauseCase, Hypothesis, Verdict, …'], ['c-green', 'Floods', '15 classes', 'AlarmFlood, FloodPolicy, …'], ['c-green', 'Causality', '13 classes', 'CausalGraph, CausalRanking, …']], 'A change to investigations stays in one folder. And an engineer can read the names of the folders as a table of contents of their own work.']
     }
   });
 

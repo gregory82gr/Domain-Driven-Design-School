@@ -105,7 +105,7 @@ public sealed class Graph<T>(IEnumerable<(T From, T To)> edges) where T : notnul
 
     public IReadOnlySet<T> ReachableFrom(T start)
     {
-        var seen = new HashSet<T>();
+        var seen = new HashSet<T> { start };       // a fault also affects the place where it is
         var open = new Queue<T>([start]);
         while (open.TryDequeue(out var at))
             foreach (var next in _next[at])
