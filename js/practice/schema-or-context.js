@@ -10,7 +10,7 @@ DDD.practice['schema-or-context'] = [
       ['The schemas <code>import</code>, <code>clean</code> and <code>report</code>. The same bookings pass through all three.', 'one', 'They are three steps of a technical process, and a booking is a booking in each of them.'],
       ['The schemas <code>loans</code> and <code>cards</code>. A “limit” is a contract in one and a daily maximum in the other.', 'many', 'Here the schemas match the meanings. But the meaning tells you so, not the schemas.'],
       ['One table <code>Status</code> for orders, machines and employees', 'many', '“Active” means three things. The shared table only hides it.']],
-    after: 'In three of the five, the number of schemas would have misled you.'
+    after: 'Only in the fourth example does the number of schemas match the number of contexts.'
   },
   {
     kind: 'order', title: 'Out of dbo',

@@ -3,7 +3,7 @@ window.DDD = window.DDD || {};
 
 DDD.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
-<p><b>DDD School</b> teaches Domain-Driven Design in C# with one example that grows: NEXUS-1, a demonstrator of a power plant console. It is free, works offline and keeps your progress only on this device.</p>
+<p><b>DDD School</b> teaches Domain-Driven Design in C# with one example that grows: NEXUS-1, a demonstrator of a power plant console. A second project, a small bank, uses the same ideas in another domain. The app is free, works offline and keeps your progress only on this device.</p>
 <p>You should be able to read C#: classes, interfaces, lists. You don\u2019t need to know DDD or power plants. Technical design also uses a database: there it helps if you have used EF Core once.</p>
 <h3>A good first path (6 to 9 hours)</h3>
 <ol class="path">
@@ -115,7 +115,7 @@ DDD.help = [
 </ul>` },
 
   { id: 'glossary', icon: '\u{1F4D5}', title: 'The glossary', html: `
-<p>The <a href="#/glossary">glossary</a> explains the words of DDD and of NEXUS-1 as this school uses them. Each entry links to related words and to the pages where the word matters.</p>` },
+<p>The <a href="#/glossary">glossary</a> explains the words of DDD, of NEXUS-1 and of the bank as this school uses them. Each entry links to related words and to the pages where the word matters.</p>` },
 
   { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
 <ul>
@@ -160,10 +160,10 @@ DDD.about = `
 <ul class="about-stats" data-stats></ul>
 <h2>How it teaches</h2>
 <ul>
-  <li><b>One example.</b> Every lesson uses the diagnosis of incidents in NEXUS-1. You learn one domain and not twenty.</li>
+  <li><b>One example.</b> The lessons keep coming back to the diagnosis of incidents in NEXUS-1. You learn one domain and not twenty. The second project then uses the same ideas in a small bank.</li>
   <li><b>The fine differences.</b> <a href="#/distinctions">Pairs of concepts</a> with the question that tells them apart.</li>
   <li><b>Honest limits.</b> The school says when DDD is not worth its cost. For critical systems, it separates what was measured from what is only reasoned.</li>
-  <li><b>C# that compiles.</b> The code of the lessons, the exercises and the project is compiled with .NET 10.</li>
+  <li><b>C# that compiles.</b> The code of the lessons, the exercises and both projects is compiled with .NET 10.</li>
   <li><b>Your own work.</b> You are not done when you have read about an aggregate, but when your tests are green.</li>
 </ul>
 <h2>What NEXUS-1 is not</h2>

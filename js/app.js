@@ -517,7 +517,7 @@
     if (st) {
       const n = Object.keys(DDD.patterns).length; // the same count as the index
       st.append(...totals.filter(([, c]) => c).map(([sec, c]) => h('li', null, h('a', { href: '#/' + sec.id }, h('b', null, String(c)), ` ${c === 1 ? 'page' : 'pages'} in ${sec.title}`))),
-        h('li', null, h('b', null, String(n)), ' pages ready so far'),
+        h('li', null, h('b', null, String(n)), ' pages'),
         h('li', null, h('a', { href: '#/glossary' }, h('b', null, String(DDD.glossary.length)), ' glossary terms')));
     }
     body.querySelectorAll('[data-repo]').forEach(a => { a.href = I.repo; });

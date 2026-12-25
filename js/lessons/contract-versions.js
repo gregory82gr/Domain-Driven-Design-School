@@ -105,12 +105,13 @@ public sealed record CauseEstablishedV2(string IncidentNumber, string UnitId, st
 public static class CauseEstablishedReader
 {
     public const string UnknownUnit = "unknown";
+    private static readonly JsonSerializerOptions Json = JsonSerializerOptions.Web;    // reads "component" as Component
 
     /// <summary>The door. Behind it, everybody knows only the newest version.</summary>
     public static CauseEstablishedV2? Read(string type, string body) => type switch
     {
-        "diagnostics.cause-established.v2" => JsonSerializer.Deserialize<CauseEstablishedV2>(body),
-        "diagnostics.cause-established.v1" => Upcast(JsonSerializer.Deserialize<CauseEstablishedV1>(body)!),
+        "diagnostics.cause-established.v2" => JsonSerializer.Deserialize<CauseEstablishedV2>(body, Json),
+        "diagnostics.cause-established.v1" => Upcast(JsonSerializer.Deserialize<CauseEstablishedV1>(body, Json)!),
         _ => null
     };
 

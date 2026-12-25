@@ -45,7 +45,7 @@
   DDD.registerPattern({
     id: 'supple-design', section: 'tactical', kind: 'lesson', category: 'Shaping the model', minutes: 20,
     name: 'Supple design',
-    tagline: 'A model that is easy to use correctly and pleasant to change. Six habits of Eric Evans that you can begin with today.',
+    tagline: 'A model that is easy to use correctly and pleasant to change. Seven habits of Eric Evans that you can begin with today.',
     lesson: {
       why: `<p>The model is right. All rules are inside, and the experts agree with the names of the classes. And still nobody likes to touch it. To use one method, you have to read four others. A question changes something. A small wish means changes in seven places.</p>
 <p>Evans calls the opposite <b>supple design</b>: like a leather shoe that has been worn, and not like a new one that hurts. It is no new building block. It is about how the blocks feel in your hand.</p>`,
