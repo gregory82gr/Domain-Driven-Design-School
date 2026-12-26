@@ -4,6 +4,8 @@ An offline-ready web app that teaches **Domain-Driven Design in C#** with one ex
 
 **Open it:** https://gregory82gr.github.io/Domain-Driven-Design-School/
 
+**Why it exists:** DDD is a way of thinking and not a catalog of patterns. The school aims to train the judgment behind it: to tell similar ideas apart, to know where each one comes from, to notice where a reasonable thought goes wrong, and to look for the cause behind a symptom. That is the aim. Whether the school achieves it is not known yet.
+
 49 lessons in four parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
 
 | Part | What you get |
