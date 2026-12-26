@@ -48,5 +48,28 @@ public sealed class CaseHeader([[IUnitNames]] units)
 }`,
     hints: ['what does a case keep of its neighbor?', 'what does Plant offer?', 'which unit is meant?', 'and if there is no name?'],
     after: 'In the old version this was a join with <code>dbo.Units</code>. Now Plant can rename its columns, or divide its table, and this code stays as it is.'
+  },
+  {
+    kind: 'spot', title: 'The border that wasn’t one',
+    task: 'A company has “introduced contexts”: <code>sales</code> and <code>stock</code> are now two schemas in SQL Server. <b>Two</b> sentences show that the meaning hasn’t been divided. Tap them.',
+    lines: [
+      'The tables sales.Orders and stock.Shelves are in the same database.',
+      'The code of Stock reads sales.Orders directly, to know what was sold.',
+      'Only the login of Sales may write into the schema sales.',
+      'Both schemas use the column Status of sales.Orders, and each team adds its own values.',
+      'Each schema has its own scripts for changes.'],
+    flaws: [['reads sales.Orders directly', 'If Sales renames a column, Stock breaks. The other team’s table has become a contract that nobody wrote.'], ['adds its own values', 'One column, two meanings, two teams that decide. This is one shared model, whatever the schemas are called.']],
+    fine: [['in the same database', 'That is allowed. Two contexts can share a database if neither touches the tables of the other.'], ['Only the login of Sales', 'Permissions protect a border well, once it has been found.']],
+    after: 'The schema draws a line around tables. The two sentences step over it every day.'
+  },
+  {
+    kind: 'judge', title: 'The foreign key across the border',
+    task: 'Your database has the schemas <code>claims</code> and <code>policies</code>. They belong to two contexts in one program and one database. A table in <code>claims</code> has a foreign key to <code>policies.Policy</code>. A colleague wants to remove it, “because contexts must not know each other”. What do you say?',
+    options: [
+      ['Keep the key', 'The two are in one database, so it can check for free that the policy exists. The key only knows an id, and no meaning.', 'Policies can no longer delete, move or archive a row without asking Claims. That is a real dependency.'],
+      ['Remove it', 'The claim keeps the id and nothing else. Policies becomes free to change its tables, and a later move is possible.', 'Now an id can point to nothing. Somebody has to notice that, and until yesterday the database did.']],
+    look: ['You separated a reference by id from reading foreign tables.', 'You named what you lose, and who does this work afterwards.', 'You didn’t argue with “DDD forbids it”.'],
+    twist: ['By law, Policies must delete data after ten years. Claims must keep some of its data for longer.', 'The life cycles are different. The key would block a deletion that the law demands. This is a strong reason to remove it, and it comes from the business and not from a method.'],
+    after: 'A foreign key across a border is a decision with a price. It isn’t a sin.'
   }
 ];

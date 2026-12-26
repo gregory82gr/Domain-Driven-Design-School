@@ -66,8 +66,31 @@ for (const id of readdirSync('js/practice').map(n => n.replace(/\.js$/, ''))) {
       if (kit.brackets(s.start)) fail(`start: ${kit.brackets(s.start)}`);
       if (kit.passes(s, s.start).every(Boolean)) fail('the text to start from already passes');
       cs('write', `${s.given || ''}\n${s.solution}`);
+    } else if (s.kind === 'spot') {
+      const lines = kit.spotLines(s), hits = x => lines.filter(l => l.plain.includes(x[0]));
+      for (const x of [...s.flaws, ...(s.fine || [])]) {
+        if (x.length !== 2 || !x[1]) fail(`"${x[0]}" needs a reason`);
+        if (hits(x).length !== 1) fail(`"${x[0]}" is in ${hits(x).length} lines instead of one`);
+        else if (hits(x)[0].quiet) fail(`"${x[0]}" is in a line that can't be tapped`);
+      }
+      for (const l of lines) if (l.flaw && l.fine) fail(`"${l.plain.trim()}" is both a flaw and all right`);
+      if (new Set(s.flaws.map(x => hits(x)[0])).size !== s.flaws.length) fail('two flaws are in one line');
+      if (!s.task.includes(`<b>${['', 'one', 'two', 'three'][s.flaws.length]}</b>`) && !s.task.includes(`<b>${['', 'One', 'Two', 'Three'][s.flaws.length]}</b>`)) fail('the task does not say how many flaws there are');
+      if (!s.after) fail('nothing to take with you (after)');
+      if (s.code) cs('code with a flaw', s.code);
+    } else if (s.kind === 'judge') {
+      if (s.options.length < 2 || s.options.some(o => o.length !== 3 || o.some(x => !x))) fail('needs two options or more, each with an argument and a price');
+      if (!(s.look.length >= 2) || s.twist.length !== 2 || !s.after) fail('needs two things to look for, a twist with its answer, and something to take with you');
+      const size = s.options.map(o => o[1].length + o[2].length);
+      if (Math.max(...size) > 2 * Math.min(...size)) fail('one option gets much more room than the other');
     } else fail(`unknown kind ${s.kind}`);
   });
+}
+
+// The ladder: every lesson with practice goes from recognizing to judging.
+for (const [id, f] of Object.entries(DDD.pageFiles)) {
+  if (!f.practice) continue;
+  for (const level of [1, 4, 5]) if (!f.practice.includes(level)) problems.push(`${id} has no practice step of level ${level}`);
 }
 
 // The C# of the lessons is compiled too. Extracts of the project (a codeNote says so) are compared with labs/ by check-static.mjs.

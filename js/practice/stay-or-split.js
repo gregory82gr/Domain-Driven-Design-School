@@ -54,5 +54,28 @@ public static class MoveOut
 }`,
     hints: ['which type has this method?', 'how many calls into the inside of others may remain?', 'one, or null.', 'is one of the two enough?'],
     after: 'If <code>Next</code> returns <code>null</code>, you stay with one program. That is a normal answer, and for most systems it is the right one.'
+  },
+  {
+    kind: 'spot', title: 'A decision with gaps',
+    task: 'From a decision document: “We take the context Search out of the monolith.” <b>Two</b> sentences would worry you. Tap them.',
+    lines: [
+      'The pain: search needs 60% of the memory, and we pay for it in all eight copies.',
+      'We tried an index first. It helped, but not enough.',
+      'We expect no disadvantages.',
+      'Results may be up to one minute old. The shop has agreed.',
+      'We’ll look at it again when there is time.'],
+    flaws: [['no disadvantages', 'There is always a price: another deployment, a network, data in two places. If it isn’t in the document, nobody has thought about it.'], ['when there is time', 'This means never. A date or a number is needed, for example “in six months, or above 200 ms”.']],
+    fine: [['We tried an index first', 'They tried the cheapest answer first. This is exactly right.'], ['The shop has agreed', 'A business decision about the delay, made by the business.'], ['60% of the memory', 'A pain with a number. A good start.']],
+    after: 'A good decision document contains the pain, the cheaper answers, the price and the date of the next look.'
+  },
+  {
+    kind: 'judge', title: 'Together again?',
+    task: 'Three years ago, a company with 12 developers divided its system into 14 services. Today, almost every change touches three of them, and releases must be coordinated. A new colleague proposes to join some of them again. The others say: “We can’t go back now.” What do you think?',
+    options: [
+      ['Join what always changes together', 'If three services always change together, they are one. A network between them only costs time. Going back isn’t a defeat, it is learning.', 'It costs weeks, and the old reasons may come back. First somebody has to find out which ones there were.'],
+      ['Keep the services, move the borders', 'Perhaps the number isn’t the problem, but the place where they were cut. With better borders, each change touches only one again.', 'Moving a border over a network is the most expensive kind. And 14 services for 12 people stay 14.']],
+    look: ['You wanted to look at the history: what changes together?', 'You asked for the original reasons.', 'You began with one pair and not with all 14.'],
+    twist: ['The history shows: Cart, Discounts and Checkout were changed together in 9 of 10 cases. The other eleven are fairly independent.', 'The problem is smaller than the discussion. Three become one, and eleven stay. Neither “back to the monolith” nor “we can’t go back” was right.'],
+    after: 'The number of services is a result. What counts is how many of them a typical change touches.'
   }
 ];

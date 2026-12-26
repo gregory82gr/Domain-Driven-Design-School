@@ -916,6 +916,41 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .pr-arrow.tip { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: 2px solid var(--accent); }
 .pr-gap[readonly] { cursor: pointer; }
 .pr-gap.cur { outline: 3px solid var(--accent); }
+.pr-title { display: grid; gap: 2px; }
+.pr-level-name { font-weight: 500; font-size: .82rem; color: var(--muted); }
+/* Find the flaw: every line can be tapped. */
+.pr-lines > div { display: grid; gap: 8px; }
+.pr-lines.code { padding: 10px 0; overflow-x: auto; }
+.pr-lines.code > div { gap: 0; min-width: max-content; }
+.pr-line { display: block; width: 100%; min-height: 44px; padding: 9px 14px; box-sizing: border-box; font: inherit; line-height: 1.5; text-align: left; color: var(--text); background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: 10px; }
+.pr-line.is-code { min-height: 28px; padding: 3px 16px; color: inherit; background: none; border: 0; border-left: 4px solid transparent; border-radius: 0; white-space: pre; }
+button.pr-line { cursor: pointer; }
+button.pr-line:not(.is-code):hover { border-color: var(--accent); }
+button.pr-line.is-code:hover { background: rgba(255, 255, 255, .08); }
+button.pr-line.is-code:focus-visible { outline: 2px solid #9db0ff; outline-offset: -2px; }
+.pr-line.found { background: var(--err-soft); border-color: var(--err); }
+.pr-line.is-code.found { background: rgba(255, 110, 110, .2); border-left-color: #ff8a8a; }
+.pr-line.fine { border-style: dashed; }
+.pr-line.is-code.fine { border-left: 4px solid #6fbf8f; }
+.pr-line.tip { outline: 3px solid var(--accent); outline-offset: -3px; }
+.pr-found { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.pr-found:empty { display: none; }
+.pr-found li { display: grid; gap: 4px; padding: 10px 14px; border-left: 4px solid var(--err); background: var(--bg-soft); border-radius: 0 10px 10px 0; }
+.pr-found code { overflow-wrap: anywhere; justify-self: start; }
+/* Judge a case. */
+.pr-note { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 10px; resize: vertical; }
+.pr-choices .pr-arrow { text-align: left; }
+.pair-side.is-mine { box-shadow: inset 0 0 0 2px var(--accent); }
+.pr-twist { margin-top: 16px; padding: 4px 16px 14px; border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: 10px; }
+.pr-twist-answer:empty { display: none; }
+/* Practice by level. */
+.ex-filter { flex-wrap: wrap; margin: 18px 0; }
+.ex-list { list-style: none; margin: 0; padding: 0; }
+.ex-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.ex-row:first-child { border-top: 0; }
+.ex-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-step { display: grid; place-items: center; min-width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--accent); background: var(--accent-soft); }
+.ex-step.done { color: var(--ok); background: var(--ok-soft); border-color: var(--ok); }
 .pr-time { max-width: 480px; }
 .pr-time .fig-svg { min-width: 0; }
 .pr-now { fill: var(--accent-soft); stroke: var(--accent); stroke-dasharray: 4 4; }
@@ -923,7 +958,7 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 700px) {
-  .pr-gap, .pr-code { font-size: 16px; } /* smaller text makes phones zoom in when the field gets the focus */
+  .pr-gap, .pr-code, .pr-note { font-size: 16px; } /* smaller text makes phones zoom in when the field gets the focus */
   .pr-body .diagram.uml.pr-draw { min-width: 560px; }
   .pr-arrows { display: grid; grid-template-columns: 1fr 1fr; }
 

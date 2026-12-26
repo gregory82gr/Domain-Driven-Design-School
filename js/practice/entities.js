@@ -63,5 +63,36 @@ public sealed class Bicycle(string frameNumber)
     }
 }`,
     after: 'New tires, new color, new saddle: the frame number decides that it is the same bicycle. And if the frame is replaced? Ask the rental company.'
+  },
+  {
+    kind: 'spot', title: 'The same car?',
+    task: 'A rental company follows its cars for years. In <b>two</b> lines, the class makes a mistake about identity. Tap them.',
+    code: `
+public sealed class Car(string plate, string color) : IEquatable<Car>
+{
+    public Guid Id { get; } = Guid.NewGuid();
+    public string Plate { get; private set; } = plate;
+    public string Color { get; private set; } = color;
+
+    public void Repaint(string color) => Color = color;
+    public void Register(string plate) { Plate = plate; }
+
+    public bool Equals(Car? other) => other is not null && Plate == other.Plate && Color == other.Color;
+    public override bool Equals(object? obj) => Equals(obj as Car);
+    public override int GetHashCode() => Plate.GetHashCode();
+}`,
+    flaws: [['Plate == other.Plate', 'After a new coat of paint, it would be another car. An entity is compared by its id.'], ['GetHashCode() =>', 'The hash changes with the number plate. A car in a <code>HashSet</code> can’t be found any more after <code>Register</code>.']],
+    fine: [['Guid Id { get; }', 'Set once and never changed. This is a good identity.'], ['void Repaint', 'An entity may change. That is the point.'], ['void Register', 'A new plate is normal in the life of a car. Therefore the plate is a bad identity.'], ['Equals(obj as Car)', 'It only passes the question on. The mistake is in the method that it calls.']],
+    after: 'For an entity, <code>Equals</code> and <code>GetHashCode</code> use only the id, or you leave both alone and compare ids where you need it.'
+  },
+  {
+    kind: 'judge', title: 'What is “the same” flight?',
+    task: 'An airline has flight “OA 201” each day at 9:00. Today it leaves at 11:30 with another plane. The software needs an entity for the flight. What decides that it is the same one?',
+    options: [
+      ['Number and planned day', 'People talk like this: “the 201 of Tuesday”. Delay and plane may change, and everybody still knows which one is meant.', 'If the planned day moves over midnight, or the number is used twice on a day, the identity breaks.'],
+      ['An id without a meaning', 'Nothing that people say can break it. Number, day and plane become properties that may change.', 'Nobody at the airport knows the id. You still need a way to find the flight by number and day, and a rule for duplicates.']],
+    look: ['You asked who follows the flight, and for how long.', 'You separated the flight in the timetable from the flight of today.', 'You looked for something that could change against expectations.'],
+    twist: ['Because of a storm, the 201 of Tuesday leaves on Wednesday, one hour before the 201 of Wednesday.', 'In their speech, people manage with “yesterday’s 201”. In the program, the planned day still works if it never changes, and an id without a meaning works in any case. If you chose number and day, you should say clearly: the <em>planned</em> day, set once.'],
+    after: 'An identity that people use and an identity inside the program may live side by side.'
   }
 ];

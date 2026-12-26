@@ -44,5 +44,28 @@ public sealed class UnusualAmount([[IDistribution]] usualAmounts)
 }`,
     hints: ['the core only says what it needs.', 'what does the rule get?', 'the only question that you can ask it.', 'unusual means: hardly any payment is larger.'],
     after: 'The limit of one in a thousand is an example. In a real bank, it is a decision with an owner and a date.'
+  },
+  {
+    kind: 'spot', title: 'Half a page, and not more',
+    task: 'The domain vision statement of a company that predicts landslides. <b>Two</b> sentences don’t belong in it. Tap them.',
+    lines: [
+      'We warn villages before a slope begins to move.',
+      'Our model connects rain, soil and small movements into one estimate for each slope.',
+      'The data is stored in PostgreSQL and is backed up every night.',
+      'We would rather warn once too often than once too late.',
+      'Users can change the colors of the map and export it as a PDF.'],
+    flaws: [['PostgreSQL', 'True and useful, but it says nothing about what makes the model valuable. It belongs in the technical documentation.'], ['colors of the map', 'Every map can do this. If it stands beside the warning, nobody sees any more what matters.']],
+    fine: [['rather warn once too often', 'This sentence decides hundreds of small questions later. It belongs here.'], ['rain, soil and small movements', 'It describes the heart of the model in one line.']],
+    after: 'If a sentence could stand in the description of any other product, leave it out.'
+  },
+  {
+    kind: 'judge', title: 'How far do you go?',
+    task: 'In a program for wind farms, the core is the forecast of the power for tomorrow. It is spread over 14 classes in four projects, together with imports and reports. The team wants to bring it out. How far do you go this quarter?',
+    options: [
+      ['Mark it and write half a page', 'Two days of work. Everybody sees what is core, reviews become stricter there, and nothing breaks.', 'The forecast still depends on imports and reports. Each change is as slow as before.'],
+      ['Move it into its own project', 'The compiler shows every connection that shouldn’t be there. Afterwards, the core can be tested in seconds.', 'It costs weeks, and in this time nobody improves the forecast itself.']],
+    look: ['You began with the cheapest step, or you gave a reason to skip it.', 'You named the change that should become easier.', 'You planned when to look at it again.'],
+    twist: ['In autumn, a second team will work on forecasts for solar power.', 'Now somebody else needs parts of the core. This is a reason to separate it. But ask first which parts are really common: wind and sun may share less than it seems.'],
+    after: 'Distillation has steps, and each of them is useful on its own. You may stop after any of them.'
   }
 ];

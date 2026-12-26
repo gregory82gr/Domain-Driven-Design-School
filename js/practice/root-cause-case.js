@@ -76,5 +76,42 @@ public class AlarmFlood
     }
 }`,
     after: 'Think about it: what should happen if somebody calls Settle twice? There is no right answer in C#. You have to ask an operator.'
+  },
+  {
+    kind: 'spot', title: 'A way around the rule',
+    task: 'The aggregate <code>Exam</code> has a rule: after handing it in, no answer may change. The code compiles, and the test for <code>Answer</code> is green. <b>One</b> line lets the rule be broken from outside. Tap it.',
+    code: `
+public sealed class Exam
+{
+    private readonly Dictionary<int, string> _answers = [];
+    public bool IsHandedIn { get; private set; }
+    public IDictionary<int, string> Answers => _answers;
+    public int Count => _answers.Count;
+
+    public void Answer(int question, string text)
+    {
+        if (IsHandedIn) throw new InvalidOperationException("The exam has been handed in.");
+        _answers[question] = text;
+    }
+
+    public void HandIn()
+    {
+        if (_answers.Count == 0) throw new InvalidOperationException("An empty exam can’t be handed in.");
+        IsHandedIn = true;
+    }
+}`,
+    flaws: [['IDictionary<int, string> Answers', 'Whoever holds this dictionary can write <code>exam.Answers[3] = "new"</code>, even after the end. Return an <code>IReadOnlyDictionary</code>, better still a copy or a read-only wrapper.']],
+    fine: [['IsHandedIn { get; private set; }', 'Others may read it, and only the exam changes it.'], ['_answers[question] = text', 'The check stands above it. This is the only way that was intended.'], ['Dictionary<int, string> _answers', 'It is private. The question is who gives it away.']],
+    after: 'The rule was tested, and the test was right. It only tested the front door.'
+  },
+  {
+    kind: 'judge', title: 'Who may refuse?',
+    task: 'A volunteer fire brigade plans its shifts. Rules: at least four people in each shift, one of them a driver. People sign up and sign off by app. The aggregate is <code>Shift</code>. Somebody signs off, and only three are left. What does the shift do?',
+    options: [
+      ['It refuses to let them go', 'The rule says at least four. An aggregate that allows a broken state isn’t one.', 'The person is ill and won’t come. The software shows four names, and three people stand in front of the fire engine.'],
+      ['It accepts and says “not enough people”', 'The shift tells the truth. Somebody gets a warning and can look for a replacement.', 'Then “at least four” was no invariant. You need a state with a name and somebody who reacts to it.']],
+    look: ['You asked if the program can really prevent it.', 'You named the state in between.', 'You said which rule remains strict, for example at the start of a shift.'],
+    twist: ['The chief says: “With three, we don’t drive out. Then the neighbors take over.”', 'So there <em>is</em> a strict rule, at another place: a shift with three people can’t be <em>ready to drive</em>. Signing off stays possible, and <code>IsReady</code> becomes false. The model now says what the chief says.'],
+    after: 'Software can’t forbid reality. It can only say honestly what follows from it.'
   }
 ];

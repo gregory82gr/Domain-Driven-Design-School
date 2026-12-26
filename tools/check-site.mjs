@@ -19,7 +19,7 @@ const page = await open();
 // The first visit loads the app shell only: no content of any page.
 const early = await page.evaluate(() => performance.getEntriesByType('resource').map(e => new URL(e.name).pathname).filter(p => p.endsWith('.js') && !/\/sw\.js$/.test(p)));
 if (early.length > 8) problems.push(`Home loads ${early.length} scripts: ${early.join(', ')}`);
-const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/distinctions', '#/concepts', '#/critical', '#/origins', '#/hidden-questions', '#/questions',
+const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/distinctions', '#/concepts', '#/critical', '#/origins', '#/hidden-questions', '#/questions', '#/practice',
   ...DDD.sections.map(s => '#/' + s.id),
   ...DDD.sections.filter(s => s.id === 'tactical').map(s => `#/${s.id}/test`),
   ...Object.values(DDD.patterns).map(p => `#/${p.section}/${p.id}`)]);
@@ -168,7 +168,7 @@ async function takeTest(sec) {
     const walk = x => {
       if (typeof x === 'string') { for (const m of x.matchAll(/href="#\/([^"]*)"/g)) {
         const [a, b] = m[1].split('/');
-        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical', 'origins', 'hidden-questions', 'questions', 'history'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
+        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical', 'origins', 'hidden-questions', 'questions', 'practice', 'history'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
         if (!ok) out.add(m[0]);
       } } else if (x && typeof x === 'object' && !seen.has(x)) { seen.add(x); Object.values(x).forEach(walk); }
     };
@@ -240,9 +240,9 @@ async function takeTest(sec) {
   for (const id of ids) {
     await page.evaluate(i => { location.hash = `#/${DDD.pageFiles[i].section}/${i}/practice`; }, id);
     await page.waitForSelector(`.tab.active[href$="/${id}/practice"]`);
-    const steps = await page.evaluate(i => DDD.practice[i].map(s => ({ kind: s.kind, n: (s.missing || s.messages || s.items || s.solution || []).length, solution: s.solution })), id);
+    const steps = await page.evaluate(i => DDD.practice[i].map(s => ({ kind: s.kind, n: (s.missing || s.messages || s.items || s.flaws || s.solution || []).length, solution: s.solution })), id);
     for (const [i, s] of steps.entries()) {
-      const box = page.locator('.tab-panel:not([hidden]) .pr-step').nth(i);
+      const box = page.locator(`.tab-panel:not([hidden]) .pr-step[data-step="${i}"]`);
       if (!await box.evaluate(d => d.open)) await box.locator('summary').click();
       if (s.kind === 'draw' || s.kind === 'sequence') {
         const target = name => box.locator('.uml-node, .pr-life').and(page.locator(`[aria-label=${JSON.stringify(name)}]`));
@@ -252,12 +252,18 @@ async function takeTest(sec) {
           for (const name of names) await target(name).dispatchEvent('click');
           if (!await box.locator('.feedback.ok').count()) { problems.push(`${id}, step ${i + 1}: arrow ${k + 1} is not accepted (${names.join(' to ')})`); break; }
         }
-      } else if (['sort', 'order', 'timeline', 'circuit'].includes(s.kind)) {
+      } else if (['sort', 'order', 'timeline', 'spot'].includes(s.kind)) {
         for (let k = 0; k < s.n; k++) {
           await box.locator('button', { hasText: 'Show me the next' }).click();
           for (let taps = 0; taps < 4 && await box.locator('.tip').count(); taps++) await box.locator('.tip').first().click();
         }
       } else if (s.kind === 'gaps') await box.locator('button', { hasText: 'Show the answers' }).click();
+      else if (s.kind === 'judge') {
+        if (await box.locator('button', { hasText: 'Compare' }).isEnabled()) problems.push(`${id}, step ${i + 1} compares before a decision`);
+        await box.locator('.pr-choices button').first().click();
+        await box.locator('button', { hasText: 'Compare' }).click();
+        await box.locator('button', { hasText: 'I stay with my decision' }).click();
+      }
       else { await box.locator('textarea').fill(s.solution); await box.locator('button', { hasText: 'Check' }).click(); }
       if (!(await store(id))[i]) problems.push(`${id}, step ${i + 1} can't be finished`);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

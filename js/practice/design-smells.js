@@ -77,5 +77,28 @@ namespace Warehouse
 }`,
     hints: ['sales knows only one thing here: the money has arrived.', 'the two share a number, and nothing else.', 'when is it too late to send it?', 'in the warehouse, a paid order has another name.', 'pack only what hasn’t left yet.'],
     after: 'Nobody can say “done” any more, and nobody misses it. The question was always: paid, or sent?'
+  },
+  {
+    kind: 'spot', title: 'A diagnosis that goes too fast',
+    task: 'A team writes down its smells and the causes. In <b>two</b> lines, it jumps from the smell to a cure without evidence. Tap them.',
+    lines: [
+      'Rigidity: a new tax rate changes 14 files. We looked: the number stands in all of them.',
+      'Opacity: nobody understands the class Tariff, so we rewrite it.',
+      'Fragility: the calendar breaks when we change the prices. Both read the same global variable.',
+      'Repetition: two classes have the same six lines, so we create a common base class.',
+      'Viscosity: the tests take 40 minutes, and we measured that 35 of them are the start of the database.'],
+    flaws: [['so we rewrite it', 'Why can’t anybody understand it? Perhaps an idea has no name. Then the new version will be just as dark.'], ['so we create a common base class', 'Do the two classes say the same thing, or do they only look alike? If they change for different reasons, the base class ties them together.']],
+    fine: [['We looked', 'Smell, evidence, cause. In this order.'], ['the same global variable', 'Found and named. It is a technical cause.'], ['we measured', 'A number instead of a feeling.']],
+    after: 'The little word “so” is dangerous. Between a smell and a cure there should be a question.'
+  },
+  {
+    kind: 'judge', title: 'Three smells, one afternoon',
+    task: 'The class <code>Booking</code> of a campsite is hard to change, breaks in unexpected places, and has a condition with five parts that nobody can explain. You have one free afternoon. Where do you begin?',
+    options: [
+      ['With the condition', 'It is small, and it may be the key. If an expert tells you its name, you may also understand why the rest is so stiff.', 'You need somebody who knows it. If the expert isn’t there, the afternoon is over.'],
+      ['With tests around the class', 'Fragility means that you can’t trust any change. A few tests that show today’s behavior make every later step safer.', 'After the afternoon, the class is exactly as stiff and as dark as before. You only know more precisely how.']],
+    look: ['You looked for a common cause of all three.', 'You chose something that is finished after one afternoon.', 'You said what you would do next with the result.'],
+    twist: ['The owner of the campsite passes by, looks at the condition and says: “Ah, those are the permanent guests. They have their own rules.”', 'So <code>Booking</code> contains two kinds of guests, and only one of them has a name. This explains all three smells at once: the darkness, the stiffness and the surprises. The tests are still a good idea, and now you know which ones.'],
+    after: 'Smells often come in groups. Look for the one sentence that explains the whole group.'
   }
 ];
