@@ -71,6 +71,28 @@ DDD.distinctions = [
       ['Deleting a unit deletes its rows in <code>Cases</code>', 'isB', 'A rule of the database about rows. Would an expert ever delete a unit?']]
   },
   {
+    id: 'rigidity-fragility', cat: 'big', a: 'Rigidity', b: 'Fragility', pages: ['design-smells'],
+    ask: 'Did you know about the other places before you changed something?',
+    isA: 'One change forces many others. You see the work, and there is a lot of it.',
+    isB: 'One change breaks something elsewhere. You find out afterwards, often from a user.',
+    cost: 'Against rigidity, people estimate more time. This doesn’t help against fragility, because nobody knows where to look.',
+    cases: [
+      ['A new parameter, and the compiler reports 40 errors', 'isA', 'It is annoying, but nothing stays hidden.'],
+      ['Payroll changes a flag, and people are missing in the crew planning', 'isB', 'Nobody expected a connection. Two meanings shared one word.'],
+      ['A new mail library changes 60 files', 'isA', 'Everything depends on the library directly.']]
+  },
+  {
+    id: 'repetition-needless', cat: 'big', a: 'Needless repetition', b: 'Two things that look alike', pages: ['design-smells'],
+    ask: 'If one of them changes, must the other one change too, for the same reason?',
+    isA: 'One piece of knowledge in several places. Give it one home.',
+    isB: 'Two pieces of knowledge that have the same form today. Leave them apart.',
+    cost: 'If you merge two things that only look alike, you tie two parts of the business together. If you leave one rule in five places, one of them will be forgotten.',
+    cases: [
+      ['The limit for a refund is in the screen and in the import', 'isA', 'One rule. If it changes, both have to change.'],
+      ['Shop and warehouse both have a Product with a number and a name', 'isB', 'They change for different people and different reasons.'],
+      ['Twelve lines for “try again after an error” in seven classes', 'isA', 'Technical knowledge can be repeated needlessly, too.']]
+  },
+  {
     id: 'essential-accidental', cat: 'big', a: 'Essential complexity', b: 'Accidental complexity', pages: ['when-ddd'],
     ask: 'Would it still be there with perfect tools?',
     isA: 'It is in the problem: rules, exceptions, contradictions between people.',

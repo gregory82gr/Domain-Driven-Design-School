@@ -270,6 +270,7 @@ public static class StayOrSplit
         'The price is the lost transaction and the partial failure.',
         'Decide for each context, take out one at a time, and write down when you will look again.'
       ],
+      next: 'whole-on-one-page'
     },
     quiz: [
       { q: 'A shop with one team is too slow in November. What do you try first?', options: ['A service of its own for each context', 'More copies of the same program', 'A separate database for each table', 'A new team for each of the modules'], answer: 1, explain: 'It is about load, and copies answer it without dividing anything. Measure first, because sometimes an index is enough.' },

@@ -48,6 +48,7 @@ window.DDD = window.DDD || {};
         { name: 'Integration events and their versions', page: 'integration-events', also: ['contract-versions'], say: 'Every system that sends messages needs contracts. DDD adds the question which words may cross the border.', route: [['practice', 'messages between systems'], [BESIDE, 'protects the language on both sides']] },
         { name: 'Eventual consistency', page: 'eventual-consistency', say: 'A property of distributed data.', route: [['before', 'distributed databases'], [BESIDE, 'an answer to: must it be true at once?']] },
         { name: 'Optimistic concurrency', page: 'concurrency', say: 'A version number that notices that somebody else was faster.', route: [['before', 'databases'], ['2002', 'Fowler: Optimistic Offline Lock'], [BESIDE, 'one version for the whole aggregate']] },
+        { name: 'Design smells', page: 'design-smells', say: 'Seven symptoms of a design that is hard to change. They say that something is wrong, and DDD can help to find out if the cause lies in a meaning.', route: [['1999', 'Fowler’s book on refactoring makes smells in code well known'], ['2003', 'Martin: seven smells of a design'], [BESIDE, 'a way to notice a missing border or a rule without a home']] },
         { name: 'Microservices', page: 'context-to-service', say: 'A way to run and deliver software. A bounded context can become a service, and it doesn’t have to.', route: [['2014', 'Lewis and Fowler describe the style'], [BESIDE, 'bounded contexts help to find the borders']] }
       ] }
   ];

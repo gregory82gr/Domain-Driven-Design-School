@@ -294,7 +294,7 @@
           h('li', null, h('a', { href: '#/distinctions' }, 'tell apart ideas'), ' that look alike,'),
           h('li', null, 'know ', h('a', { href: '#/origins' }, 'where each idea comes from'), ', and what is not DDD at all,'),
           h('li', null, 'notice ', h('a', { href: '#/hidden-questions' }, 'where a reasonable thought goes wrong'), ','),
-          h('li', null, 'look for the cause behind a symptom, as a good doctor does.')),
+          h('li', null, 'look for ', h('a', { href: '#/whole/design-smells' }, 'the cause behind a symptom'), ', as a good doctor does.')),
         h('p', null, 'Together they are a kind of judgment, and even experienced people sometimes lack it.'),
         h('p', null, h('b', null, 'This is the aim, and not a result.'), ' Whether the school achieves it is not known yet.')),
       h('div', { class: 'card news-card c-cyan' },
@@ -363,7 +363,7 @@
       h('header', { class: 'pattern-head' }, h('h1', null, 'All DDD concepts'),
         h('p', { class: 'lead' }, 'The standard terms, by the part of design they belong to. A name in bold is a lesson. The words under it are explained in the glossary.'),
         h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/origins' }, 'From DDD or not?'), ' shows the route of every idea.')),
-      ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
+      ...DDD.sections.filter(s => s.id !== 'labs' && !s.synthesis).map(sec => h('section', { class: 'panel concepts c-' + sec.color },
         h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)), h('p', { class: 'muted' }, sec.subtitle),
         h('div', { class: 'concept-grid' }, ...sec.groups.map(g => h('div', null, h('h3', null, g.name),
           h('ul', null, ...g.patterns.map(([id, name]) => {
