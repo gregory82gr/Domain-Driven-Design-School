@@ -36,5 +36,28 @@ public sealed record AccountBalance(decimal Booked, decimal [[Reserved]])
 }`,
     hints: ['the word of the expert for money that is held back.', 'the word for what can still be used.', 'reserved money can’t be used.', '“exactly what is available” is allowed.'],
     after: 'The last gap is a typical question that nobody asks: is the exact amount still allowed? Now the answer is in the code.'
+  },
+  {
+    kind: 'spot', title: 'Hidden guesses',
+    task: 'From the plan of a project for blood donations. In <b>two</b> sentences, a guess is dressed up as a fact. Tap them.',
+    lines: [
+      'A donor has to wait between two donations. Dr. Lind gave us the table with the periods.',
+      '“Active donor” obviously means: has an account.',
+      'We asked two nurses what they do when a donor feels unwell, and wrote down both answers.',
+      'We don’t know yet if a canceled appointment counts. Question for Monday.',
+      'The blood group never changes, so we don’t need to ask who may correct it.'],
+    flaws: [['obviously means', '“Obviously” is a warning sign. For the doctors, an active donor may be somebody who has donated in the last two years.'], ['never changes', 'Perhaps the group doesn’t change, but the entry can be wrong. Who may correct it, and who has to be told, is an important rule in this domain.']],
+    fine: [['Question for Monday', 'This one is honest. An open question with a date is the opposite of a hidden guess.'], ['wrote down both answers', 'Two answers are not a mistake. They are material for the next conversation.']],
+    after: 'Look for “obviously”, “of course” and “never”. They often stand where somebody should have asked.'
+  },
+  {
+    kind: 'judge', title: 'Three weeks until the date',
+    task: 'A team builds the software for the dosing pump of a hospital laboratory. The date is in three weeks. Two rules about the maximum dose contradict each other in the documents. The project lead says: “Take the stricter one, we’ll talk about meanings later.” What do you do?',
+    options: [
+      ['Take the stricter rule and note it', 'The stricter one looks safe, the date can be kept, and the open question stays visible in a list.', '“Stricter” is itself a guess. For some patients too little can be as bad as too much.'],
+      ['Stop this part until somebody answers', 'It is one conversation, and the mistake could hurt somebody. Everything else can go on in the meantime.', 'If the expert is away for ten days, the date is lost, and you need the courage to say so today.']],
+    look: ['You said what could happen if the guess is wrong.', 'You didn’t stop the whole project, only this rule.', 'You named the person who can answer.'],
+    twist: ['The expert says on the phone: “Both rules are right. One is for adults, one is for children.”', 'So there never was a stricter rule. There were two cases, and the documents had lost the word that separates them. A note in a list would have hidden this.'],
+    after: 'How much care is enough depends on the price of the mistake, and not on the size of the project.'
   }
 ];

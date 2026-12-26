@@ -44,5 +44,43 @@ public static class IncidentMatching
         && second.Began - first.Ended <= TimeSpan.FromMinutes(30);
 }`,
     after: 'What if the caller swaps the two floods? The difference becomes negative and the answer is always yes. Would you sort them, or refuse?'
+  },
+  {
+    kind: 'spot', title: 'A service that does too much',
+    task: 'A domain service calculates if two people can be a pair in a dance class. <b>Two</b> lines don’t belong in a domain service. Tap them.',
+    code: `
+public sealed class Dancer(Guid id, int level)
+{
+    public Guid Id { get; } = id;
+    public int Level { get; } = level;
+    public Guid? PartnerId { get; set; }
+}
+
+public interface IDancers { Dancer Find(Guid id); }
+
+public sealed class PairMatching(IDancers dancers)
+{
+    public bool CanDanceTogether(Dancer a, Guid otherId)
+    {
+        var b = dancers.Find(otherId);
+        if (a.Id == b.Id) return false;
+        if (Math.Abs(a.Level - b.Level) > 1) return false;
+        a.PartnerId = b.Id;
+        return true;
+    }
+}`,
+    flaws: [['dancers.Find(otherId)', 'Loading is the work of the application service. The domain service should get both dancers and only decide.'], ['a.PartnerId = b.Id', 'The method asks “can they?” and quietly changes one of them. The dancer should do this through a method of its own.']],
+    fine: [['Math.Abs(a.Level', 'This is the rule. It needs two dancers and belongs to neither of them alone.'], ['a.Id == b.Id', 'Nobody dances with themselves. Part of the rule.'], ['Guid? PartnerId { get; set; }', 'An open setter is no good idea, but it isn’t in the service. It made the mistake below possible.']],
+    after: 'Without the two lines, the class has no constructor parameter and no state left: <code>static bool CanDanceTogether(Dancer a, Dancer b)</code>.'
+  },
+  {
+    kind: 'judge', title: 'Where does the price come from?',
+    task: 'A company rents tents. The price depends on the tent, the season, and how many the customer has rented this year. Where do you put the calculation?',
+    options: [
+      ['A domain service <code>Pricing</code>', 'The rule needs three things, and none of them is its natural home. The class has a name that the sales people use.', 'It attracts more: discounts, vouchers, taxes. Without care, all rules move there, and the tent knows only its color.'],
+      ['Into <code>Rental</code>, with parameters', 'The rental is what costs something. It gets season and number and knows its price from then on.', 'The rental has to know rules about seasons and loyal customers that have nothing to do with it.']],
+    look: ['You first looked for an object that could do it.', 'You separated calculating the price from storing it.', 'You kept loading from the database out of both answers.'],
+    twist: ['The website should show a price before anybody rents anything.', 'Now there is no rental yet that could be asked. This speaks for a calculation of its own, whose result the rental later stores as an agreed price.'],
+    after: 'A domain service isn’t a second choice. It is only not the first question.'
   }
 ];

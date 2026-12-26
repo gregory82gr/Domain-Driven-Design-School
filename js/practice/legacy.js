@@ -51,5 +51,45 @@ public static class LateFee
       ['Names are cut off after 30 characters', 'leave', 'A limit of the old screen.'],
       ['On the last working day of the month, bookings close at noon', 'keep', 'Accounting needs it. Nobody would have mentioned it.']],
     after: 'You couldn’t have known any of these answers from the code alone. For each one you need a question to a person or a look at the data.'
+  },
+  {
+    kind: 'spot', title: 'The new area gets old',
+    task: 'A team grows a clean area <code>Returns</code> beside an old shop system. <b>Two</b> lines let the old world into it. Tap them.',
+    code: `
+namespace OldShop
+{
+    public static class Db { public static string CurrentUser = ""; }
+    public sealed class ORDER_HDR { public int ORD_NO; public string STAT = ""; }
+}
+
+namespace Returns
+{
+    public sealed record OrderNumber(int Value);
+    public sealed record ReturnRequest(OrderNumber Order, string Reason);
+
+    public static class OrderTranslator
+    {
+        public static OrderNumber Number(OldShop.ORDER_HDR old) => new(old.ORD_NO);
+    }
+
+    public sealed class ReturnPolicy
+    {
+        public bool IsAllowed(OldShop.ORDER_HDR order) => order.STAT is "S" or "S2";
+        public string DecidedBy() => OldShop.Db.CurrentUser;
+    }
+}`,
+    flaws: [['bool IsAllowed', 'The rule knows a class of the old system and its codes. What does “S2” mean? The translator should turn it into a word such as <code>WasShipped</code>.'], ['string DecidedBy', 'A global variable of the old system in the middle of the new rule. In a test, the result depends on who was there before.']],
+    fine: [['class OrderTranslator', 'This class is allowed to know the old world. That is its work.'], ['OrderNumber Number(', 'The old class goes in, a new value comes out. This is the border.'], ['class ORDER_HDR', 'The old system may look like this. It should only stay on its side.']],
+    after: 'Search for <code>OldShop.</code> in the new area. Only the translator should appear.'
+  },
+  {
+    kind: 'judge', title: 'Rewrite, or grow around it?',
+    task: 'The software of a ferry company is 15 years old. Changes take months, and two people still understand it. The management offers a budget for a complete rewrite in one year. Do you accept?',
+    options: [
+      ['No, step by step', 'Every few weeks, something useful goes live, and the old system keeps running. If the money ends, you keep what is finished.', 'For years, two systems live side by side with bridges between them. The management wanted an end, and you offer them a path.'],
+      ['Yes, but with a smaller goal', 'A budget like this comes once. If you first find out what nobody uses any more, the new system may be half as large.', 'During the year, the old system has to change as well, and the new one runs after it. The most difficult rules appear at the end.']],
+    look: ['You asked what hurts the company most.', 'You thought of the two people and their knowledge.', 'You offered the management something visible in the first three months.'],
+    twist: ['One of the two people will retire in eight months.', 'The knowledge has a date, and this matters more than any plan. Whatever you decide, begin with them: tests that show what the system does, and conversations about the reasons.'],
+    after: 'The greatest risk is rarely the old code. It is what only one person knows about it.'
   }
 ];

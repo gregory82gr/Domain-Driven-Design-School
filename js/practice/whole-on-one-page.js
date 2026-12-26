@@ -57,5 +57,28 @@ namespace CashDesk
 }`,
     hints: ['the loan has to remember that it was done.', 'refuse if it did <b>not</b> happen.', 'compare with the last day on which the book may be returned.', 'the cash desk needs only a number of days, not the whole loan.'],
     after: 'The price is in one context, and the meaning of “late” in the other one. Each can change without the other.'
+  },
+  {
+    kind: 'spot', title: 'The wrong floor',
+    task: 'A hospital looks for the causes of its pains. In <b>two</b> lines, the cure is on another level than the cause. Tap them.',
+    lines: [
+      'The list of patients is slow, because an index is missing. We add the index.',
+      '“Discharged” means two things for doctors and accountants. We add a cache.',
+      'A bed was given away twice, because nobody refuses the second time. The ward now refuses.',
+      'The nightly job stops at an empty file. We call a workshop about the ubiquitous language.',
+      'The import goes around the rule. It now uses the same method as the page.'],
+    flaws: [['We add a cache', 'The cause is in the meaning, the cure is in the program. The two departments will now contradict each other faster.'], ['We call a workshop', 'The other way round. Nobody has misunderstood a word here. Repair the job.']],
+    fine: [['an index is missing', 'Cause and cure are both in the program.'], ['now refuses', 'A rule had no guard, and now it has one.'], ['uses the same method', 'The second door is closed. Rule and object fit together.']],
+    after: 'A cure on the wrong level isn’t useless because it is bad. It is useless because it doesn’t reach the cause.'
+  },
+  {
+    kind: 'judge', title: 'How far down do you go?',
+    task: 'In a bank, transfers are sometimes shown twice on the page. The pain is real, customers call. You find a quick repair in the page: hide lines with the same number. You suspect that the cause is deeper, but you have no proof. What do you do today?',
+    options: [
+      ['Repair the page today', 'Customers stop worrying this evening. It is an hour of work, and you can go on looking tomorrow without pressure.', 'If a transfer was really carried out twice, you have just hidden the evidence.'],
+      ['First find out what is stored', 'You need to know if it is shown twice or booked twice. That is one query and perhaps two hours.', 'Until then, the telephone keeps ringing, and somebody will ask why the simple repair isn’t there yet.']],
+    look: ['You separated “shown twice” from “booked twice”.', 'You said what the quick repair would hide.', 'You gave the next step a time.'],
+    twist: ['The query shows: 3 of 200 double lines are real double bookings.', 'Two different pains had the same face. For 197, a repair in the page is enough. For three, money has moved, and a rule without a guard needs a home. With the quick repair alone, nobody would have found the three.'],
+    after: 'A quick repair is fine if you know what it covers up.'
   }
 ];

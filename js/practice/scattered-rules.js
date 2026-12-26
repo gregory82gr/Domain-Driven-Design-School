@@ -56,5 +56,45 @@ public class Pump
     }
 }`,
     after: 'What should happen if somebody locks a pump that is running? The code allows it. That is a question for an expert, and now you know where the answer will go.'
+  },
+  {
+    kind: 'spot', title: 'Who else knows the rule?',
+    task: 'The rule of a car rental: a driver must be at least 21. The class <code>Rental</code> keeps it. In <b>two</b> lines, the rule has escaped again. Tap them.',
+    code: `
+public sealed class Rental
+{
+    private const int MinimumAge = 21;
+    public int DriverAge { get; }
+
+    public Rental(int driverAge)
+    {
+        if (driverAge < MinimumAge) throw new ArgumentException("The driver is too young.");
+        DriverAge = driverAge;
+    }
+}
+
+public static class Screens
+{
+    public static string AgeHint() => "Please enter the age of the driver.";
+    public static bool ShowInsurance(int age) => age >= 21;
+}
+
+public static class NightlyJob
+{
+    public static int CountInvalid(IEnumerable<int> ages) => ages.Count(a => a < 21);
+}`,
+    flaws: [['ShowInsurance', 'The screen has its own copy of 21. When the rule becomes 23, the screen will offer something that the model refuses.'], ['CountInvalid', 'The nightly job has a third copy. It also shows that nobody trusted the first one.']],
+    fine: [['MinimumAge = 21', 'This is the home of the rule. The number has to stand somewhere, and here it has a name.'], ['driverAge < MinimumAge', 'This is where the rule is kept.'], ['AgeHint', 'A hint for the user contains no rule.']],
+    after: 'A screen may help the user early. Then it should ask the model, for example <code>Rental.IsOldEnough(age)</code>, and not calculate by itself.'
+  },
+  {
+    kind: 'judge', title: 'Where does this rule live?',
+    task: 'An online shop has this rule: “Orders over 1,000 € are checked by a person.” It is in the web page, in the import and in a stored procedure of the database. All three agree today. What do you do?',
+    options: [
+      ['Give it one home now', 'Three copies agree only until the next change. As long as they agree, moving the rule is easy, because you don’t have to ask which copy is right.', 'You change three places that work. The import and the procedure may have users whom nobody remembers.'],
+      ['Wait until the rule changes', 'Nothing is broken. On the day of a change you must touch all three places anyway, and then you know what the new home needs.', 'On that day you are in a hurry. The usual result is a change in two of three places.']],
+    look: ['You asked how often the rule changes.', 'You thought about who calls the stored procedure.', 'You wrote a test for the rule before moving it, or at least a note of all three places.'],
+    twist: ['The law changes: from March the limit depends on the country.', 'The change is here, so waiting has lost its best argument. The rule is also growing: a number becomes a table with countries. Three copies of a table will not agree for long.'],
+    after: 'Not every rule must move today. But write down where the copies are.'
   }
 ];

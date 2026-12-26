@@ -34,6 +34,7 @@ DDD.help = [
   <li><b>Companion</b>: this mark means that a pattern, such as outbox or saga, is often used with DDD but comes from <a href="#/technical">somewhere else</a>.</li>
   <li><b>Fine distinctions</b>: <a href="#/distinctions">pairs of concepts</a> that are easy to confuse. The ones that belong to a lesson also appear inside it.</li>
   <li><b>Open questions</b>: <a href="#/questions">design questions</a> without one right answer. You decide, and then you meet the strongest argument against you.</li>
+  <li><b>Practice by level</b>: <a href="#/practice">all exercises</a>, from recognizing something to judging a case.</li>
   <li><b>Sources</b>: every lesson ends with the places to read on, and to cite.</li>
   <li><b>In critical systems</b>: a box in every lesson about what the idea offers there, and where its limits are. <a href="#/critical">All of them on one page</a>.</li>
   <li><b>Mixed test</b>: ten random questions from the quizzes of a section, when it has enough of them.</li>
@@ -59,8 +60,11 @@ DDD.help = [
   <li><b>Sort them</b> and <b>Put them in order</b>: tap the group a sentence belongs to, or the step that comes next.</li>
   <li><b>Fill the gaps</b>: type the missing words of a small C# example. <b>Check</b> gives a hint for every gap that is still open.</li>
   <li><b>Write it yourself</b>: write one small class. <b>Check</b> marks the parts it finds.</li>
+  <li><b>Find the flaw</b>: code that compiles, or sentences that sound good. Tap the line where something is wrong. Tap any other line, and often you read why it is all right.</li>
+  <li><b>Judge a case</b>: decide, write down why, and compare. Then a new fact arrives, and you decide again. There is no right answer. Our arguments are only there to be compared with yours.</li>
 </ul>
-<p>The app has no C# compiler, so the last kind only <b>looks for the parts</b> of the answer in your text. It can miss a correct answer that is written in another way. Open <b>Show a solution</b>, compare, and mark the step as done yourself. For the real compiler and real tests, there is the <a href="#/labs">project</a>.</p>` },
+<p>The steps go from level 1 to level 5: recognize, complete, write, find the flaw, judge. Most lessons don\u2019t use all five. <a href="#/practice">Practice by level</a> shows every exercise, and what you have done.</p>
+<p>The app has no C# compiler, so <b>Write it yourself</b> only <b>looks for the parts</b> of the answer in your text. It can miss a correct answer that is written in another way. Open <b>Show a solution</b>, compare, and mark the step as done yourself. For the real compiler and real tests, there is the <a href="#/labs">project</a>.</p>` },
 
   { id: 'quiz', icon: '\u2713', title: 'Quizzes and progress', html: `
 <ul>

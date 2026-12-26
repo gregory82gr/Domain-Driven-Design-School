@@ -51,5 +51,41 @@ public sealed class MeasurementMapping : [[IEntityTypeConfiguration]]<Measuremen
       ['Compare everything with the original', 'Here it is again. Is it the same?'],
       ['Ask it for something forbidden', 'The data is right. And the rules?']],
     after: 'The last step shows that a complete aggregate came back and not just its data.'
+  },
+  {
+    kind: 'spot', title: 'The model bends',
+    task: 'A team stores its aggregate with an ORM. <b>Two</b> lines are only there because the database is “easier” with them, and both harm the model. Tap them.',
+    code: `
+public sealed class Voyage
+{
+    private readonly List<string> _ports = [];
+
+    private Voyage() { }                       // for the ORM
+    public Voyage(Guid id, string firstPort) { Id = id; _ports.Add(firstPort); }
+
+    public Guid Id { get; private set; }
+    public IReadOnlyList<string> Ports => _ports.AsReadOnly();
+    public string PortsAsText { get; set; } = "";
+    public bool IsOver { get; set; }           // so that it can be loaded
+
+    public void Finish()
+    {
+        if (_ports.Count < 2) throw new InvalidOperationException("A voyage needs two ports.");
+        IsOver = true;
+    }
+}`,
+    flaws: [['PortsAsText', 'A second copy of the ports, only for a column. It can contradict the list. A conversion in the mapping does the same without touching the model.'], ['so that it can be loaded', 'The setter is open to everybody, and <code>voyage.IsOver = true</code> goes around the rule. EF Core can write private setters.']],
+    fine: [['private Voyage() { }', 'A small and usual concession. It is private, so nobody else can create a half-finished voyage.'], ['Guid Id { get; private set; }', 'Private setters are fine. EF Core can use them.'], ['IsOver = true', 'The rule stands above it. This is the intended way.']],
+    after: 'The mapping adapts to the model. If the model gets public members “for the database”, look at the mapping again.'
+  },
+  {
+    kind: 'judge', title: 'The slow page',
+    task: 'An order with its 300 lines is loaded completely to change the delivery date. It takes 400 ms. A colleague wants to switch on lazy loading, so that the lines are loaded only when somebody needs them. What do you think?',
+    options: [
+      ['No, load the whole aggregate', 'An aggregate is loaded and saved as a whole. Its rules can rely on everything being there, and nobody is surprised by hidden queries.', '400 ms remain 400 ms, and the users won’t be satisfied by an explanation.'],
+      ['Ask if the lines belong inside', 'If changing the date needs no line, perhaps date and lines are two things. A smaller aggregate is fast without tricks.', 'It is a real change of the model because of a slow page. You have to check which rules connect the two.']],
+    look: ['You measured, or wanted to measure, where the 400 ms come from.', 'You asked which rule needs the lines.', 'You saw lazy loading as a hint and not as the solution.'],
+    twist: ['There is a rule: “An express order has at most 20 lines, and its date may not be changed.”', 'Now something connects the lines, the kind of delivery and the date. But the date itself needs only one bit: is it express? This can stand in the order. The rule survives a division if you put it into words carefully.'],
+    after: 'A slow aggregate often asks a question about its border.'
   }
 ];

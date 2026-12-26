@@ -39,5 +39,29 @@ public static class PriceUpcaster
       ['A better description in the documentation, the meaning is the same', 'same', 'Nothing has changed in the message.'],
       ['<code>shippedAt</code> now means “planned for” instead of “has left”', 'new', 'That is even a different event.']],
     after: 'The last one deserves its own name: <code>ShipmentPlanned</code>.'
+  },
+  {
+    kind: 'spot', title: 'A change with consequences',
+    task: 'The message <code>BookingConfirmed</code> has been sent for a year, and three teams read it. Somebody has edited version 1 instead of adding version 2. <b>Two</b> of the marked changes break a receiver. Tap them.',
+    code: `
+public sealed record BookingConfirmedV1(
+    Guid BookingId,
+    string Guest,
+    DateTimeOffset ArrivalAt,      // was: DateOnly Arrival
+    decimal Total,                 // was: with tax, now without
+    string? Remark = null);        // new, may be missing`,
+    flaws: [['ArrivalAt', 'Another name and another type. Whoever reads <code>Arrival</code> finds nothing any more.'], ['decimal Total', 'The more dangerous one: everything still works, and all amounts are wrong. No program notices a new meaning.']],
+    fine: [['string? Remark', 'A new optional field. Receivers that don’t know it can ignore it.'], ['Guid BookingId', 'Unchanged.'], ['string Guest', 'Unchanged.']],
+    after: 'A new name breaks loudly. A new meaning breaks silently. Both need a new version.'
+  },
+  {
+    kind: 'judge', title: 'The last reader of the old version',
+    task: 'You have been sending version 1 and version 2 for eight months. Five of six receivers have moved. The sixth is a partner company that “will do it soon”. Each change costs you double work. What do you do?',
+    options: [
+      ['Set a date and switch V1 off', 'Without a date, “soon” never comes. An announcement three months ahead is fair, and everybody can plan.', 'If they don’t make it, their system stops, and your company loses a partner or gets an angry call.'],
+      ['Translate for them at the edge', 'Your own code knows only V2. A small translator makes V1 out of it, and the partner notices nothing.', 'You maintain something that is their work, and they have no reason to hurry any more.']],
+    look: ['You wanted to know who the partner is and what depends on them.', 'You freed your own model from V1 in any case.', 'You found a way to see if somebody still reads V1.'],
+    twist: ['The logs show that the partner has read no message for six weeks.', 'Perhaps they have moved without saying so. Perhaps something is broken on their side. One phone call is cheaper than any translator, and it should come before the switch.'],
+    after: 'Expand, move, contract: the third step is the one that is usually forgotten. Plan it together with the first.'
   }
 ];

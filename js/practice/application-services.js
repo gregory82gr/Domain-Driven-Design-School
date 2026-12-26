@@ -72,5 +72,44 @@ public sealed class ReturnBookHandler(IBooks books)
     }
 }`,
     after: 'If the book is late, a fee is due. Where does this rule go? Not here.'
+  },
+  {
+    kind: 'spot', title: 'A decision in the wrong place',
+    task: 'A use case: somebody registers for a marathon. <b>One</b> line decides a business rule that the model should decide. Tap it.',
+    code: `
+public sealed class Race(int maxRunners, DateOnly day)
+{
+    private readonly List<Guid> _runners = [];
+    public int Count => _runners.Count;
+    public int MaxRunners { get; } = maxRunners;
+    public DateOnly Day { get; } = day;
+    public void Register(Guid runner) => _runners.Add(runner);
+}
+
+public interface IRaces { Race? Find(Guid id); void Save(); }
+
+public sealed class RegisterHandler(IRaces races)
+{
+    public void Handle(Guid raceId, Guid runner)
+    {
+        var race = races.Find(raceId) ?? throw new KeyNotFoundException("No such race.");
+        if (race.Count >= race.MaxRunners) throw new InvalidOperationException("The race is full.");
+        race.Register(runner);
+        races.Save();
+    }
+}`,
+    flaws: [['race.Count >= race.MaxRunners', 'The race knows both numbers and could refuse by itself. When a second use case, such as an import, calls <code>Register</code>, the check will be missing.']],
+    fine: [['KeyNotFoundException', 'If the race doesn’t exist, there is no model that could answer. This check belongs here.'], ['races.Save()', 'Saving is the work of the use case.'], ['void Register(Guid runner)', 'This is where the check is missing. Now tap the line where it stands instead.']],
+    after: 'After the move, the handler has three lines: load, ask, save. That it looks boring is a good sign.'
+  },
+  {
+    kind: 'judge', title: 'A service for a service?',
+    task: 'Closing an account needs: load the account, check open transfers, close it, send a letter. A second use case, “move to another bank”, needs the same steps and two more. How do you avoid writing the steps twice?',
+    options: [
+      ['The second use case calls the first', 'No line is written twice. If closing changes, moving follows automatically.', 'One use case now runs inside another. Who saves, who sends the letter, and what happens if the second half fails?'],
+      ['Both are written out, the rules are in the model', 'Each use case can be read from top to bottom. What must not exist twice, the rules, is in <code>Account</code> anyway.', 'Four lines look the same. If the letter changes, somebody has to think of both.']],
+    look: ['You distinguished between repeated steps and repeated rules.', 'You thought about one transaction for each use case.', 'You looked at the letter separately.'],
+    twist: ['When moving, the customer should get a different letter.', 'The two use cases begin to separate. If one called the other, it would need a switch now: “but without the letter”. The four similar lines were a coincidence, and not a rule.'],
+    after: 'Two pieces of code that look alike aren’t yet the same. Ask if they change for the same reason.'
   }
 ];

@@ -56,5 +56,28 @@ namespace Bank.Infrastructure    // technical: can be replaced
 }`,
     hints: ['zero doesn’t move money.', 'when is the second time refused?', 'the model only says what it needs.', 'the technical part fulfills the wish of the model.'],
     after: 'Look at the direction: the technical part knows the model, and the model doesn’t know the technical part.'
+  },
+  {
+    kind: 'spot', title: 'The answer to another question',
+    task: 'Notes from a meeting about a hotel. The question was strategic: <em>“What does ‘occupied’ mean, and for whom?”</em> <b>Two</b> notes answer a different kind of question. Tap them.',
+    lines: [
+      'For the reception, a room is occupied from check-in to check-out.',
+      'We publish “RoomOccupied” through a message queue.',
+      'For housekeeping, it is occupied as long as a suitcase stands in it.',
+      'The class Room gets a private setter for its state.',
+      'For the energy control, it is occupied when somebody is inside.'],
+    flaws: [['message queue', 'This is technical design: how news travels. First we must know which of the three meanings the news has.'], ['private setter', 'This is tactical design: who guards the state. It is a good idea, and it comes after the question which state we mean.']],
+    fine: [['suitcase', 'A strange definition, and a real one. It says what the word means for one group of people.'], ['somebody is inside', 'A third meaning. It is short, and it belongs to the strategic question.']],
+    after: 'Good answers to the wrong question are the most convincing way to skip it.'
+  },
+  {
+    kind: 'judge', title: 'Which of the three is missing?',
+    task: 'A team shows you its system for a bus company. There are clean layers, an outbox and 90% test coverage. But each change of the word “trip” takes weeks, because schedule, tickets and driver planning all use the class <code>Trip</code>. You may propose <b>one</b> thing. Which?',
+    options: [
+      ['Look for the borders of “trip”', 'Three groups of people use one word. For the schedule it is a line with times, for the driver a working period. The pain comes from the meaning, and no layer repairs that.', 'It begins with conversations and ends with a larger change. The first weeks bring no visible relief.'],
+      ['Make the class Trip safer', 'Whatever the final borders are, rules that are guarded and tested help at once. The next change becomes less risky next week and not next year.', 'You may strengthen a class that shouldn’t exist. Afterwards it is even harder to divide.']],
+    look: ['You named the symptom and the cause separately.', 'You said how you would check your idea in a few days.', 'You didn’t propose a new technology.'],
+    twist: ['You hear that schedule, tickets and driver planning will become three teams in summer.', 'The border now has a date. Three teams with one class will have to agree on each change. This speaks for looking for the meanings now, as long as all of them sit in one room.'],
+    after: 'Much good technical work doesn’t compensate for a missing strategic answer. The opposite is also true.'
   }
 ];

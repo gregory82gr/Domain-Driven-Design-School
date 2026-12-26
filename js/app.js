@@ -68,7 +68,8 @@
       h('a', { class: 'side-link home' + (route.view === 'critical' ? ' active' : ''), href: '#/critical' }, 'DDD in critical systems'),
       h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'),
       h('a', { class: 'side-link home' + (route.view === 'hidden' ? ' active' : ''), href: '#/hidden-questions' }, 'Hidden questions'),
-      h('a', { class: 'side-link home' + (route.view === 'questions' ? ' active' : ''), href: '#/questions' }, 'Open questions'));
+      h('a', { class: 'side-link home' + (route.view === 'questions' ? ' active' : ''), href: '#/questions' }, 'Open questions'),
+      h('a', { class: 'side-link home' + (route.view === 'exercises' ? ' active' : ''), href: '#/practice' }, 'Practice by level'));
     for (const sec of DDD.sections) {
       const st = sectionStats(sec);
       const d = h('details', { class: 'side-sec c-' + sec.color, open: openSecs.has(sec.id) });
@@ -152,6 +153,7 @@
     if (parts[0] === 'critical') return { view: 'critical' };
     if (parts[0] === 'hidden-questions') return { view: 'hidden' };
     if (parts[0] === 'questions') return { view: 'questions' };
+    if (parts[0] === 'practice') return { view: 'exercises' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
     // A page may have moved to another section since a link to it was shared: its id decides, not the section in the link.
@@ -171,7 +173,7 @@
   function pageTitle(r) {
     const sec = DDD.sections.find(s => s.id === r.section);
     const name = r.view === 'pattern' ? `${DDD.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'test' ? `${sec.title} mixed test`
-      : { index: 'Index', concepts: 'All DDD concepts', origins: 'From DDD or not?', critical: 'DDD in critical systems', hidden: 'Hidden questions', questions: 'Open questions', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+      : { index: 'Index', concepts: 'All DDD concepts', origins: 'From DDD or not?', critical: 'DDD in critical systems', hidden: 'Hidden questions', questions: 'Open questions', exercises: 'Practice by level', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'DDD School';
   }
 
@@ -234,6 +236,7 @@
     else if (r.view === 'origins') viewOrigins();
     else if (r.view === 'hidden') viewHidden();
     else if (r.view === 'questions') viewQuestions();
+    else if (r.view === 'exercises') viewExercises();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DDD.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
@@ -423,6 +426,38 @@
         DDD.debateCard(id), h('p', { class: 'small debate-from' }, 'From the lesson ', h('a', { href: `#/${s.id}/${id}` }, name))]));
   }
 
+  /* Every exercise of every lesson, by level. The levels of a lesson's steps are in js/pages.js, so that no lesson has to be loaded. */
+  function viewExercises() {
+    const lessons = DDD.sections.map(s => [s, s.groups.flatMap(g => g.patterns).filter(([id]) => (DDD.pageFiles[id] || {}).practice)]).filter(([, list]) => list.length);
+    const isStepDone = (id, i) => !!(progress.practice[id] || {})[i];
+    const all = lessons.flatMap(([, list]) => list.flatMap(([id]) => DDD.pageFiles[id].practice.map((level, i) => ({ level, done: isStepDone(id, i) }))));
+    const body = h('div'), names = DDD.practiceLevels.map(l => l[0]);
+    const picks = ['All levels', ...names.map((n, i) => `${i + 1} ${n}`)].map((label, k) => h('button', { type: 'button', class: 'seg-btn', onclick: () => show(k) }, label));
+    function show(k) {
+      picks.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); });
+      body.replaceChildren(...lessons.flatMap(([s, list]) => {
+        const rows = list.map(([id, name]) => {
+          const steps = DDD.pageFiles[id].practice.map((level, i) => ({ level, i })).filter(x => !k || x.level === k).sort((a, b) => a.level - b.level || a.i - b.i);
+          return steps.length ? h('li', { class: 'ex-row' }, h('a', { href: `#/${s.id}/${id}/practice` }, name), h('span', { class: 'ex-steps' }, ...steps.map(({ level, i }) => {
+            const done = isStepDone(id, i);
+            return h('a', { class: 'ex-step' + (done ? ' done' : ''), href: `#/${s.id}/${id}/practice`, 'aria-label': `${name}, level ${level}: ${names[level - 1]}${done ? ' (done)' : ''}`, onclick: () => { DDD.practiceStep = { id, step: i }; } }, done ? '\u2713' : String(level));
+          }))) : null;
+        }).filter(Boolean);
+        return rows.length ? [h('section', { class: 'panel' }, h('h2', null, s.title), h('ul', { class: 'ex-list' }, ...rows))] : [];
+      }));
+    }
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Practice by level')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'Practice by level'),
+        h('p', { class: 'lead' }, 'Each lesson has a small ladder of exercises. The first step only asks you to recognize something. The last one asks you to decide, and has no right answer.')),
+      h('section', { class: 'panel prose' }, h('h2', null, 'The five levels'),
+        h('ol', null, ...DDD.practiceLevels.map(([name, text], i) => h('li', null, h('b', null, name), `. ${text} `, h('span', { class: 'muted small' }, `${all.filter(x => x.level === i + 1).length} exercises`)))),
+        h('p', null, `${all.filter(x => x.done).length} of ${all.length} exercises done.`),
+        h('p', { class: 'muted small' }, 'The order is our own estimate and wasn\u2019t measured with learners. Something from level 4 may be easier for you than something from level 2. After level 5, the C# projects are the next step.')),
+      h('div', { class: 'seg ex-filter', role: 'group', 'aria-label': 'Show' }, ...picks), body);
+    show(0);
+  }
+
   const badgeClass = p => 'badge-cat cat-' + p.category.toLowerCase().replace(/[^a-z]+/g, '-');
   function patternCard(p) {
     const done = isDone(p.id);
@@ -516,6 +551,7 @@
     if (r.view === 'test') return 'quiz';
     if (r.view === 'pattern') return { practice: 'practice', quiz: 'quiz' }[r.tab] || 'learn';
     if (r.view === 'section' || r.view === 'concepts' || r.view === 'origins' || r.view === 'hidden' || r.view === 'critical' || r.view === 'questions') return 'organize';
+    if (r.view === 'exercises') return 'practice';
     if (r.view === 'index') return 'search';
     if (r.view === 'glossary' || r.view === 'distinctions') return r.view;
     return 'start';
