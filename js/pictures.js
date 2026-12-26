@@ -79,6 +79,19 @@ window.DDD = window.DDD || {};
       B(190, 60, 120, 74, 'c-green', 'Repository', 'a shelf of cases') + line(330, 14, 330, 186, 1) + [0, 1, 2].map(i => B(362, 28 + i * 52, 104, 40, 'c-blue', 'table')).join('') + arrow(310, 97, 358, 97),
       'Behind the dashed line are tables. The use case never sees them.'),
 
+    /* ---- Seeing the whole ---- */
+    'design-smells': pic(236, 'Three complaints, one illness',
+      B(14, 20, 140, 54, 'c-rose', 'rigid', 'takes three weeks') + B(170, 20, 140, 54, 'c-rose', 'fragile', 'breaks elsewhere') + B(326, 20, 140, 54, 'c-rose', 'opaque', 'nobody gets it') +
+      arrow(220, 150, 96, 80) + arrow(240, 150, 240, 80) + arrow(260, 150, 384, 80) + B(120, 154, 240, 60, 'c-violet', 'one class, two meanings', 'the cause, seldom visible'),
+      'You notice what is above. The cure begins below.'),
+    'messy-system': pic(250, 'One word, five people',
+      B(170, 98, 140, 54, 'c-amber', '“employee”', '84 columns') + B(14, 14, 140, 50, 'c-green', 'Eleni', 'has a contract') + B(326, 14, 140, 50, 'c-green', 'Markos', 'must be paid') + B(14, 100, 130, 50, 'c-green', 'Despina', 'can sail') + B(336, 100, 130, 50, 'c-green', 'Stavros', 'is a member') + B(170, 186, 140, 50, 'c-green', 'Katerina', 'was on board') +
+      arrow(124, 66, 184, 96) + arrow(356, 66, 296, 96) + arrow(144, 125, 168, 125) + arrow(336, 125, 312, 125) + arrow(240, 186, 240, 154),
+      'Each of them is right. Where are the borders?'),
+    'own-system': pic(196, 'Nine questions, one page',
+      ['Purpose', 'Pain', 'Words', 'Core', 'Borders', 'People', 'Rules', 'Time', 'First step'].map((t, i) => B(14 + (i % 3) * 156, 14 + Math.floor(i / 3) * 58, 140, 44, i < 2 ? 'c-amber' : i < 6 ? 'c-violet' : i < 8 ? 'c-green' : 'c-blue', `${i + 1} ${t}`)).join(''),
+      'First the reason, then the borders, then the rules, and at the end one small step.'),
+
     /* ---- Technical design ---- */
     'application-services': pic(170, 'Four steps, and no rule of its own',
       [['Load', 'the case'], ['Ask', 'it decides'], ['Save', 'all or nothing'], ['Tell', 'the others']].map(([t, s], i) => B(14 + i * 118, 50, 98, 60, i === 1 ? 'c-green' : 'c-blue', t, s) + (i < 3 ? arrow(112 + i * 118, 80, 130 + i * 118, 80) : '')).join(''),

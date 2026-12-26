@@ -1036,3 +1036,24 @@ label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center
 .dead-ask { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); }
 .panel + .dead-end { margin-top: 16px; }
 .why-school { margin: 16px 0; }
+
+/* Forms in which the reader works on something of their own: the map (messy-system) and the sheet (own-system). */
+.wb-form { display: grid; gap: 10px; }
+.wb-form h4, .wb-form p { margin: 0; }
+.wb-input { font: inherit; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--text); }
+textarea.wb-input { resize: vertical; line-height: 1.5; }
+.wb-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.wb-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wb-facts li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; align-items: center; margin: 0; }
+.wb-q { display: grid; gap: 4px; }
+.wb-q + .wb-q { margin-top: 8px; }
+.wb-list { margin: 0; padding-left: 1.1em; }
+.wb-compare { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.wb-compare li { display: grid; gap: 3px; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: 8px; }
+.wb-compare li.same { border-left-color: var(--ok); }
+.wb-compare li.other { border-left-color: var(--warn); }
+.wb-compare li.differ { border-left-color: var(--accent); }
+@media (max-width: 700px) {
+  .wb-input { font-size: 16px; }
+  .wb-facts li { grid-template-columns: 1fr; gap: 4px; }
+}

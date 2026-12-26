@@ -4,7 +4,7 @@
    Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
-DDD.appInfo = { version: '1.8.1', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
+DDD.appInfo = { version: '1.9.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {
@@ -115,6 +115,21 @@ DDD.sections = [
     ]
   },
   {
+    // Not part of the list of DDD concepts (#/concepts): these lessons bring the concepts together, and their names are our own.
+    id: 'whole', title: 'Seeing the whole', nav: 'Whole', subtitle: 'From the pieces to your own system', color: 'amber', synthesis: true,
+    blurb: 'You know the concepts. Now practice what architects do with them: see how one decision runs through all the levels, read the smells of a design, find borders alone, and look at your own system.',
+    groups: [
+      { name: 'From the pieces to the picture', patterns: [
+        ['whole-on-one-page', 'The whole on one page', 'How one decision runs down to the code, and how to follow a pain back up to its cause.', 'What does \u201Cclosed\u201D mean?', { 'Conway\u2019s law': 'conways-law' }],
+        ['design-smells', 'Design smells', 'Seven symptoms of a sick design, how to tell a technical cause from one in the model, and why they come in groups.', 'Three complaints, one illness', { 'Design smell': 'design-smell', 'Rigidity': 'rigidity', 'Fragility': 'fragility', 'Immobility': 'immobility', 'Viscosity': 'viscosity', 'Needless complexity': 'needless-complexity', 'Needless repetition': 'needless-repetition', 'Opacity': 'opacity' }]
+      ] },
+      { name: 'Your turn', patterns: [
+        ['messy-system', 'Draw the map yourself', 'How to find the borders alone, from interviews, tables and teams, and to compare two maps that both hold.', 'Payroll on a ferry', { 'Implicit concept': 'implicit-concept' }],
+        ['own-system', 'A sheet for your own system', 'Nine questions about your own system, in the order in which an architect asks them.', 'One page, nine questions']
+      ] }
+    ]
+  },
+  {
     id: 'labs', title: 'The C# projects', nav: 'Project', subtitle: 'NEXUS-1 and a bank, sprint by sprint', color: 'teal',
     blurb: 'You inherit C# code that works and hurts, with tests that fail. Every solution is the start of the next sprint.',
     groups: [{ name: 'NEXUS-1 diagnostics', patterns: [
@@ -159,6 +174,7 @@ DDD.companions = {
   'eventual-consistency': 'An idea from distributed databases. DDD uses it between aggregates and between contexts.',
   'process-manager': 'Sagas come from a database paper by Garcia-Molina and Salem (1987), the process manager from Hohpe and Woolf (2003). DDD systems use them to coordinate work between aggregates and contexts.',
   'event-sourcing': 'Described by Martin Fowler in 2005 and spread in the DDD community by Greg Young. You can do DDD without it.',
+  'design-smells': 'Robert C. Martin named these seven symptoms in his book of 2003, for object-oriented design in general. The link to language and borders is the reading of this school.',
   'context-to-service': 'A style for running software, described by James Lewis and Martin Fowler in 2014. A bounded context can become a service, and it doesn\u2019t have to.'
 };
 

@@ -42,7 +42,8 @@ window.DDD = window.DDD || {};
 <tr><th><a href="#/technical">Technical design</a></th><td data-label="The question">How does the model run, get stored and talk to others?</td><td data-label="You work with">the program around the model</td><td data-label="Its main concepts">layers, application services, EF Core, messages, evolution</td></tr>
 </tbody></table></div>
 <p>The lesson <a href="#/why/three-designs">Strategic, tactical and technical design</a> follows one wish through all three and shows how to tell them apart.</p>
-<p>The first two are the usual halves of DDD. The name \u201Ctechnical design\u201D is our own, and some of its patterns come from elsewhere. They carry the mark <span class="pill companion">Companion</span>. Every standard term, from abstract core to value object, is on one page: <a href="#/concepts">All DDD concepts</a>.</p>`
+<p>The first two are the usual halves of DDD. The name \u201Ctechnical design\u201D is our own, and some of its patterns come from elsewhere. They carry the mark <span class="pill companion">Companion</span>. Every standard term, from abstract core to value object, is on one page: <a href="#/concepts">All DDD concepts</a>.</p>
+<p>At the end, <a href="#/whole">Seeing the whole</a> brings the three together. There you draw a map on your own, and look at your own system.</p>`
       },
       {
         title: 'Object-oriented design and DDD',
@@ -139,12 +140,14 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
         html: `<p>DDD didn\u2019t begin with an empty page. Many of its building blocks are older, and some of its neighbors came later. Whoever knows the history understands better what is really new in it.</p>
 <div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Year</th><th>Who and what</th><th>What DDD uses today</th></tr></thead><tbody>
 <tr><th>1967</th><td data-label="Who and what"><b>Simula</b>, by Ole-Johan Dahl and Kristen Nygaard, brings classes and objects, in order to simulate parts of the world</td><td data-label="What DDD uses today">a program can be a model</td></tr>
+<tr><th>1968</th><td data-label="Who and what"><b>Melvin Conway</b> asks <a href="https://www.melconway.com/Home/Committees_Paper.html" target="_blank" rel="noopener">how committees invent</a>, and sees that designs copy the communication of their organization</td><td data-label="What DDD uses today">nothing directly, but it helps to read a <a href="#/whole/whole-on-one-page">context map</a> (it stands beside DDD)</td></tr>
 <tr><th>1969, 1972</th><td data-label="Who and what"><b>Tony Hoare</b> describes how to reason about programs, and rules that data always keep</td><td data-label="What DDD uses today"><a href="#/tactical/invariants">invariants</a></td></tr>
 <tr><th>1972</th><td data-label="Who and what"><b>David Parnas</b> asks by which <a href="https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html" target="_blank" rel="noopener">criteria</a> a system should be divided into modules, and recommends hiding decisions</td><td data-label="What DDD uses today"><a href="#/tactical/modules">modules</a>, encapsulation</td></tr>
 <tr><th>from 1986</th><td data-label="Who and what"><b>Bertrand Meyer</b>: <a href="https://www.kth.se/social/files/59526bfb56be5b4f17000807/meyer-92-contracts.pdf" target="_blank" rel="noopener">Design by Contract</a>, with his language Eiffel and a well-known book in 1988</td><td data-label="What DDD uses today">invariants of a class, assertions</td></tr>
 <tr><th>1987</th><td data-label="Who and what"><b>Hector Garcia-Molina and Kenneth Salem</b> describe sagas for long transactions in databases</td><td data-label="What DDD uses today"><a href="#/technical/process-manager">sagas</a> (companion)</td></tr>
 <tr><th>2002</th><td data-label="Who and what"><b>Martin Fowler</b>, <a href="https://martinfowler.com/eaaCatalog/" target="_blank" rel="noopener"><em>Patterns of Enterprise Application Architecture</em></a></td><td data-label="What DDD uses today">names for domain model, repository, value object, unit of work</td></tr>
 <tr><th><b>2003</b></th><td data-label="Who and what"><b>Eric Evans</b>, <em>Domain-Driven Design</em></td><td data-label="What DDD uses today">ubiquitous language, bounded context, aggregate, core domain, and one approach that connects everything</td></tr>
+<tr><th>2003</th><td data-label="Who and what"><b>Robert C. Martin</b>, <em>Agile Software Development</em>, names seven smells of a design</td><td data-label="What DDD uses today"><a href="#/whole/design-smells">design smells</a> (companion)</td></tr>
 <tr><th>2003</th><td data-label="Who and what"><b>Gregor Hohpe and Bobby Woolf</b>, <em>Enterprise Integration Patterns</em></td><td data-label="What DDD uses today">process manager and idempotent receiver (companions)</td></tr>
 <tr><th>2005</th><td data-label="Who and what"><b>Alistair Cockburn</b>: ports and adapters. <b>Martin Fowler</b>: event sourcing</td><td data-label="What DDD uses today"><a href="#/technical/solution-structure">architecture</a>, <a href="#/technical/event-sourcing">event sourcing</a> (companion)</td></tr>
 <tr><th>2008</th><td data-label="Who and what"><b>Jeffrey Palermo</b> describes the <a href="https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/" target="_blank" rel="noopener">onion architecture</a></td><td data-label="What DDD uses today"><a href="#/technical/architecture-styles">architecture</a> (companion)</td></tr>
@@ -212,6 +215,18 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
     }, {
       title: 'A sensible order for an existing system',
       html: `<p>Very few people start with an empty folder.</p><ol><li>Hold on to what the old code does, with tests.</li><li>Find the core that hurts and changes often, and model it behind a border.</li><li>Divide the program into modules. No network yet.</li><li>Separate a module only when you can name what you will be able to do afterwards.</li></ol><p>You may stop after each step. Many good systems stop after the third one.</p><p>If your question is \u201COne program or microservices?\u201D, read <a href="#/technical/modular-monolith">Modular monolith</a>, <a href="#/technical/context-to-service">Microservices</a> and <a href="#/technical/stay-or-split">Monolith or microservices?</a> in this order.</p>`
+    }],
+    whole: [{
+      title: 'What this part is about',
+      html: `<p>The other parts explain one concept after the other. Real work doesn’t come sorted like that. Here you practice what is needed when nobody tells you which concept fits:</p>
+<ul><li><a href="#/whole/whole-on-one-page">The whole on one page</a> follows one decision down to the code, and a pain back up to its cause.</li>
+<li><a href="#/whole/design-smells">Design smells</a> teaches you to read symptoms, and to look for the illness behind a group of them.</li>
+<li><a href="#/whole/messy-system">Draw the map yourself</a> gives you five voices, a table with 84 columns and no map.</li>
+<li><a href="#/whole/own-system">A sheet for your own system</a> has nine questions, and the answers are yours.</li></ul>
+<p><b>A word about the names.</b> “Seeing the whole” isn’t a term of DDD, and neither are the titles of these lessons. The ideas inside are from DDD, with two visitors: the seven design smells of Robert C. Martin, and the observation of Melvin Conway about teams. How we connect them is our own reasoning. We have not tested it with architects.</p>`
+    }, {
+      title: 'What you should bring along',
+      html: `<p>Read the other parts first, at least <a href="#/strategic/bounded-contexts">Bounded contexts</a>, <a href="#/strategic/context-map">Context maps</a>, <a href="#/tactical/invariants">Invariants</a> and <a href="#/tactical/aggregate-size">Aggregate boundaries</a>. You will also need paper and a pencil.</p>`
     }]
   };
 })();

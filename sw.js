@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v1.8.1';
+const VERSION = 'v1.9.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -47,6 +47,7 @@ const ASSETS = [
   './js/lessons/context-relationships.js',
   './js/lessons/context-to-service.js',
   './js/lessons/contract-versions.js',
+  './js/lessons/design-smells.js',
   './js/lessons/distillation.js',
   './js/lessons/domain-events.js',
   './js/lessons/domain-services.js',
@@ -62,11 +63,13 @@ const ASSETS = [
   './js/lessons/invariants.js',
   './js/lessons/large-scale-structure.js',
   './js/lessons/legacy.js',
+  './js/lessons/messy-system.js',
   './js/lessons/model-driven-design.js',
   './js/lessons/modular-monolith.js',
   './js/lessons/modules.js',
   './js/lessons/not-a-luxury.js',
   './js/lessons/outbox.js',
+  './js/lessons/own-system.js',
   './js/lessons/process-manager.js',
   './js/lessons/read-models.js',
   './js/lessons/repositories.js',
@@ -84,6 +87,7 @@ const ASSETS = [
   './js/lessons/ubiquitous-language.js',
   './js/lessons/value-objects.js',
   './js/lessons/when-ddd.js',
+  './js/lessons/whole-on-one-page.js',
   './js/loader.js',
   './js/origins.js',
   './js/pages.js',
@@ -101,6 +105,7 @@ const ASSETS = [
   './js/practice/context-relationships.js',
   './js/practice/context-to-service.js',
   './js/practice/contract-versions.js',
+  './js/practice/design-smells.js',
   './js/practice/distillation.js',
   './js/practice/domain-events.js',
   './js/practice/domain-services.js',
@@ -116,11 +121,13 @@ const ASSETS = [
   './js/practice/invariants.js',
   './js/practice/large-scale-structure.js',
   './js/practice/legacy.js',
+  './js/practice/messy-system.js',
   './js/practice/model-driven-design.js',
   './js/practice/modular-monolith.js',
   './js/practice/modules.js',
   './js/practice/not-a-luxury.js',
   './js/practice/outbox.js',
+  './js/practice/own-system.js',
   './js/practice/process-manager.js',
   './js/practice/read-models.js',
   './js/practice/repositories.js',
@@ -138,6 +145,7 @@ const ASSETS = [
   './js/practice/ubiquitous-language.js',
   './js/practice/value-objects.js',
   './js/practice/when-ddd.js',
+  './js/practice/whole-on-one-page.js',
   './js/progress.js',
   './js/search.js',
   './js/sources.js',

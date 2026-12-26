@@ -6,12 +6,12 @@ An offline-ready web app that teaches **Domain-Driven Design in C#** with one ex
 
 **Why it exists:** DDD is a way of thinking and not a catalog of patterns. The school aims to train the judgment behind it: to tell similar ideas apart, to know where each one comes from, to notice where a reasonable thought goes wrong, and to look for the cause behind a symptom. That is the aim. Whether the school achieves it is not known yet.
 
-49 lessons in four parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
+53 lessons in five parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
 
 | Part | What you get |
 | --- | --- |
 | **Overviews** | How object-oriented design and DDD differ and what each is for, when not to use DDD, and what is known about DDD in critical systems, with sources and limits |
-| **Lessons** | Four parts: why DDD, strategic design, tactical design, technical design. The chapters of the menu are the established concepts of DDD, checked against Eric Evans's [DDD Reference](https://www.domainlanguage.com/ddd/reference/). Patterns that come from elsewhere, such as outbox, inbox, sagas, CQRS and event sourcing, are marked as companions. Every idea three times: picture it, see it, name it. Then practice and a quiz. A box in every lesson says what the idea offers in critical systems, and where its limits are. Each lesson ends with its sources |
+| **Lessons** | Five parts: why DDD, strategic design, tactical design, technical design, and seeing the whole. The chapters of the menu are the established concepts of DDD, checked against Eric Evans's [DDD Reference](https://www.domainlanguage.com/ddd/reference/). Patterns that come from elsewhere, such as outbox, inbox, sagas, CQRS and event sourcing, are marked as companions. Every idea three times: picture it, see it, name it. Then practice and a quiz. A box in every lesson says what the idea offers in critical systems, and where its limits are. Each lesson ends with its sources |
 | **Open questions** | Thirteen design questions with two positions that can both be defended, each with its sources |
 | **Fine distinctions** | Pairs of concepts that are easy to confuse, each with the question that tells them apart and examples to try |
 | **C# projects** | Real .NET 10 code in [`labs/`](labs) with tests that are red until you finish. Every solution is the start of the next sprint. Aggregates, domain events, EF Core, separate contexts, outbox and inbox, a process manager |

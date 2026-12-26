@@ -363,7 +363,7 @@
       h('header', { class: 'pattern-head' }, h('h1', null, 'All DDD concepts'),
         h('p', { class: 'lead' }, 'The standard terms, by the part of design they belong to. A name in bold is a lesson. The words under it are explained in the glossary.'),
         h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/origins' }, 'From DDD or not?'), ' shows the route of every idea.')),
-      ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
+      ...DDD.sections.filter(s => s.id !== 'labs' && !s.synthesis).map(sec => h('section', { class: 'panel concepts c-' + sec.color },
         h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)), h('p', { class: 'muted' }, sec.subtitle),
         h('div', { class: 'concept-grid' }, ...sec.groups.map(g => h('div', null, h('h3', null, g.name),
           h('ul', null, ...g.patterns.map(([id, name]) => {

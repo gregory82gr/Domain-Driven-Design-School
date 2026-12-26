@@ -27,6 +27,9 @@ window.DDD = window.DDD || {};
   const msEvents = web('Microsoft', 'Domain events: design and implementation', '.NET documentation', MS + 'domain-events-design-implementation', 'Before or after the save: both opinions, with names.');
   const msRepo = web('Microsoft', 'Design the infrastructure persistence layer', '.NET documentation', MS + 'infrastructure-persistence-layer-design', 'One repository for each root, and the section “Repositories shouldn’t be mandatory”.');
   const msRules = web('Microsoft', 'Design validations in the domain model layer', '.NET documentation', MS + 'domain-model-layer-validations', 'An entity should always be valid: exceptions, or a list of problems.');
+  const conway = web('Melvin E. Conway', 'How Do Committees Invent?', 'Datamation, April 1968', 'https://www.melconway.com/Home/Committees_Paper.html', 'The original paper. The sentence that became the “law” is in its conclusion.');
+  const martin = (where, use) => ['Robert C. Martin', 'Agile Software Development: Principles, Patterns, and Practices (2003)', where, 'https://www.pearson.com/us/higher-education/program/Martin-Agile-Software-Development-Principles-Patterns-and-Practices/PGM272869.html', use];
+  const implicit = ['Eric Evans', 'Domain-Driven Design (2003)', 'chapter 9, “Making Implicit Concepts Explicit”', 'https://www.oreilly.com/library/view/domain-driven-design-tackling/0321125215/ch09.html', 'How to notice an idea that nobody has named yet.'];
   const parnas = web('David Parnas', 'On the Criteria To Be Used in Decomposing Systems into Modules', 'Communications of the ACM 15(12), 1972, pp. 1053–1058', 'https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html', 'The section “The Criteria”: hide a decision, don’t follow the flowchart.');
   const meyer = web('Bertrand Meyer', 'Applying “Design by Contract”', 'Computer, October 1992; class invariants from p. 45', 'https://www.kth.se/social/files/59526bfb56be5b4f17000807/meyer-92-contracts.pdf', 'What a class invariant promises, and an argument against checking everything twice.');
   const curtis = web('Curtis, Krasner and Iscoe', 'A field study of the software design process for large systems', 'Communications of the ACM 31(11), 1988', 'https://doi.org/10.1145/50087.50089', 'What went wrong in 17 large projects.');
@@ -90,7 +93,14 @@ window.DDD = window.DDD || {};
     legacy: [web('Martin Fowler', 'Strangler Fig', 'rewritten in 2024', 'https://martinfowler.com/bliki/StranglerFigApplication.html', 'Why replacing an old system in small steps is less risky.')],
     'modular-monolith': [monolithFirst, evans('p. 38, Big Ball of Mud', 'What a program without borders turns into.')],
     'context-to-service': [microservices],
-    'stay-or-split': [monolithFirst, notMonolith]
+    'stay-or-split': [monolithFirst, notMonolith],
+    'whole-on-one-page': [conway, web('Martin Fowler', 'Conway’s Law', 'bliki', 'https://www.martinfowler.com/bliki/ConwaysLaw.html', 'What it has to do with bounded contexts, and what the inverse maneuver can’t do.'), evans('p. 28 and 29, Context Map', 'The map of the models and of the people behind them.')],
+    'design-smells': [martin('chapter 7, “What Is Agile Design?”', 'The seven smells, and the steps detect, diagnose, solve.'),
+      web('Robert C. Martin', 'Design Principles and Design Patterns', 'paper of 2000', 'https://eli.sdsu.edu/courses/fall19/cs635/Principles_and_Patterns.pdf', 'An earlier and free text with the first four: rigidity, fragility, immobility, viscosity.'),
+      web('Fabio Palomba and others', 'A large-scale empirical study on the lifecycle of code smell co-occurrences', 'Information and Software Technology 99, 2018', 'https://www.iris.unisa.it/handle/11386/4708098', 'How often code smells appear together. The authors also say what the numbers don’t show.'),
+      web('Aiko Yamashita and Leon Moonen', 'Exploring the Impact of Inter-smell Relations on Software Maintainability', 'ICSE 2013', 'https://2013.icse-conferences.org/content/exploring-impact-inter-smell-relations-software-maintainability-empirical-study.html', 'Professional developers changed four systems for four weeks. Smells in the same place influenced each other.')],
+    'messy-system': [implicit, martin('the payroll case study, chapters 18 and 22', 'Another payroll, designed from the point of view of objects. Its first model fails, too.'), evans('p. 28 to 37, Context Mapping', 'The names for the relationships on your map.')],
+    'own-system': [evans('p. 28 and 29, Context Map', 'Describe what is there, before you change it.'), evans('p. 39 to 46, Distillation for Strategic Design', 'How to find and show the core.')]
   };
 
   /* Open questions: { q, story, a: [position, argument], b: [position, argument], turn: [what would change your mind], src: [sources] }.
