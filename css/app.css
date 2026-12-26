@@ -1001,3 +1001,4 @@ label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center
 .debate-from { margin: 6px 0 22px; }
 .debate .two-col { margin-bottom: 14px; }
 .panel + .debate { margin-top: 16px; }
+.lesson-picture { margin: 18px 0; }

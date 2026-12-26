@@ -8,6 +8,7 @@ DDD.help = [
 <h3>A good first path (6 to 9 hours)</h3>
 <ol class="path">
   <li><a href="#/why"><b>Overview</b></a>: how DDD differs from object-oriented design, what each one is for, and what is known about DDD in critical systems.</li>
+  <li><a href="#/why/how-we-got-here"><b>How we got here</b></a>: a slow beginning, with five questions and one example.</li>
   <li><a href="#/why/not-a-luxury"><b>Why DDD is not a luxury</b></a>: what a project can\u2019t skip, and what it may leave out.</li>
   <li><a href="#/why/two-truths"><b>DDD in one example</b></a>: why two correct programs can contradict each other.</li>
   <li><a href="#/why/three-designs"><b>Strategic, tactical and technical design</b></a>: the difference, and which question belongs to which.</li>

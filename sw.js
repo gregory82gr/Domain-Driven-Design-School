@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v1.5.0';
+const VERSION = 'v1.6.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -38,6 +38,7 @@ const ASSETS = [
   './js/lessons/aggregate-size.js',
   './js/lessons/anti-corruption-layer.js',
   './js/lessons/application-services.js',
+  './js/lessons/architecture-styles.js',
   './js/lessons/bounded-contexts.js',
   './js/lessons/concurrency.js',
   './js/lessons/context-map.js',
@@ -54,6 +55,7 @@ const ASSETS = [
   './js/lessons/event-storming.js',
   './js/lessons/eventual-consistency.js',
   './js/lessons/factories.js',
+  './js/lessons/how-we-got-here.js',
   './js/lessons/inbox.js',
   './js/lessons/integration-events.js',
   './js/lessons/invariants.js',
@@ -83,11 +85,13 @@ const ASSETS = [
   './js/lessons/when-ddd.js',
   './js/loader.js',
   './js/pages.js',
+  './js/pictures.js',
   './js/practice.js',
   './js/practice/aggregate-roots.js',
   './js/practice/aggregate-size.js',
   './js/practice/anti-corruption-layer.js',
   './js/practice/application-services.js',
+  './js/practice/architecture-styles.js',
   './js/practice/bounded-contexts.js',
   './js/practice/concurrency.js',
   './js/practice/context-map.js',
@@ -104,6 +108,7 @@ const ASSETS = [
   './js/practice/event-storming.js',
   './js/practice/eventual-consistency.js',
   './js/practice/factories.js',
+  './js/practice/how-we-got-here.js',
   './js/practice/inbox.js',
   './js/practice/integration-events.js',
   './js/practice/invariants.js',
