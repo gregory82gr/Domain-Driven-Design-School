@@ -63,5 +63,29 @@ public sealed class FerryCrossing(int reservedPlaces)
 }`,
     hints: ['nobody is stranded while the ferry sails.', 'the caller needs a yes or a no.', 'if all places are taken, there is no room for one more.', 'this is the refusal.', 'the harbor doesn’t wait for our answer.'],
     after: 'The guests stay in the list after the cancellation. If the class deleted them, nobody would know any more who has to be helped.'
+  },
+  {
+    kind: 'spot', title: 'A proposal that will hurt',
+    task: 'A colleague has written a proposal for the owner of four car parks, who called because drivers circle for ten minutes without finding a place. In <b>two</b> lines, a problem for later is hidden. Tap them.',
+    lines: [
+      'What we have understood: on Saturdays, drivers look for a place for ten minutes and then leave.',
+      'First version: signs at one car park that show how many places are free.',
+      'We assume that the barriers count cars correctly. We will check this for one week.',
+      'All other wishes can be added at any time without additional effort.',
+      'We leave out: payment by phone. The present machines stay.',
+      'The solution consists of four bounded contexts and an event bus.'],
+    flaws: [['without additional effort', 'Nobody can promise that. Say what is left out, and what would make you talk about the price again.'], ['an event bus', 'The owner can’t agree to it or refuse it, because they don’t know what it means. Say what they will notice.']],
+    fine: [['for ten minutes', 'An event with a day and a number. The owner can correct it.'], ['at one car park', 'Small, and quickly visible.'], ['check this for one week', 'An assumption with a way to find out if it is wrong.'], ['The present machines stay', 'Now nobody can be surprised by it in summer.']],
+    after: 'Read a proposal twice: once as the client, and once as the person who will be reminded of each sentence in a year.'
+  },
+  {
+    kind: 'judge', title: 'Two weeks of questions, or a first version?',
+    task: 'The owner of a chain of gyms calls: “Members should be able to book courses. Quickly, please.” She answers one question out of three. You have two developers and four weeks. How do you begin?',
+    options: [
+      ['Two weeks of asking and watching', 'You stand at the front desk and see what really happens. Whoever finds out in week one that half of the members don’t come to their courses builds something else.', 'For two weeks, she sees nothing. She may lose patience, and you may still have the wrong picture.'],
+      ['A very small version after one week', 'One gym, one course, a simple list. People who don’t answer questions often react at once when they see something wrong.', 'A first version tends to stay. Your guesses are in it, and soon they look like decisions.']],
+    look: ['You said what you want to find out, and not only what you want to do.', 'You named a guess that would be expensive if it is wrong.', 'You thought about how she reacts, and not only about the developers.'],
+    twist: ['You hear by chance that members pay a fee if they don’t come to a course that they have booked.', 'Now a mistake costs somebody money, and there will be complaints. For the fee, you need clear words and rules first: what counts as “not coming”? The list for one course can still be tried out next week, without any fee.'],
+    after: 'You don’t have to choose one way for everything. Try out what is cheap to change, and ask first where a mistake hurts somebody.'
   }
 ];
