@@ -171,11 +171,11 @@ public sealed class Case(string id) : AggregateRoot
       next: 'domain-services'
     },
     quiz: [
-      { q: 'Why should the case not call the audit trail and the mail service itself?', options: ['It would be slower', 'Rules and side effects would be mixed in one class', 'C# doesn’t allow it in a sealed class', 'The audit trail must not know about cases'], answer: 1, explain: 'Every new listener would change the class that guards the rules, and each test would need all the others.' },
+      { q: 'Why should the case not call the audit trail and the mail service itself?', options: ['It would be slower', 'Rules and side effects would be mixed in one class', 'A sealed class isn’t allowed to call other services', 'The audit trail must not know about cases'], answer: 1, explain: 'Every new listener would change the class that guards the rules, and each test would need all the others.' },
       { q: 'Which is the best domain event?', options: ['CaseUpdated(CaseId)', 'SendReport(CaseId)', 'CaseClosed(RootCauseCase theCase)', 'HypothesisRejected(CaseId, Cause, Reason)'], answer: 3, explain: 'It is a precise fact in the past tense, and it consists of values.' },
-      { q: 'When should the listeners be told?', options: ['After the change has been saved', 'Before the method checks the rules', 'While the aggregate is loading', 'Once a day'], answer: 0, explain: 'If the save fails, there is no fact. A message about it would be wrong.' },
-      { q: 'A handler wants to prevent that a case is closed. What is wrong?', options: ['It runs in the wrong order', 'Handlers must return void', 'What has happened can’t be refused', 'It should throw a different exception'], answer: 2, explain: 'The place for “no” is the aggregate, before the event exists.' },
-      { q: 'Why does an event carry the reason of the rejection and not just the case id?', options: ['Because ids are not allowed', 'Because the case may change later', 'Because it makes the event larger', 'Because handlers can’t load data'], answer: 1, explain: 'The event tells how it was then. Loading the case shows how it is now.' }
+      { q: 'When should the listeners be told?', options: ['After the change has been saved', 'Before the method checks the rules', 'While the aggregate is being loaded', 'Once a day, when the system is quiet'], answer: 0, explain: 'If the save fails, there is no fact. A message about it would be wrong.' },
+      { q: 'A handler wants to prevent that a case is closed. What is wrong?', options: ['It runs before the other handlers have finished', 'Handlers must return void and can’t say no', 'What has happened can’t be refused', 'It should throw a different exception'], answer: 2, explain: 'The place for “no” is the aggregate, before the event exists.' },
+      { q: 'Why does an event carry the reason of the rejection and not just the case id?', options: ['Because ids are not allowed', 'Because the case may change later', 'Because it makes the event larger', 'Because handlers aren’t allowed to load data'], answer: 1, explain: 'The event tells how it was then. Loading the case shows how it is now.' }
     ]
   });
 })();

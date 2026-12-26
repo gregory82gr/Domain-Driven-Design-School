@@ -65,7 +65,8 @@
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'),
       h('a', { class: 'side-link home' + (route.view === 'concepts' ? ' active' : ''), href: '#/concepts' }, 'All DDD concepts'),
       h('a', { class: 'side-link home' + (route.view === 'critical' ? ' active' : ''), href: '#/critical' }, 'DDD in critical systems'),
-      h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'));
+      h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'),
+      h('a', { class: 'side-link home' + (route.view === 'questions' ? ' active' : ''), href: '#/questions' }, 'Open questions'));
     for (const sec of DDD.sections) {
       const st = sectionStats(sec);
       const d = h('details', { class: 'side-sec c-' + sec.color, open: openSecs.has(sec.id) });
@@ -146,6 +147,7 @@
     if (parts[0] === 'concepts') return { view: 'concepts' };
     if (parts[0] === 'history') return { view: 'section', section: 'why', anchor: 'th-where-the-ideas-come-from' };
     if (parts[0] === 'critical') return { view: 'critical' };
+    if (parts[0] === 'questions') return { view: 'questions' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
     // A page may have moved to another section since a link to it was shared: its id decides, not the section in the link.
@@ -165,7 +167,7 @@
   function pageTitle(r) {
     const sec = DDD.sections.find(s => s.id === r.section);
     const name = r.view === 'pattern' ? `${DDD.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'test' ? `${sec.title} mixed test`
-      : { index: 'Index', concepts: 'All DDD concepts', critical: 'DDD in critical systems', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+      : { index: 'Index', concepts: 'All DDD concepts', critical: 'DDD in critical systems', questions: 'Open questions', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'DDD School';
   }
 
@@ -225,6 +227,7 @@
     else if (r.view === 'index') DDD.search.viewIndex(main, { isDone });
     else if (r.view === 'concepts') viewConcepts();
     else if (r.view === 'critical') viewCritical();
+    else if (r.view === 'questions') viewQuestions();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DDD.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
@@ -280,7 +283,7 @@
         h('p', { class: 'muted small hero-help' }, 'You need to read C#. You don\u2019t need to know DDD or anything about power plants. For technical design it helps if you have used EF Core once. New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), '.')),
       h('div', { class: 'card news-card c-cyan' },
         h('span', { class: 'pill news-pill' }, 'What is ready'),
-        h('span', null, `${lessons.length} lessons and ${labs.length} project sprints.${allReady ? '' : ' The pages marked \u201CComing soon\u201D show the road ahead.'}`)),
+        h('span', null, `${lessons.length} lessons and ${labs.length} project sprints. ${DDD.timeText()}${allReady ? '' : ' The pages marked \u201CComing soon\u201D show the road ahead.'}`)),
       h('section', { class: 'paths', 'aria-label': 'Start here' },
         h('div', { class: 'panel path c-indigo' },
           h('h2', null, 'Start here'), h('p', { class: 'muted' }, 'Follow the parts in order. Some lessons end with a button that takes you to the project, to use what you have learned. Each step opens the next page you haven\u2019t completed.'),
@@ -342,6 +345,20 @@
           h('summary', null, name),
           h('div', { class: 'prose', html: DDD.patterns[id].lesson.critical }),
           h('p', null, h('a', { href: `#/${sec.id}/${id}` }, 'Open the lesson \u2192')))))));
+  }
+
+  /* The open questions of all lessons on one page (js/sources.js). */
+  function viewQuestions() {
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Open questions')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'Open questions'),
+        h('p', { class: 'lead' }, 'Quizzes have one right answer. Design often doesn\u2019t. Here, two positions can be defended, and you have to choose one and give reasons.')),
+      h('section', { class: 'panel prose' }, h('h2', null, 'What a good answer contains'),
+        h('ul', null, h('li', null, 'A clear decision, in one sentence.'), h('li', null, 'Two reasons that belong to this case, and not to DDD in general.'),
+          h('li', null, 'The strongest argument against it, told fairly.'), h('li', null, 'The fact that would make you change your mind.')),
+        h('p', { class: 'muted small' }, 'You can use the questions alone or in a group: one half defends the first position, the other half the second one, and then you change sides.')),
+      ...DDD.sections.flatMap(s => s.groups.flatMap(g => g.patterns.map(([id, name]) => [s, id, name]))).filter(([, id]) => DDD.debates[id]).flatMap(([s, id, name]) => [
+        DDD.debateCard(id), h('p', { class: 'small debate-from' }, 'From the lesson ', h('a', { href: `#/${s.id}/${id}` }, name))]));
   }
 
   const badgeClass = p => 'badge-cat cat-' + p.category.toLowerCase().replace(/[^a-z]+/g, '-');
@@ -436,7 +453,7 @@
     if (r.section === 'labs') return 'labs';
     if (r.view === 'test') return 'quiz';
     if (r.view === 'pattern') return { practice: 'practice', quiz: 'quiz' }[r.tab] || 'learn';
-    if (r.view === 'section' || r.view === 'concepts' || r.view === 'critical') return 'organize';
+    if (r.view === 'section' || r.view === 'concepts' || r.view === 'critical' || r.view === 'questions') return 'organize';
     if (r.view === 'index') return 'search';
     if (r.view === 'glossary' || r.view === 'distinctions') return r.view;
     return 'start';
@@ -457,6 +474,8 @@
         const sec = h('section', { class: 'panel prose help-sec', id: 'h-' + s.id },
           h('h2', null, h('span', { class: 'toc-ico', 'aria-hidden': 'true' }, s.icon), s.title), h('div', { html: s.html }),
           h('p', { class: 'back-top' }, h('a', { href: '#/help' }, 'Back to contents \u2191')));
+        const time = sec.querySelector('[data-time]');
+        if (time) time.textContent = DDD.timeText() + ' You don\u2019t need all of it at once: the first path above is a good place to stop and look back.';
         const rs = sec.querySelector('[data-reset]');
         if (rs) {
           let armed = false;

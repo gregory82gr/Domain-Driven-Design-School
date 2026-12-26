@@ -144,11 +144,11 @@ public static class AlarmsModule
       next: 'context-to-service'
     },
     quiz: [
-      { q: 'What is a distributed monolith?', options: ['A monolith on a fast server', 'Services that can only be released together', 'A monolith with several modules', 'A service with its own database'], answer: 1, explain: 'It has the costs of the network and none of the freedom. The borders are in the wrong place.' },
+      { q: 'What is a distributed monolith?', options: ['A monolith that runs on several servers at once', 'Services that can only be released together', 'A monolith with several modules', 'A service that has a database only for itself'], answer: 1, explain: 'It has the costs of the network and none of the freedom. The borders are in the wrong place.' },
       { q: 'What does the word “monolith” say?', options: ['The code is bad', 'There is only one table', 'It is delivered as one unit', 'It is old'], answer: 2, explain: 'It is about delivery. On the inside it can be a mess, or well divided.' },
-      { q: 'Diagnostics joins its tables with those of Alarms. What is the problem?', options: ['Alarms can’t change its tables freely any more', 'Joins are slow', 'EF Core can’t do that', 'There is none, it is one program'], answer: 0, explain: 'The inner form of Alarms has become a contract that nobody has agreed on.' },
-      { q: 'Why is a monolith a good place to begin?', options: ['It never has to be tested', 'It needs no borders', 'It is always faster', 'Wrong borders can be moved cheaply'], answer: 3, explain: 'In the beginning you know the least. In one program, a correction is a refactoring.' },
-      { q: 'What protects a border inside one program best?', options: ['A page in the wiki', 'Projects and internal', 'A naming convention', 'An experienced developer'], answer: 1, explain: 'Then the compiler says no, immediately and to everybody. An architecture test helps as well.' }
+      { q: 'Diagnostics joins its tables with those of Alarms. What is the problem?', options: ['Alarms can’t change its tables freely any more', 'Joins are slow', 'EF Core can’t do that', 'There is none, since both are in the same program'], answer: 0, explain: 'The inner form of Alarms has become a contract that nobody has agreed on.' },
+      { q: 'Why is a monolith a good place to begin?', options: ['It never has to be tested', 'It needs no borders between its modules', 'It is always faster than a group of services', 'Wrong borders can be moved cheaply'], answer: 3, explain: 'In the beginning you know the least. In one program, a correction is a refactoring.' },
+      { q: 'What protects a border inside one program best?', options: ['A page in the wiki that everybody can read', 'Projects and internal', 'A naming convention for the classes', 'An experienced developer'], answer: 1, explain: 'Then the compiler says no, immediately and to everybody. An architecture test helps as well.' }
     ]
   });
 })();

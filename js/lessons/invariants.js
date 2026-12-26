@@ -171,10 +171,10 @@
       next: 'aggregate-roots'
     },
     quiz: [
-      { q: 'Which sentence is an invariant?', options: ['The field for the name is required', 'When a case is closed, send a report', 'A released payment always has two signatures', 'Please check the amount twice'], answer: 2, explain: 'It is true in each saved state. The others are an input check, a reaction and a piece of advice.' },
-      { q: 'The rule is checked in Reserve. Where else could it break?', options: ['Nowhere, reserving is the only danger', 'When the agreed credit gets lower', 'When the account is read', 'When the balance is shown'], answer: 1, explain: 'Look for all changes that touch one of the numbers in the rule.' },
+      { q: 'Which sentence is an invariant?', options: ['The field for the name is required in the web form', 'When a case is closed, send a report', 'A released payment always has two signatures', 'Please check the amount twice'], answer: 2, explain: 'It is true in each saved state. The others are an input check, a reaction and a piece of advice.' },
+      { q: 'The rule is checked in Reserve. Where else could it break?', options: ['Nowhere, reserving is the only danger', 'When the agreed credit gets lower', 'When two people read the account at once', 'When the balance is shown in another currency'], answer: 1, explain: 'Look for all changes that touch one of the numbers in the rule.' },
       { q: 'For two minutes, a closed case has no report, and the experts accept it. What does that say?', options: ['It isn’t an invariant', 'The case must stay open', 'Both belong in one aggregate', 'The experts are wrong'], answer: 0, explain: 'A rule that may be late connects two aggregates, usually with an event.' },
-      { q: 'What do invariants have to do with the size of an aggregate?', options: ['Nothing', 'More rules mean more tables', 'A small aggregate has no invariants', 'What a rule needs belongs inside'], answer: 3, explain: 'The root can only guarantee what it can see and what changes together in one save.' },
+      { q: 'What do invariants have to do with the size of an aggregate?', options: ['Nothing, they are two separate subjects', 'More rules always mean more tables in it', 'A small aggregate has no invariants', 'What a rule needs belongs inside'], answer: 3, explain: 'The root can only guarantee what it can see and what changes together in one save.' },
       { q: 'Where does the idea of the class invariant come from?', options: ['From Evans, in 2003', 'From SQL databases', 'From Hoare and Meyer', 'From microservices'], answer: 2, explain: 'Hoare described it for data in 1972, and Meyer brought it into classes. DDD uses it to draw the border of an aggregate.' }
     ]
   });

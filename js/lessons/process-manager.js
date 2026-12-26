@@ -173,11 +173,11 @@ public sealed class OrderProcess(string orderNumber, DateTimeOffset orderedAt)
       sprint: 'nexus-8'
     },
     quiz: [
-      { q: 'How does the process learn that nobody has found a cause within 72 hours?', options: ['Diagnostics sends an event', 'It looks regularly at the clock', 'Compliance asks', 'The database informs it'], answer: 1, explain: 'Nobody sends a message about something that didn’t happen.' },
-      { q: 'What distinguishes a process manager from a policy?', options: ['It has a memory', 'It is faster', 'It belongs to the database', 'It has no rules'], answer: 0, explain: 'A policy reacts to one event. A process manager knows what has already happened in this case.' },
+      { q: 'How does the process learn that nobody has found a cause within 72 hours?', options: ['Diagnostics sends an event after 72 hours', 'It looks regularly at the clock', 'Compliance asks for it after three days', 'The database informs it with a trigger'], answer: 1, explain: 'Nobody sends a message about something that didn’t happen.' },
+      { q: 'What distinguishes a process manager from a policy?', options: ['It has a memory', 'It reacts faster to an event', 'It belongs to the database', 'It contains no rules at all'], answer: 0, explain: 'A policy reacts to one event. A process manager knows what has already happened in this case.' },
       { q: '“Report submitted” arrives before “cause established”. What should the process do?', options: ['Throw an exception', 'Ignore the message', 'Remember the fact', 'Delete the process'], answer: 2, explain: 'Messages from different senders can overtake each other. If the state follows from facts, the order doesn’t matter.' },
-      { q: 'What doesn’t belong in the process manager?', options: ['The deadline of 72 hours', 'What was already reminded', 'The order of the steps', 'Whether the evidence is enough'], answer: 3, explain: 'That is decided by the case itself. The process only learns the result.' },
-      { q: 'When is a choreography without a process manager enough?', options: ['When there are few steps and no deadlines', 'When the process takes months', 'When steps must be taken back', 'When an authority asks for its state'], answer: 0, explain: 'Then nobody needs a view of the whole. The other three are good reasons for a process with a home.' }
+      { q: 'What doesn’t belong in the process manager?', options: ['The deadline of 72 hours for the report', 'Which reminders have already been sent', 'The order of the steps', 'Whether the evidence is enough'], answer: 3, explain: 'That is decided by the case itself. The process only learns the result.' },
+      { q: 'When is a choreography without a process manager enough?', options: ['When there are few steps and no deadlines', 'When the process takes months', 'When steps must be taken back', 'When an authority often asks for its current state'], answer: 0, explain: 'Then nobody needs a view of the whole. The other three are good reasons for a process with a home.' }
     ]
   });
 })();

@@ -17,6 +17,7 @@ DDD.help = [
   <li><a href="#/distinctions"><b>Fine distinctions</b></a>: whenever two words look the same to you.</li>
 </ol>
 <p>After that, follow the parts from top to bottom. Each lesson links to the next one. When you have learned enough for a sprint, the lesson also links to the project.</p>
+<p data-time></p>
 <h3>Studying one lesson (about 20 minutes, plus practice)</h3>
 <ol>
   <li>Read <b>Learn</b>, and play with every tool. Guess first, then press.</li>
@@ -31,6 +32,8 @@ DDD.help = [
   <li><b>All DDD concepts</b>: <a href="#/concepts">every standard term</a> on one page, with its lesson or its entry in the glossary.</li>
   <li><b>Companion</b>: this mark means that a pattern, such as outbox or saga, is often used with DDD but comes from <a href="#/technical">somewhere else</a>.</li>
   <li><b>Fine distinctions</b>: <a href="#/distinctions">pairs of concepts</a> that are easy to confuse. The ones that belong to a lesson also appear inside it.</li>
+  <li><b>Open questions</b>: <a href="#/questions">design questions</a> without one right answer. You decide, and then you meet the strongest argument against you.</li>
+  <li><b>Sources</b>: every lesson ends with the places to read on, and to cite.</li>
   <li><b>In critical systems</b>: a box in every lesson about what the idea offers there, and where its limits are. <a href="#/critical">All of them on one page</a>.</li>
   <li><b>Mixed test</b>: ten random questions from the quizzes of a section, when it has enough of them.</li>
   <li><b>Top bar</b>: search, glossary, help for the page you are on, About, and dark mode.</li>

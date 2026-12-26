@@ -180,10 +180,10 @@ public sealed class AddHeaterStep(ICommandPlans plans)
     },
     quiz: [
       { q: 'A case consists of three tables. How many repositories does it need?', options: ['Three, one for each table', 'One, for the root', 'None, EF Core is enough', 'Four, with one for the connections'], answer: 1, explain: 'The parts come and go with the root. A repository of their own would be a way around it.' },
-      { q: 'Why is IQueryable a bad return type for a repository?', options: ['It is slower than a list', 'It can’t be tested', 'Every caller then builds database queries', 'It needs a newer version of C#'], answer: 2, explain: 'The knowledge about the storage spreads over the whole program again, and parts can be loaded without their root.' },
+      { q: 'Why is IQueryable a bad return type for a repository?', options: ['It is always slower than a list of whole objects', 'It can’t be tested', 'Every caller then builds database queries', 'It works only with the newest version of C#'], answer: 2, explain: 'The knowledge about the storage spreads over the whole program again, and parts can be loaded without their root.' },
       { q: 'Where does the interface ICaseRepository belong?', options: ['With the model', 'In the project with the database', 'In the user interface', 'In a library for all projects'], answer: 0, explain: 'The model says what it needs. The database project fulfills it.' },
       { q: 'A dashboard shows 200 cases with three columns. What do you use?', options: ['The repository, 200 times', 'A generic repository', 'A specification for each column', 'A read model with its own query'], answer: 3, explain: 'Nothing is changed, so no rule has to be protected. Load only what is shown.' },
-      { q: 'What is the difference between a factory and a repository?', options: ['The factory is for tests', 'One creates something new, the other finds what exists', 'There is none in C#', 'The repository also checks the rules'], answer: 1, explain: 'The factory stands at the beginning of a life. The repository gives you something that is already living.' }
+      { q: 'What is the difference between a factory and a repository?', options: ['The factory is for tests', 'One creates something new, the other finds what exists', 'There is none in C#', 'The repository also checks the rules of the aggregate'], answer: 1, explain: 'The factory stands at the beginning of a life. The repository gives you something that is already living.' }
     ]
   });
 })();

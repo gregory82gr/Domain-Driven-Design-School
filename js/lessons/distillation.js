@@ -140,11 +140,11 @@ public sealed class CausalModel(Graph<Component> influences)
       next: 'bounded-contexts'
     },
     quiz: [
-      { q: 'What does a domain vision statement contain?', options: ['The architecture and the technologies', 'The core domain and the value it brings', 'All requirements in short form', 'The schedule of the project'], answer: 1, explain: 'About a page, without everything that isn’t special.' },
+      { q: 'What does a domain vision statement contain?', options: ['The architecture and the most important technologies', 'The core domain and the value it brings', 'All requirements in short form', 'The schedule of the project'], answer: 1, explain: 'About a page, without everything that isn’t special.' },
       { q: 'A search in a graph is used by the ranking of causes. What is it?', options: ['The core, because it is difficult', 'A supporting subdomain', 'A bounded context', 'A cohesive mechanism'], answer: 3, explain: 'It is a complicated “how”. Behind a small interface, the model only says what it wants.' },
-      { q: 'What do you mostly move in order to get a segregated core?', options: ['Everything that isn’t core', 'The core into a new service', 'The database tables', 'The user interface'], answer: 0, explain: 'You remove what surrounds it. The core itself hardly changes.' },
-      { q: 'The system clock is a generic part. Does it need less verification?', options: ['Yes, generic parts are unimportant', 'Yes, because it was bought', 'No, core and criticality are two different lists', 'No, because all generic parts are critical'], answer: 2, explain: 'Generic says that it doesn’t make you special. A wrong clock can still do great harm.' },
-      { q: 'Which step gives you something after one afternoon?', options: ['The abstract core', 'The vision statement', 'The segregated core', 'A new framework for mechanisms'], answer: 1, explain: 'It needs no change in the code, and it tells everybody where the best work should go.' }
+      { q: 'What do you mostly move in order to get a segregated core?', options: ['Everything that isn’t core', 'The core into a new service', 'The database tables of all modules', 'The user interface'], answer: 0, explain: 'You remove what surrounds it. The core itself hardly changes.' },
+      { q: 'The system clock is a generic part. Does it need less verification?', options: ['Yes, generic parts are unimportant', 'Yes, because it was bought', 'No, core and criticality are two different lists', 'No, because all generic parts of a system are critical'], answer: 2, explain: 'Generic says that it doesn’t make you special. A wrong clock can still do great harm.' },
+      { q: 'Which step gives you something after one afternoon?', options: ['The abstract core with its interfaces', 'The vision statement', 'The segregated core, in its own module', 'A new framework for mechanisms'], answer: 1, explain: 'It needs no change in the code, and it tells everybody where the best work should go.' }
     ]
   });
 })();

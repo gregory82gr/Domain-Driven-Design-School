@@ -159,7 +159,7 @@
     return [
       section('Refactor in small, safe steps', h('div', { html: R.intro }), list(R.steps, 'ol'),
         h('p', { class: 'note', html: 'After <b>every</b> step: <code>dotnet test ' + S.prefix + '.Tests</code>. If it goes red, undo the step instead of debugging forward.' })),
-      section('Mistakes students make here', list(R.mistakes)),
+      section('Mistakes that are easy to make here', list(R.mistakes)),
       h('section', { class: 'panel' }, h('h2', null, 'Reference solution'),
         h('p', { class: 'muted small' }, 'This is one good solution, not the only one. Compare after you have a green Spec of your own.'),
         reveal('Show the files that changed in this sprint',
@@ -204,7 +204,7 @@
     update();
     return [
       section('Look back', ...R.questions.map(([q, a]) => reveal(q, h('div', { html: a })))),
-      h('section', { class: 'panel' }, h('h2', null, 'Code review from a senior'), h('p', { class: 'muted small' }, 'Typical student submissions for this sprint, and what a reviewer would say.'),
+      h('section', { class: 'panel' }, h('h2', null, 'Code review from a senior'), h('p', { class: 'muted small' }, 'Code that looks right at first, and what a reviewer would say. We wrote these examples ourselves.'),
         ...R.review.map(r => h('div', { class: 'review' }, r.code ? h('pre', { class: 'code q-code', html: r.code.split('\n').map(DDD.highlightLine).join('\n') }) : null,
           h('div', { class: 'review-comment' }, h('span', { class: 'review-who' }, 'Reviewer'), h('div', { html: r.comment }))))),
       h('section', { class: 'panel' }, h('h2', null, 'Self-check'), h('div', { class: 'rubric' }, ...boxes), h('div', { class: 'rubric-actions' }, doneBtn, status)),

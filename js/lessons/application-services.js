@@ -160,10 +160,10 @@ public sealed class CloseCaseHandler(ICases cases, TimeProvider clock, Action<st
     },
     quiz: [
       { q: 'Which line doesn’t belong in an application service?', options: ['var c = cases.Find(id);', 'if (c.Evidence.Count == 0) return;', 'cases.Save();', 'events.Publish(c.TakeEvents());'], answer: 1, explain: 'It is a rule of the investigation, and the case knows it already. The others are steps.' },
-      { q: 'Where does the current time come from?', options: ['The aggregate calls DateTime.Now', 'The database sets it when saving', 'The application service passes it on', 'The browser sends it along'], answer: 2, explain: 'Then the model needs no clock, and a test can choose any time.' },
-      { q: 'The import needs to close cases as well. What do you do?', options: ['It uses the same use case as the web page', 'It gets its own SQL statement', 'It sends HTTP requests to the web page', 'It gets a copy of the rules'], answer: 0, explain: 'Another door to the same use case. Everything else creates a second version of the rules.' },
+      { q: 'Where does the current time come from?', options: ['The aggregate calls DateTime.Now', 'The database sets it when saving', 'The application service passes it on', 'The browser sends it along with the request'], answer: 2, explain: 'Then the model needs no clock, and a test can choose any time.' },
+      { q: 'The import needs to close cases as well. What do you do?', options: ['It uses the same use case as the web page', 'It gets an SQL statement of its own for closing', 'It sends the same HTTP requests as the web page', 'It gets a copy of the rules'], answer: 0, explain: 'Another door to the same use case. Everything else creates a second version of the rules.' },
       { q: '“Nobody signs their own verdict.” Where does this rule belong?', options: ['In the login', 'In the web page', 'In the database', 'In the model'], answer: 3, explain: 'It would also hold with paper files. It is about investigations and not about access to software.' },
-      { q: 'A request is refused by a business rule. How should the program treat it?', options: ['As a crash that is reported to the developers', 'As a normal answer for the user', 'It should repeat it three times', 'It should ignore it'], answer: 1, explain: 'The model did its job. The user gets the sentence that explains the rule.' }
+      { q: 'A request is refused by a business rule. How should the program treat it?', options: ['As a crash that is reported to the developers', 'As a normal answer for the user', 'It should repeat the request three times', 'It should ignore it'], answer: 1, explain: 'The model did its job. The user gets the sentence that explains the rule.' }
     ]
   });
 })();

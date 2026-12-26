@@ -144,11 +144,11 @@ public sealed record SplitDecision(string Context, string WhatWeCanDoAfterwards,
       next: 'stay-or-split'
     },
     quiz: [
-      { q: 'Which reason speaks for a service of its own?', options: ['The code is untidy', 'Another team has to release on its own', 'It is a bounded context', 'The current program is five years old'], answer: 1, explain: 'It names something that you can’t do today. The others can be solved without a network.' },
+      { q: 'Which reason speaks for a service of its own?', options: ['The code is untidy', 'Another team has to release on its own', 'It is a bounded context, and each needs a service', 'The current program is already more than five years old'], answer: 1, explain: 'It names something that you can’t do today. The others can be solved without a network.' },
       { q: 'What do you separate first?', options: ['The data', 'The repository', 'The server', 'The team'], answer: 0, explain: 'As long as two programs share tables, they aren’t separate, wherever they run.' },
-      { q: 'Five services are all needed for one request, each available 99.9% of the time. How available is the request?', options: ['99.9%', 'More than 99.9%', 'About 90%', 'About 99.5%'], answer: 3, explain: '0.999 to the power of 5, if they fail independently. That is almost 44 hours a year instead of 9.' },
-      { q: 'What is the relationship between a bounded context and a service?', options: ['They are two words for the same thing', 'A service always contains several contexts', 'A context is a candidate for a service', 'They exclude each other'], answer: 2, explain: 'The context is a border of meaning. Whether it becomes a unit of operation is another decision.' },
-      { q: 'Two services have to be changed together for each feature. What do you consider?', options: ['A faster network', 'Putting them together again', 'A third service in between', 'More meetings'], answer: 1, explain: 'What always changes together belongs together. Going back isn’t a defeat.' }
+      { q: 'Five services are all needed for one request, each available 99.9% of the time. How available is the request?', options: ['99.9%, like each service', 'More than 99.9%', 'About 90%, five times worse', 'About 99.5%'], answer: 3, explain: '0.999 to the power of 5, if they fail independently. That is almost 44 hours a year instead of 9.' },
+      { q: 'What is the relationship between a bounded context and a service?', options: ['They are two words for the same thing', 'A service always contains several contexts', 'A context may become a service', 'They exclude each other'], answer: 2, explain: 'The context is a border of meaning. Whether it becomes a unit of operation is another decision.' },
+      { q: 'Two services have to be changed together for each feature. What do you consider?', options: ['A faster network between the two', 'Putting them together again', 'A third service that stands between them', 'More meetings'], answer: 1, explain: 'What always changes together belongs together. Going back isn’t a defeat.' }
     ]
   });
 })();

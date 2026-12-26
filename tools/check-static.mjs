@@ -83,12 +83,21 @@ for (const [proj, dir] of Object.entries(projects)) {
     for (const [word, t] of Object.entries(c.terms)) if (!terms.has(t)) fail(`${id}: "${word}" names the glossary term ${t}, which does not exist`);
     if (DDD.patterns[id].name !== c.name) fail(`${id} is called "${DDD.patterns[id].name}" on the page and "${c.name}" in the menu`);
     if (DDD.patterns[id].category !== c.group.name) fail(`${id} says it is in "${DDD.patterns[id].category}", and the menu says "${c.group.name}"`);
+    if (!(DDD.sources[id] || []).length) fail(`${id} names no source (js/sources.js)`);
     if (!DDD.patterns[id].lesson.critical.includes('The limit')) fail(`${id}: the box about critical systems names no limit`);
   }
   for (const id of Object.keys(DDD.companions)) if (!order.includes(id)) fail(`the companion ${id} is no lesson`);
   for (const id of Object.keys(DDD.origins)) if (!order.includes(id) || DDD.companions[id]) fail(`the origin of ${id} has no lesson, or the lesson is a companion`);
   for (const s of Object.values(DDD.movedSections)) if (!DDD.sections.some(x => x.id === s)) fail(`an old section moved to ${s}, which does not exist`);
   for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
+
+  for (const id of [...Object.keys(DDD.sources), ...Object.keys(DDD.debates)]) if (!order.includes(id)) fail(`js/sources.js names ${id}, which is no lesson`);
+
+  // A quiz must not give its answers away by their length: always taking the option at one place in the order of length must not pay off.
+  const rank = [0, 0, 0, 0];
+  for (const id of order) for (const q of DDD.patterns[id].quiz) rank[q.options.filter(o => o.length > q.options[q.answer].length).length]++;
+  const all = rank.reduce((a, b) => a + b);
+  rank.forEach((n, i) => { if (n / all > 0.35) fail(`in ${Math.round(100 * n / all)}% of the quiz questions, the right answer is number ${i + 1} by length (at most 35%)`); });
 
   const solution = source('nexus', 's3', 'Nexus.Diagnostics/RootCauseCase.cs').split('\n').map(l => l.trim());
   for (const l of DDD.patterns['root-cause-case'].lesson.code.split('\n').map(x => x.trim())) if (l && !l.startsWith('// ...') && !solution.includes(l)) fail(`root-cause-case shows a line that is not in the solution: ${l}`);

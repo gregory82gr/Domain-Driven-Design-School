@@ -138,10 +138,10 @@ public static class ReportPolicy
     },
     quiz: [
       { q: 'Which note is a well-written domain event?', options: ['Close case', 'Hypothesis rejected', 'Investigation', 'Row saved'], answer: 1, explain: 'It is in the past tense, and an expert cares about it. The others are a command, a topic and a technical detail.' },
-      { q: 'A heated discussion begins about one detail. What does the person who leads the workshop do?', options: ['Write a hot spot and go on', 'Stop until everybody agrees', 'Decide it alone', 'Remove the event'], answer: 0, explain: 'The question must not be lost, and it must not stop the story either.' },
+      { q: 'A heated discussion begins about one detail. What does the person who leads the workshop do?', options: ['Write a hot spot and go on', 'Stop until everybody agrees', 'Decide it alone, so that the group can go on', 'Remove the event until everybody agrees'], answer: 0, explain: 'The question must not be lost, and it must not stop the story either.' },
       { q: '“Whenever a case is closed, the deadline starts.” What is this on the wall?', options: ['A command', 'An aggregate', 'A policy', 'A person'], answer: 2, explain: 'A policy reacts to an event and causes the next step. Listen for “whenever … then”.' },
-      { q: 'Where on the wall do you look for a border between contexts?', options: ['Where there are the most notes', 'Exactly in the middle', 'At every command', 'Where the speaker and the words change'], answer: 3, explain: 'Other people with other words suggest another model. It is a candidate that you check later.' },
-      { q: 'How is event storming related to event sourcing?', options: ['They are two names for one thing', 'One is a workshop, the other a way to store data', 'You need the first to do the second', 'Event sourcing is the online version'], answer: 1, explain: 'They share the word “event”. You can do either one without the other.' }
+      { q: 'Where on the wall do you look for a border between contexts?', options: ['Where the most notes hang close together', 'Exactly in the middle', 'At every command', 'Where the speaker and the words change'], answer: 3, explain: 'Other people with other words suggest another model. It is a candidate that you check later.' },
+      { q: 'How is event storming related to event sourcing?', options: ['They are two names for one thing', 'One is a workshop, the other a way to store data', 'You can only do the second after you have done the first', 'Event sourcing is the online version'], answer: 1, explain: 'They share the word “event”. You can do either one without the other.' }
     ]
   });
 })();

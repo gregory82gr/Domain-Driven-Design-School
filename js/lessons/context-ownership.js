@@ -138,10 +138,10 @@ namespace Nexus.Compliance
       next: 'schema-or-context'
     },
     quiz: [
-      { q: 'Who owns the fact “this alarm is a symptom of FV-104”?', options: ['Alarms, because it is about an alarm', 'Plant, because FV-104 is a valve', 'Diagnostics, because its rules decide it', 'All three together'], answer: 2, explain: 'It is a conclusion of the investigation. The rules that make it true belong to Diagnostics.' },
+      { q: 'Who owns the fact “this alarm is a symptom of FV-104”?', options: ['Alarms, because the sentence is about an alarm', 'Plant, because FV-104 is a valve of the plant', 'Diagnostics, because its rules decide it', 'All three together'], answer: 2, explain: 'It is a conclusion of the investigation. The rules that make it true belong to Diagnostics.' },
       { q: 'Compliance keeps a copy of the verdict. What must the copy have?', options: ['A source and a time', 'Its own signature', 'All details of the case', 'A method to correct it'], answer: 0, explain: 'Then the reader knows whose fact it is and how old it may be.' },
       { q: 'Compliance finds a typing error in a verdict. What should it do?', options: ['Correct its own copy', 'Correct the row in the table', 'Leave it, nobody will notice', 'Ask the owner to correct it'], answer: 3, explain: 'Only the owner may change the fact. Then all copies follow, and there is a trace.' },
-      { q: 'Why is it risky to read the tables of another context directly?', options: ['It is always too slow', 'You depend on its inner structure', 'You could delete something by accident', 'SQL doesn’t allow it'], answer: 1, explain: 'The tables are an internal matter of the owner. A harmless rename there breaks your query here.' },
+      { q: 'Why is it risky to read the tables of another context directly?', options: ['It is always slower than sending a message', 'You depend on its inner structure', 'You could delete something by accident', 'SQL Server doesn’t allow it between schemas'], answer: 1, explain: 'The tables are an internal matter of the owner. A harmless rename there breaks your query here.' },
       { q: 'For safety, two sensors measure the same temperature. Does this break the rule of one owner?', options: ['Yes, one sensor must be removed', 'Yes, but it is allowed in critical systems', 'No, they are two measurements, and each has its owner', 'No, because sensors have no context'], answer: 2, explain: 'Each measurement is a fact of its own. A separate rule compares them, and that rule has an owner too.' }
     ]
   });
