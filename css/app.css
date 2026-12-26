@@ -1020,3 +1020,18 @@ label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center
   .route li { flex: none; max-width: none; }
   .route li + li::before { content: "\2193"; left: 18px; top: -13px; }
 }
+
+/* Hidden questions: a path of thoughts, and the turn that leaves the road. */
+.dead-end { border-left: 5px solid #e11d48; }
+.dead-group { margin: 30px 0 10px; }
+.dead-steps { display: grid; gap: 18px; margin: 12px 0; }
+.dead-step { position: relative; display: flex; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 9px 14px; font: inherit; text-align: left; color: var(--text); background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+.dead-step + .dead-step::before { content: ""; position: absolute; left: 25px; top: -19px; height: 18px; border-left: 2px solid var(--line-strong); }
+.dead-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .82rem; font-weight: 700; background: var(--bg-card); border: 1px solid var(--line-strong); }
+.dead-step.miss { opacity: .65; }
+.dead-step.right { background: var(--ok-soft); border-color: var(--ok); }
+.dead-step.turn { background: var(--err-soft); border-color: var(--err); font-weight: 600; }
+.dead-step.after { border-style: dashed; opacity: .75; }
+.dead-answer h4 { margin: 12px 0 4px; }
+.dead-ask { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); }
+.panel + .dead-end { margin-top: 16px; }

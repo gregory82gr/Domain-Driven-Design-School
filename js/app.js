@@ -67,6 +67,7 @@
       h('a', { class: 'side-link home' + (route.view === 'origins' ? ' active' : ''), href: '#/origins' }, 'From DDD or not?'),
       h('a', { class: 'side-link home' + (route.view === 'critical' ? ' active' : ''), href: '#/critical' }, 'DDD in critical systems'),
       h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'),
+      h('a', { class: 'side-link home' + (route.view === 'hidden' ? ' active' : ''), href: '#/hidden-questions' }, 'Hidden questions'),
       h('a', { class: 'side-link home' + (route.view === 'questions' ? ' active' : ''), href: '#/questions' }, 'Open questions'));
     for (const sec of DDD.sections) {
       const st = sectionStats(sec);
@@ -149,6 +150,7 @@
     if (parts[0] === 'history') return { view: 'section', section: 'why', anchor: 'th-where-the-ideas-come-from' };
     if (parts[0] === 'origins') return { view: 'origins' };
     if (parts[0] === 'critical') return { view: 'critical' };
+    if (parts[0] === 'hidden-questions') return { view: 'hidden' };
     if (parts[0] === 'questions') return { view: 'questions' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
@@ -169,7 +171,7 @@
   function pageTitle(r) {
     const sec = DDD.sections.find(s => s.id === r.section);
     const name = r.view === 'pattern' ? `${DDD.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'test' ? `${sec.title} mixed test`
-      : { index: 'Index', concepts: 'All DDD concepts', origins: 'From DDD or not?', critical: 'DDD in critical systems', questions: 'Open questions', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+      : { index: 'Index', concepts: 'All DDD concepts', origins: 'From DDD or not?', critical: 'DDD in critical systems', hidden: 'Hidden questions', questions: 'Open questions', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'DDD School';
   }
 
@@ -230,6 +232,7 @@
     else if (r.view === 'concepts') viewConcepts();
     else if (r.view === 'critical') viewCritical();
     else if (r.view === 'origins') viewOrigins();
+    else if (r.view === 'hidden') viewHidden();
     else if (r.view === 'questions') viewQuestions();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DDD.patterns[r.pattern], r.tab);
@@ -377,6 +380,25 @@
           h('p', null, h('a', { href: `#/${sec.id}/${id}` }, 'Open the lesson \u2192')))))));
   }
 
+  /* The hidden questions of all lessons on one page (js/dead-ends.js). */
+  function viewHidden() {
+    const lesson = id => { const c = DDD.findCatalogEntry(id); return h('a', { href: `#/${c.section.id}/${id}` }, c.name); };
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Hidden questions')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'Hidden questions'),
+        h('p', { class: 'lead' }, 'Some questions are hard to say aloud, because everybody else seems to know the answer. If they stay unsaid, a small gap in knowledge and a few reasonable thoughts are enough to end up in a dead end.')),
+      h('section', { class: 'panel prose' }, h('h2', null, 'Why clever people get stuck'),
+        h('p', null, 'A wrong path rarely begins with a stupid thought. It begins with right ones. Then comes a thought that sounds just as natural and needs something that nobody has told you. Everything after it is logical, and that is why it is so hard to find the mistake.'),
+        DDD.figureEl(DDD.deadEndFigure()),
+        h('p', null, h('b', null, 'How to use this page. '), 'Read the thoughts and press the first one that you don\u2019t believe. If you find it hard, good: then this question was worth asking.'),
+        h('p', { class: 'muted small' }, 'We wrote these paths by thinking about where explanations of DDD leave a gap. They are not the result of a study, and nobody is quoted here.')),
+      ...DDD.deadEndGroups.flatMap(([g, title]) => [h('h2', { class: 'dead-group' }, title),
+        ...DDD.deadEnds.filter(d => d.group === g).flatMap(d => [DDD.deadEndCard(d), h('p', { class: 'small debate-from' }, 'Read more in the lesson ', lesson(d.page))])]),
+      h('section', { class: 'panel prose' }, h('h2', null, 'When you are stuck with a question of your own'),
+        h('ol', null, h('li', null, 'Write down your thoughts as short sentences, one below the other.'), h('li', null, 'Ask at each one: how do I know this? Mark the ones where the answer is \u201Ceverybody does it\u201D or \u201Cit is logical\u201D.'),
+          h('li', null, 'Take the first mark, not the last one, and try to find a counterexample.'), h('li', null, 'Say the question aloud to one person. If they are silent for a moment, they have it too.'))));
+  }
+
   /* The open questions of all lessons on one page (js/sources.js). */
   function viewQuestions() {
     main.append(
@@ -483,7 +505,7 @@
     if (r.section === 'labs') return 'labs';
     if (r.view === 'test') return 'quiz';
     if (r.view === 'pattern') return { practice: 'practice', quiz: 'quiz' }[r.tab] || 'learn';
-    if (r.view === 'section' || r.view === 'concepts' || r.view === 'origins' || r.view === 'critical' || r.view === 'questions') return 'organize';
+    if (r.view === 'section' || r.view === 'concepts' || r.view === 'origins' || r.view === 'hidden' || r.view === 'critical' || r.view === 'questions') return 'organize';
     if (r.view === 'index') return 'search';
     if (r.view === 'glossary' || r.view === 'distinctions') return r.view;
     return 'start';

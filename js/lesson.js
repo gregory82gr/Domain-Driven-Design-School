@@ -101,6 +101,7 @@ window.DDD = window.DDD || {};
       L.myths && L.myths.length ? h('section', { class: 'panel prose avoid' }, h('h2', null, 'Common misunderstandings'),
         h('dl', { class: 'smells' }, ...L.myths.flatMap(([m, t]) => [h('dt', { html: m }), h('dd', { html: t })]))) : null,
       h('section', { class: 'panel keep' }, h('h2', null, 'What to keep'), h('ul', { class: 'checks' }, ...L.keep.map(x => h('li', { html: x })))),
+      DDD.deadEndFor(p.id),
       DDD.debateCard(p.id, 'Open question'),
       ctx.keyTermsPanel(p.id),
       DDD.sourcesPanel(p.id),

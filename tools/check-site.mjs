@@ -19,7 +19,7 @@ const page = await open();
 // The first visit loads the app shell only: no content of any page.
 const early = await page.evaluate(() => performance.getEntriesByType('resource').map(e => new URL(e.name).pathname).filter(p => p.endsWith('.js') && !/\/sw\.js$/.test(p)));
 if (early.length > 8) problems.push(`Home loads ${early.length} scripts: ${early.join(', ')}`);
-const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/distinctions', '#/concepts', '#/critical', '#/origins', '#/questions',
+const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/distinctions', '#/concepts', '#/critical', '#/origins', '#/hidden-questions', '#/questions',
   ...DDD.sections.map(s => '#/' + s.id),
   ...DDD.sections.filter(s => s.id === 'tactical').map(s => `#/${s.id}/test`),
   ...Object.values(DDD.patterns).map(p => `#/${p.section}/${p.id}`)]);
@@ -168,7 +168,7 @@ async function takeTest(sec) {
     const walk = x => {
       if (typeof x === 'string') { for (const m of x.matchAll(/href="#\/([^"]*)"/g)) {
         const [a, b] = m[1].split('/');
-        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical', 'origins', 'questions', 'history'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
+        const ok = !a || (['help', 'about', 'glossary', 'index', 'distinctions', 'concepts', 'critical', 'origins', 'hidden-questions', 'questions', 'history'].includes(a) ? !b || (a === 'help' ? DDD.help : a === 'glossary' ? DDD.glossary : DDD.distinctions).some(t => t.id === b) : DDD.sections.some(s => s.id === a) && (!b || (DDD.patterns[b] && DDD.patterns[b].section === a)));
         if (!ok) out.add(m[0]);
       } } else if (x && typeof x === 'object' && !seen.has(x)) { seen.add(x); Object.values(x).forEach(walk); }
     };
@@ -176,6 +176,19 @@ async function takeTest(sec) {
     return [...out];
   });
   if (bad.length) problems.push(`links that lead nowhere: ${bad.join(', ')}`);
+}
+
+// Hidden questions: the answer stays closed after a wrong choice and opens at the turn.
+{
+  await page.evaluate(() => { location.hash = '#/hidden-questions'; });
+  await page.waitForSelector('.dead-end');
+  problems.push(...await page.evaluate(() => DDD.deadEnds.flatMap(d => {
+    const card = document.getElementById('hidden-' + d.id), steps = card.querySelectorAll('.dead-step'), answer = card.querySelector('.dead-answer');
+    steps[0].click();
+    if (!answer.hidden) return [`hidden question ${d.id}: a wrong choice opens the answer`];
+    steps[d.turn].click();
+    return answer.hidden ? [`hidden question ${d.id}: the turn doesn't open the answer`] : [];
+  })));
 }
 
 // Fine distinctions: every example has a side, both sides occur, and a card can be finished.
