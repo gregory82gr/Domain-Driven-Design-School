@@ -100,6 +100,12 @@ window.DDD = window.DDD || {};
       web('Fabio Palomba and others', 'A large-scale empirical study on the lifecycle of code smell co-occurrences', 'Information and Software Technology 99, 2018', 'https://www.iris.unisa.it/handle/11386/4708098', 'How often code smells appear together. The authors also say what the numbers don’t show.'),
       web('Aiko Yamashita and Leon Moonen', 'Exploring the Impact of Inter-smell Relations on Software Maintainability', 'ICSE 2013', 'https://2013.icse-conferences.org/content/exploring-impact-inter-smell-relations-software-maintainability-empirical-study.html', 'Professional developers changed four systems for four weeks. Smells in the same place influenced each other.')],
     'messy-system': [implicit, martin('the payroll case study, chapters 18 and 22', 'Another payroll, designed from the point of view of objects. Its first model fails, too.'), evans('p. 28 to 37, Context Mapping', 'The names for the relationships on your map.')],
+    'vague-request': [
+      ['Eric Evans', 'Domain-Driven Design (2003)', 'chapter 1, “Crunching Knowledge”, p. 13 to 19', 'https://ptgmedia.pearsoncmg.com/images/0321125215/samplechapter/evansch01.pdf', 'Free sample chapter of the publisher. On p. 17 to 19, “Extracting a Hidden Concept”: a ship that is overbooked on purpose.'],
+      evans('p. 40 to 42, Core Domain, Generic Subdomains, Domain Vision Statement', 'Where to work yourself, when to look at finished products, and one page about the value.'),
+      web('U.S. Department of Transportation', 'Bumping & Oversales', 'information for passengers', 'https://www.transportation.gov/individuals/aviation-consumer-protection/bumping-oversales', 'Why airlines oversell, why they must ask for volunteers first, and that weight can limit the passengers of small planes.'),
+      web('European Union', 'Regulation (EC) No 261/2004, Article 4', '2004, text at legislation.gov.uk', 'https://www.legislation.gov.uk/eur/2004/261/article/4/adopted', 'The European rule: first volunteers, then compensation.'),
+      monolithFirst],
     'own-system': [evans('p. 28 and 29, Context Map', 'Describe what is there, before you change it.'), evans('p. 39 to 46, Distillation for Strategic Design', 'How to find and show the core.')]
   };
 

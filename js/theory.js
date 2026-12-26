@@ -222,6 +222,7 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
 <ul><li><a href="#/whole/whole-on-one-page">The whole on one page</a> follows one decision down to the code, and a pain back up to its cause.</li>
 <li><a href="#/whole/design-smells">Design smells</a> teaches you to read symptoms, and to look for the illness behind a group of them.</li>
 <li><a href="#/whole/messy-system">Draw the map yourself</a> gives you five voices, a table with 84 columns and no map.</li>
+<li><a href="#/whole/vague-request">From a vague wish to a proposal</a> begins even earlier: a client, two sentences, and the word “microservices”.</li>
 <li><a href="#/whole/own-system">A sheet for your own system</a> has nine questions, and the answers are yours.</li></ul>
 <p><b>A word about the names.</b> “Seeing the whole” isn’t a term of DDD, and neither are the titles of these lessons. The ideas inside are from DDD, with two visitors: the seven design smells of Robert C. Martin, and the observation of Melvin Conway about teams. How we connect them is our own reasoning. We have not tested it with architects.</p>`
     }, {

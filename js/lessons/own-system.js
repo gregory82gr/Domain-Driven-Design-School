@@ -92,7 +92,7 @@
         {
           title: 'A sheet that is filled in',
           picture: '<p>A recipe helps more if you have seen the cake once.</p>',
-          see: { html: `<p class="small muted">Boreas Ferries, from the last lesson. The answers are short, and two of them are uncomfortable.</p><div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>${QUESTIONS.map(([, name, , , a], i) => `<tr><th>${i + 1} ${name}</th><td>${a}</td></tr>`).join('')}</tbody></table></div>` },
+          see: { html: `<p class="small muted">Boreas Ferries, from <a href="#/whole/messy-system">Draw the map yourself</a>. The answers are short, and two of them are uncomfortable.</p><div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>${QUESTIONS.map(([, name, , , a], i) => `<tr><th>${i + 1} ${name}</th><td>${a}</td></tr>`).join('')}</tbody></table></div>` },
           name: `<p>Compare the answers to 2 and 9. The first step doesn’t cure the pain of 4 March directly. It cures what the team found out on the way: the hours without an owner. Whoever wrote this sheet should notice that and ask: “Is this really the right first step, or do we begin with the flag <code>IsActive</code>?”</p>
 <p>Both can be defended. The flag has done harm already, and it is quicker to repair. The hours cost two days every month. <b>A sheet doesn’t decide.</b> It puts the things side by side, so that you can.</p>`
         },

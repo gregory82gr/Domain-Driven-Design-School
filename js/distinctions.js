@@ -93,6 +93,28 @@ DDD.distinctions = [
       ['Twelve lines for “try again after an error” in seven classes', 'isA', 'Technical knowledge can be repeated needlessly, too.']]
   },
   {
+    id: 'wish-need', cat: 'big', a: 'What the client asks for', b: 'What the client needs', pages: ['vague-request'],
+    ask: 'Is it a thing to build, or a situation that should change?',
+    isA: 'A solution as the client imagines it. It deserves respect, and it is a guess.',
+    isB: 'What should be different afterwards. You recognize it because it can be reached in several ways.',
+    cost: 'If you build the wish without the need, everything works, everybody has signed, and the problem is still there.',
+    cases: [
+      ['“An app for booking seats”', 'isA', 'It names a thing. Ask what will be better when it exists.'],
+      ['“Guests should reach the island, also when the wind blows”', 'isB', 'You could do it with airplanes, ferries or one more night.'],
+      ['“We need a dashboard”', 'isA', 'Which decision will somebody make with it on Monday?']]
+  },
+  {
+    id: 'command-fact', cat: 'rules', a: 'A command', b: 'A fact from outside', pages: ['vague-request'],
+    ask: 'Would the world be different if our program said no?',
+    isA: 'Somebody wants something from our model. It may refuse.',
+    isB: 'Something has already happened, or somebody else has decided it. The model can only take note and deal with it.',
+    cost: 'If your model refuses a fact, it is consistent and wrong. People then write the truth on a piece of paper.',
+    cases: [
+      ['“Confirm four guests for the flight at nine”', 'isA', 'If there is no room, the answer is no.'],
+      ['“Tomorrow, only 14 may fly”', 'isB', 'The pilot has decided. The program finds out who needs another way.'],
+      ['“The delivery has arrived, two boxes are missing”', 'isB', 'They are missing, even if the order says otherwise.']]
+  },
+  {
     id: 'essential-accidental', cat: 'big', a: 'Essential complexity', b: 'Accidental complexity', pages: ['when-ddd'],
     ask: 'Would it still be there with perfect tools?',
     isA: 'It is in the problem: rules, exceptions, contradictions between people.',

@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v1.10.0';
+const VERSION = 'v1.11.0';
 const CACHE = `ddd-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -85,6 +85,7 @@ const ASSETS = [
   './js/lessons/three-designs.js',
   './js/lessons/two-truths.js',
   './js/lessons/ubiquitous-language.js',
+  './js/lessons/vague-request.js',
   './js/lessons/value-objects.js',
   './js/lessons/when-ddd.js',
   './js/lessons/whole-on-one-page.js',
@@ -143,6 +144,7 @@ const ASSETS = [
   './js/practice/three-designs.js',
   './js/practice/two-truths.js',
   './js/practice/ubiquitous-language.js',
+  './js/practice/vague-request.js',
   './js/practice/value-objects.js',
   './js/practice/when-ddd.js',
   './js/practice/whole-on-one-page.js',
