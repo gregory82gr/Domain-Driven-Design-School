@@ -156,6 +156,7 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
 <tr><th>2018</th><td data-label="Who and what"><b>Jimmy Bogard</b> describes <a href="https://jimmybogard.com/vertical-slice-architecture/" target="_blank" rel="noopener">vertical slices</a></td><td data-label="What DDD uses today"><a href="#/technical/architecture-styles">architecture</a> (companion)</td></tr>
 </tbody></table></div>
 <p><b>So what did Evans add?</b> The older ideas mostly ask how to build a program <b>correctly</b>. He put another question in front: <b>what does the business mean?</b> An invariant is the best example. The word comes from the theory of programs. In DDD, the experts tell you the rule, and the rule tells you where the border of an aggregate lies.</p>
+<p>Which idea belongs to DDD, and which one only stands beside it? <a href="#/origins">From DDD or not?</a> answers it for each idea.</p>
 <p class="muted small">This is a selection, not a complete history. Under the titles of many lessons, you find a line about the origin of the concept.</p>`
       },
       {
@@ -199,18 +200,8 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
     }, {
       title: 'What is DDD here, and what comes from elsewhere',
       html: `<p>Sagas, outbox or CQRS are often mentioned together with DDD, so people think that they are parts of it. They aren\u2019t. They are good neighbors: they solve problems that appear when you take aggregates and bounded contexts seriously. In this school they carry the mark <span class="pill companion">Companion</span>.</p>
-<div class="table-scroll"><table class="notation vs-table"><thead><tr><th>Pattern</th><th>Where it comes from</th><th>Why it is here</th></tr></thead><tbody>
-<tr><th><a href="#/technical/read-models">CQRS</a></th><td data-label="Where it comes from">Greg Young, building on Bertrand Meyer\u2019s separation of commands and queries. Not in Evans\u2019s book.</td><td data-label="Why it is here">Screens need other data than rules do.</td></tr>
-<tr><th><a href="#/technical/event-sourcing">Event sourcing</a></th><td data-label="Where it comes from"><a href="https://martinfowler.com/eaaDev/EventSourcing.html" target="_blank" rel="noopener">Martin Fowler</a> described it in 2005. The idea is much older: bookkeeping works like this.</td><td data-label="Why it is here">A history that can be explained.</td></tr>
-<tr><th><a href="#/technical/process-manager">Saga</a></th><td data-label="Where it comes from">Research on databases: H. Garcia-Molina and K. Salem, 1987</td><td data-label="Why it is here">Long processes across several aggregates or contexts</td></tr>
-<tr><th><a href="#/technical/process-manager">Process manager</a>, <a href="#/technical/inbox">idempotent receiver</a></th><td data-label="Where it comes from">G. Hohpe and B. Woolf, <em>Enterprise Integration Patterns</em> (2003)</td><td data-label="Why it is here">The basis of the inbox: a message may arrive twice.</td></tr>
-<tr><th><a href="#/technical/outbox">Outbox</a> and <a href="#/technical/inbox">inbox</a></th><td data-label="Where it comes from">The practice of messaging systems</td><td data-label="Why it is here">So that domain events really arrive in other contexts</td></tr>
-<tr><th><a href="#/technical/concurrency">Optimistic concurrency</a></th><td data-label="Where it comes from">Databases and enterprise applications</td><td data-label="Why it is here">It protects an aggregate when two people save.</td></tr>
-<tr><th><a href="#/technical/solution-structure">Ports and adapters</a></th><td data-label="Where it comes from">Alistair Cockburn, 2005. Evans himself describes a layered architecture.</td><td data-label="Why it is here">It keeps the model free of technology.</td></tr>
-<tr><th><a href="#/technical/context-to-service">Microservices</a></th><td data-label="Where it comes from">Made popular by J. Lewis and M. Fowler in 2014</td><td data-label="Why it is here">Bounded contexts are often used to find their borders.</td></tr>
-<tr><th><a href="#/strategic/event-storming">Event storming</a></th><td data-label="Where it comes from">Alberto Brandolini, from the DDD community</td><td data-label="Why it is here">A workshop that finds events, borders and questions.</td></tr>
-</tbody></table></div>
-<p><b>From DDD itself</b> come the layered architecture that isolates the model, the application service as a thin layer, and domain events. Repositories are DDD too: their interface belongs to <a href="#/tactical/repositories">tactical design</a>, and their code with EF Core is shown here.</p>
+<p>The page <a href="#/origins">From DDD or not?</a> shows the route of each one: who described it, when, and why it stands beside DDD.</p>
+<p><b>Evans himself describes</b> a layered architecture that isolates the model (layers are older than DDD), the application service as a thin layer, and domain events. Repositories are DDD too: their interface belongs to <a href="#/tactical/repositories">tactical design</a>, and their code with EF Core is shown here.</p>
 <p>You can do very good DDD without a single companion.</p>`
     }, {
       title: 'Who decides what?',

@@ -88,6 +88,13 @@ for (const [proj, dir] of Object.entries(projects)) {
   }
   for (const id of Object.keys(DDD.companions)) if (!order.includes(id)) fail(`the companion ${id} is no lesson`);
   for (const id of Object.keys(DDD.origins)) if (!order.includes(id) || DDD.companions[id]) fail(`the origin of ${id} has no lesson, or the lesson is a companion`);
+  // The page #/origins and the marks under the lesson titles say the same.
+  for (const g of DDD.originGroups) for (const e of g.entries) for (const id of [e.page, ...(e.also || [])]) {
+    const mark = DDD.companions[id] ? 'beside' : (DDD.origins[id] || [])[0];
+    if (mark !== g.kind) fail(`#/origins lists ${e.name} as ${g.kind}, and the lesson ${id} is marked ${mark}`);
+  }
+  const routed = new Set(DDD.originGroups.flatMap(g => g.entries.flatMap(e => [e.page, ...(e.also || [])])));
+  for (const id of Object.keys(DDD.companions)) if (!routed.has(id)) fail(`the companion ${id} is missing on #/origins`);
   for (const s of Object.values(DDD.movedSections)) if (!DDD.sections.some(x => x.id === s)) fail(`an old section moved to ${s}, which does not exist`);
   for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
 

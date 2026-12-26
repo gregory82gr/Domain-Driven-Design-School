@@ -6,7 +6,7 @@ window.DDD = window.DDD || {};
 (function () {
   /* Shared files, in the order they must run (names are paths under js/, without .js). */
   const PAGE = ['glossary', 'distinctions', 'figures', 'umlkit', 'sources', 'pictures'];
-  const SHARED = [...PAGE, 'lesson', 'theory', 'help', 'labs', 'labs/overview', 'practice'];
+  const SHARED = [...PAGE, 'lesson', 'theory', 'origins', 'help', 'labs', 'labs/overview', 'practice'];
 
   function pageFiles(id) {
     const { section, src, practice } = DDD.pageFiles[id];
@@ -24,6 +24,7 @@ window.DDD = window.DDD || {};
       case 'critical': return Object.keys(DDD.pageFiles).filter(id => DDD.pageFiles[id].section !== 'labs').flatMap(pageFiles).filter(f => !f.startsWith('practice'));
       case 'section': return ['figures', 'umlkit', 'lesson', 'theory', ...(r.section === 'labs' ? ['labs/overview'] : [])];
       case 'distinctions': return ['distinctions'];
+      case 'origins': return ['figures', 'umlkit', 'lesson', 'origins'];
       case 'questions': return ['sources'];
       case 'help': return ['help'];
       case 'about': return ['help', 'glossary'];

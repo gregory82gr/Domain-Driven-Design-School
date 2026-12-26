@@ -100,7 +100,7 @@
           picture: '<p>A gardener and a carpenter work on the same house. The garden doesn’t come from the carpentry. Still, they have to talk about where the door goes.</p>',
           see: { figure: family },
           name: `<p>None of these styles was derived from DDD. The hexagon was even drawn before the DDD book appeared. What they share with DDD is a <b>wish</b>: the part with the rules should be free of technology. Evans wanted it too, and used layers for it.</p>
-<p>So many DDD teams choose one of them, and that is why you often see them together. In this school they carry the mark “Companion”.</p>`
+<p>So many DDD teams choose one of them, and that is why you often see them together. In this school they carry the mark “Companion”. The page <a href="#/origins">From DDD or not?</a> sorts all the other ideas in the same way.</p>`
         },
         {
           title: 'Hexagonal, onion, clean: what does the model depend on?',

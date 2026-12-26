@@ -104,7 +104,7 @@ public sealed class SpendingAccount(decimal available)       // an object, with 
       myths: [
         ['“DDD replaced object-oriented programming.”', 'It uses it. DDD adds the question what the objects should mean.'],
         ['“Older ideas are outdated.”', 'You use all five in the same afternoon. A list of steps is still the best answer for a small script.'],
-        ['“Evans invented all of this.”', 'What is his is the question in front and the way that everything is connected. Many of the building blocks are older. The <a href="#/history">history with sources</a> shows what is older.']
+        ['“Evans invented all of this.”', 'What is his is the question in front and the way that everything is connected. Many of the building blocks are older. <a href="#/origins">From DDD or not?</a> shows it for each idea.']
       ],
       keep: [
         'Each idea is the answer to a question. Remember the questions, and the names will follow.',
