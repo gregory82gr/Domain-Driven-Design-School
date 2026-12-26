@@ -15,6 +15,12 @@
                not code (UML, a prompt, a sum). With bank: [wrong words] the answers are
                tapped from a list of words instead of typed.
      write     write C#: { task, given?, start, checks: [[what, regex, hint]], solution }
+     spot      find the flaw: { task, code (C# that compiles) or lines: [html], flaws: [[part of the line, why]], fine?: [[part of a line, why it is all right]] }.
+               The task says how many flaws there are. Each part must occur in one line only.
+     judge     decide a case without one right answer: { task, options: [[label, what speaks for it, what it costs]],
+               look: [what a good reason contains], twist: [a new fact, what it changes] }. Every option must be one that a good developer could defend.
+   The kind gives the level (DDD.practiceLevels), and the tab shows the steps by level. Progress is stored by the place in the list,
+   so new steps go to the end of a list, whatever their level is.
    The app has no compiler, so a write step looks for the parts of the answer in the text (see clean()).
    Other correct answers exist: the learner can always open a solution, compare, and mark the step as done.
    tools/check-exercises.mjs checks the content, and compiles all of its C# when given --emit. */
@@ -25,8 +31,18 @@ DDD.practice = DDD.practice || {};
   const h = (...a) => DDD.h(...a);
   const btn = (label, onclick, cls) => h('button', { type: 'button', class: 'btn' + (cls ? ' ' + cls : ''), onclick }, label);
 
-  const TITLES = { draw: 'Draw it', sequence: 'Draw it', sort: 'Sort them', order: 'Put them in order', timeline: 'Draw it', gaps: 'Fill the gaps', write: 'Write it yourself' };
+  const TITLES = { draw: 'Draw it', sequence: 'Draw it', sort: 'Sort them', order: 'Put them in order', timeline: 'Draw it', gaps: 'Fill the gaps', write: 'Write it yourself', spot: 'Find the flaw', judge: 'What would you do?' };
   const titleOf = s => s.title || TITLES[s.kind];
+
+  /* The ladder: [name, what you do there, kinds of steps]. Which step is harder for whom is our own estimate. */
+  DDD.practiceLevels = [
+    ['Recognize', 'Tell things apart, or put them in order.', ['draw', 'sequence', 'sort', 'order', 'timeline']],
+    ['Complete', 'Fill the gaps of an example that is almost finished.', ['gaps']],
+    ['Write', 'Write a small class yourself.', ['write']],
+    ['Find the flaw', 'The code compiles, the sentence sounds good, and something is wrong.', ['spot']],
+    ['Judge', 'A case with more than one good answer. You decide and give reasons, and then a fact changes.', ['judge']]
+  ];
+  DDD.practiceLevel = step => 1 + DDD.practiceLevels.findIndex(l => l[2].includes(step.kind));
 
   /* ---------- drawing: arrows between boxes ---------- */
   /* What the learner picks, and the kinds of edge it stands for. "Keeps" covers association and aggregation:
@@ -385,37 +401,116 @@ DDD.practice = DDD.practice || {};
       h('div', { class: 'btn-row' }, btn('Check', check, 'btn-primary'), open, btn('Start again', () => { area.value = step.start; delete drafts[key]; marks(null); say.className = 'feedback'; say.textContent = ''; area.focus(); })), say, sol);
   }
 
+  /* ---------- finding a flaw ---------- */
+  /* The lines of a spot step: { html, plain, flaw?, fine?, quiet: nothing to tap }. */
+  function spotLines(step) {
+    const find = (list, plain) => (list || []).find(x => plain.includes(x[0]));
+    const raw = step.lines || step.code.replace(/^\n+|\s+$/g, '').split('\n');
+    return raw.map(plain => ({ plain, html: step.lines ? plain : DDD.highlightLine(plain), flaw: find(step.flaws, plain), fine: find(step.fine, plain), quiet: !/[A-Za-z]/.test(plain) }));
+  }
+  function spot(step, p, done) {
+    const { say, tell } = feedback(), count = h('span', { class: 'muted small' }), reasons = h('ul', { class: 'pr-found' });
+    const total = step.flaws.length, found = new Set();
+    const rows = spotLines(step).map(line => {
+      const attrs = { class: 'pr-line' + (step.lines ? '' : ' is-code'), html: line.html || ' ' };
+      if (line.quiet) return { line, el: h('div', attrs) };
+      const el = h('button', { type: 'button', ...attrs, onclick: () => {
+        el.classList.remove('tip');
+        if (!line.flaw) { el.classList.add('fine'); return tell(`<b>This line is all right.</b> ${line.fine ? line.fine[1] : 'Look for something that breaks what the task says.'}`); }
+        if (found.has(line)) return;
+        found.add(line);
+        el.classList.add('found');
+        el.setAttribute('aria-label', `${el.textContent.trim()} (flaw found)`);
+        const quote = step.lines ? h('b', null, el.textContent) : h('code', null, line.plain.trim());
+        reasons.append(h('li', null, quote, h('span', { html: line.flaw[1] })));
+        paint();
+        if (found.size === total) { tell(`<b>${total === 1 ? 'Found.' : 'All found.'}</b> ${step.after || ''}`, 'ok'); done(); } else tell('<b>Yes.</b> There is another one.', 'ok');
+      } });
+      return { line, el };
+    });
+    const paint = () => { count.textContent = `${found.size} of ${total} found`; };
+    paint();
+    return h('div', null, h('div', { class: 'pr-lines' + (step.lines ? '' : ' code'), role: 'group', 'aria-label': step.lines ? 'Sentences' : 'Lines of code' }, h('div', null, ...rows.map(r => r.el))), reasons, say,
+      h('div', { class: 'btn-row' }, btn('Show me the next one', () => {
+        const r = rows.find(x => x.line.flaw && !found.has(x.line));
+        if (!r) return;
+        r.el.classList.add('tip');
+        r.el.focus();
+        tell('The line is marked. Think about what could go wrong there, then tap it.');
+      }), count));
+  }
+
+  /* ---------- deciding a case ---------- */
+  function judge(step, p, done, key) {
+    let picked = null;
+    const after = h('div', { 'aria-live': 'polite' });
+    const picks = step.options.map(([label], i) => h('button', { type: 'button', class: 'pr-arrow', 'aria-pressed': 'false', html: label, onclick: () => {
+      picked = i;
+      picks.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
+      compare.disabled = false;
+    } }));
+    const note = h('textarea', { class: 'pr-note', rows: 3, 'aria-label': 'Your reasons', placeholder: 'I would \u2026 because \u2026', oninput: () => { drafts[key] = note.value; } });
+    note.value = drafts[key] || '';
+    const compare = btn('Compare', () => {
+      compare.hidden = true;
+      const answer = h('div', { class: 'pr-twist-answer' });
+      const react = text => btn(text, () => {
+        row.remove();
+        answer.append(h('p', { html: step.twist[1] }), step.after ? h('p', { class: 'feedback ok', html: `<b>To take with you.</b> ${step.after}` }) : null);
+        done();
+      });
+      const row = h('div', { class: 'btn-row' }, react('I stay with my decision'), react('I would decide differently now'));
+      after.append(
+        h('h4', null, 'What speaks for each answer, and what it costs'),
+        h('div', { class: 'two-col' }, ...step.options.map(([label, pro, con], i) => h('div', { class: 'pair-side' + (i === picked ? ' is-mine' : '') },
+          h('h4', { html: label + (i === picked ? ' <span class="muted small">(your choice)</span>' : '') }), h('p', { html: pro }), h('p', { html: `<b>The price:</b> ${con}` })))),
+        h('h4', null, 'Read your reasons again. Is this in them?'),
+        h('ul', null, ...step.look.map(x => h('li', { html: x }))),
+        h('div', { class: 'pr-twist' }, h('h4', null, 'Now one thing changes'), h('p', { html: step.twist[0] }), row, answer));
+    }, 'btn-primary');
+    compare.disabled = true;
+    return h('div', null, h('div', { class: 'pr-choices', role: 'group', 'aria-label': 'Your decision' }, ...picks),
+      h('h4', null, 'Why? Write one or two sentences'), note,
+      h('p', { class: 'muted small' }, 'Nobody else sees this, and it is gone when you close the app. There is no right answer to find. What counts are your reasons.'),
+      h('div', { class: 'btn-row' }, compare), after);
+  }
+
   /* ---------- the tab ---------- */
-  const KINDS = { draw: drawing, sequence, sort, order, timeline, gaps, write };
+  const KINDS = { draw: drawing, sequence, sort, order, timeline, gaps, write, spot, judge };
 
   /* saved: { step number: true }; onDone(step number) stores a finished step. */
   DDD.mountPractice = function (root, p, { saved, onDone, next }) {
     const steps = DDD.practice[p.id];
     const isDone = i => !!saved()[i];
     const line = h('p', { class: 'muted', 'aria-live': 'polite' });
-    const items = steps.map((step, i) => {
+    const ladder = steps.map((step, i) => ({ step, i, level: DDD.practiceLevel(step) })).sort((a, b) => a.level - b.level || a.i - b.i);
+    const items = ladder.map(({ step, i, level }, at) => {
       const mark = h('span', { class: 'pr-mark', 'aria-hidden': 'true' }), state = h('span', { class: 'sr-only' });
-      const foot = h('div', { class: 'btn-row pr-next', hidden: true }, i < steps.length - 1
-        ? btn(`Next: ${titleOf(steps[i + 1]).toLowerCase()} \u2193`, () => { items[i + 1].el.open = true; items[i].el.open = false; items[i + 1].el.querySelector('summary').focus(); items[i + 1].el.scrollIntoView({ block: 'start' }); }, 'btn-primary')
+      const foot = h('div', { class: 'btn-row pr-next', hidden: true }, at < steps.length - 1
+        ? btn(`Next: ${titleOf(ladder[at + 1].step)} \u2193`, () => { items[at + 1].el.open = true; items[at].el.open = false; items[at + 1].el.querySelector('summary').focus(); items[at + 1].el.scrollIntoView({ block: 'start' }); }, 'btn-primary')
         : h('a', { class: 'btn btn-primary', href: next.href }, next.label));
       const body = h('div', { class: 'pr-body' });
-      const el = h('details', { class: 'panel pr-step', ontoggle: () => { if (el.open && !body.firstChild) fill(); } },
-        h('summary', null, mark, h('span', { class: 'pr-title' }, titleOf(step)), state), body);
+      const el = h('details', { class: 'panel pr-step', 'data-step': i, ontoggle: () => { if (el.open && !body.firstChild) fill(); } },
+        h('summary', null, mark, h('span', { class: 'pr-title' }, titleOf(step), h('small', { class: 'pr-level-name' }, `Level ${level}: ${DDD.practiceLevels[level - 1][0]}`)), state), body);
       function fill() {
         body.append(h('p', { class: 'pr-task', html: step.task }), KINDS[step.kind](step, p, () => { onDone(i); foot.hidden = false; paint(); }, `${p.id}/${i}`), foot);
       }
-      const show = () => { const d = isDone(i); mark.textContent = d ? '\u2713' : String(i + 1); el.classList.toggle('done', d); state.textContent = d ? ' (done)' : ''; };
-      return { el, show, fill };
+      const show = () => { const d = isDone(i); mark.textContent = d ? '\u2713' : String(at + 1); el.classList.toggle('done', d); state.textContent = d ? ' (done)' : ''; };
+      return { el, i, show, fill };
     });
     function paint() {
       items.forEach(x => x.show());
       const n = steps.filter((_, i) => isDone(i)).length;
-      line.textContent = n === steps.length ? 'All steps done. You can repeat them whenever you like.' : n ? `${n} of ${steps.length} steps done.` : `${steps.length} short ${steps.length === 1 ? 'step' : 'steps'}, from easy to harder.`;
+      line.textContent = n === steps.length ? 'All steps done. You can repeat them whenever you like.' : n ? `${n} of ${steps.length} steps done.` : `${steps.length} steps, from easy to hard.`;
     }
-    const first = steps.findIndex((_, i) => !isDone(i));
+    // A link on the page #/practice names the step that it wants to open.
+    const asked = DDD.practiceStep && DDD.practiceStep.id === p.id ? items.findIndex(x => x.i === DDD.practiceStep.step) : -1;
+    DDD.practiceStep = null;
+    const first = asked >= 0 ? asked : items.findIndex(x => !isDone(x.i));
     root.append(h('div', { class: 'practice' },
       h('section', { class: 'panel prose' }, h('h2', null, 'Try it with your own hands'),
-        h('p', null, 'There is no score and no time limit, and mistakes are not counted. If you get stuck, every step can show you the way.'), line),
+        h('p', null, 'There is no score and no time limit, and mistakes are not counted. If you get stuck, every step can show you the way.'),
+        h('p', null, 'The steps go up a ladder: recognize, complete, write, find the flaw, judge. If you know the subject already, begin with level 4, and come back when something surprises you. ', h('a', { href: '#/practice' }, 'All exercises by level')), line),
       ...items.map(x => x.el)));
     items[Math.max(0, first)].el.open = true;
     paint();
@@ -424,6 +519,6 @@ DDD.practice = DDD.practice || {};
   /* For the content files: "class X has B after the colon", with or without modifiers and a primary constructor. */
   DDD.practiceKit = {
     is: (name, base) => new RegExp(`\\b(?:class|record|struct|interface) ${name}\\b[^{;]*:[^{;]*\\b${base}\\b`),
-    diagram, clean, brackets, passes, filled, gapCount: step => (step.code.match(GAP) || []).length
+    diagram, clean, brackets, passes, filled, spotLines, gapCount: step => (step.code.match(GAP) || []).length
   };
 })();

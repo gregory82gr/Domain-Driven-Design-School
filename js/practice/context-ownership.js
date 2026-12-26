@@ -45,5 +45,46 @@ public class Dashboard
 }`,
     hints: ['which kind of type is made of values and doesn’t change?', 'which unit is on the photo?', 'the known photo is newer or equally old.', 'the reader wants to know how old the photo is.'],
     after: '“Unknown” is an honest answer. An empty field would look as if everything were fine.'
+  },
+  {
+    kind: 'spot', title: 'Two owners',
+    task: 'The context <code>Fleet</code> owns the mileage of a van. <code>Routing</code> has a copy for planning. In <b>one</b> line, the copy begins to live its own life. Tap it.',
+    code: `
+namespace Fleet
+{
+    public sealed record MileageReported(string VanId, int Kilometers, DateTimeOffset At);
+}
+
+namespace Routing
+{
+    public sealed class VanCopy(string vanId)
+    {
+        public string VanId { get; } = vanId;
+        public int Kilometers { get; private set; }
+        public DateTimeOffset? AsOf { get; private set; }
+
+        public void Apply(Fleet.MileageReported news)
+        {
+            if (AsOf is { } known && news.At <= known) return;
+            Kilometers = news.Kilometers;
+            AsOf = news.At;
+        }
+
+        public void TripFinished(int tripKilometers) => Kilometers += tripKilometers;
+    }
+}`,
+    flaws: [['void TripFinished', 'Routing calculates its own mileage. From now on, two contexts decide the same fact, and they will disagree after the first detour.']],
+    fine: [['news.At <= known', 'Old news is ignored. This is careful, because messages can arrive in the wrong order.'], ['Kilometers = news.Kilometers', 'The value comes from the owner. This is how a copy should change.'], ['DateTimeOffset? AsOf', 'A copy should say how old it is.']],
+    after: 'If planning needs an estimate during the day, call it <code>EstimatedKilometers</code>. Then it is a conclusion of Routing and not a second truth.'
+  },
+  {
+    kind: 'judge', title: 'Who owns the delivery address?',
+    task: 'A shop has the contexts Customers and Shipping. A customer calls: “The parcel must go to my office.” The order is already packed. Shipping wants to change the address itself. Who owns this fact?',
+    options: [
+      ['Customers owns all addresses', 'There is one place to look and one place to correct. Shipping sends the wish there and gets the new address back.', 'The address of the customer hasn’t changed. Only this parcel goes somewhere else, and now next month’s parcel goes to the office as well.'],
+      ['Shipping owns the address of the parcel', '“Where does this parcel go?” is a different fact from “Where does the customer live?”. Shipping knows the rules: when can it still be changed?', 'There are now two addresses. Support needs to know which one to ask for.']],
+    look: ['You asked which rules decide the fact.', 'You noticed that there may be two facts and not one.', 'You said what happens to the other address.'],
+    twist: ['The customer moves house, and three open parcels should go to the new home.', 'Now Customers has news, and Shipping has to decide for each parcel if it is still possible. Two owners with two facts, and an event between them: this works better than one shared address.'],
+    after: 'Before you ask who owns a fact, check that you are talking about one fact.'
   }
 ];

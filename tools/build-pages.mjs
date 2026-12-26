@@ -24,6 +24,13 @@ export function buildPages() {
     if (!shared.includes(current) && !current.startsWith('labs/code-')) run(current);
   }
 
+  // The level of every practice step, in the order of the file.
+  const levels = id => {
+    if (!existsSync(`js/practice/${id}.js`)) return undefined;
+    run(`practice/${id}`);
+    return DDD.practice[id].map(DDD.practiceLevel);
+  };
+
   const known = DDD.sections.flatMap(s => s.groups.flatMap(g => g.patterns.map(p => p[0])));
   const stray = Object.keys(src).filter(id => !known.includes(id));
   if (stray.length) throw new Error(`not in js/catalog.js: ${stray.join(', ')}`);
@@ -32,7 +39,7 @@ export function buildPages() {
     const p = DDD.patterns[id];
     return JSON.stringify({ id, section: p.section, kind: p.kind, name: p.name, category: p.category, tagline: p.tagline, quizCount: p.quiz ? p.quiz.length : 0, stub: true });
   });
-  const files = ids.map(id => `  ${JSON.stringify(id)}: ${JSON.stringify({ section: DDD.patterns[id].section, src: src[id], practice: existsSync(`js/practice/${id}.js`) || undefined })}`);
+  const files = ids.map(id => `  ${JSON.stringify(id)}: ${JSON.stringify({ section: DDD.patterns[id].section, src: src[id], practice: levels(id) })}`);
   // How long the school takes, from the estimates of the pages themselves.
   const minutes = ids.reduce((n, id) => n + (DDD.patterns[id].minutes || 0), 0);
   const hours = ids.filter(id => DDD.patterns[id].kind === 'sprint').map(id => DDD.patterns[id].sprint.hours.match(/\d+/g).map(Number));

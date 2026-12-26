@@ -71,5 +71,40 @@ namespace Warehouse
     public record Product(string Sku, decimal WeightKg, string Shelf);
 }`,
     after: 'They share the number and nothing else. If the shop adds photos, the warehouse doesn’t notice.'
+  },
+  {
+    kind: 'spot', title: 'A stranger in the context',
+    task: 'The context <code>Kitchen</code> of a restaurant cooks. The context <code>Billing</code> charges. The code compiles. Tap the <b>two</b> lines where a meaning from the other side has moved into the kitchen.',
+    code: `
+namespace Billing
+{
+    public sealed record Order(Guid Id, decimal Total, string TaxCode);
+}
+
+namespace Kitchen
+{
+    public sealed record Dish(string Name, TimeSpan CookingTime);
+
+    public sealed class Ticket(Guid orderId, IReadOnlyList<Dish> dishes)
+    {
+        public Guid OrderId { get; } = orderId;
+        public TimeSpan ReadyIn => dishes.Max(d => d.CookingTime);
+        public Billing.Order? Order { get; set; }
+        public bool MustHurry() => Order?.TaxCode == "TAKEAWAY";
+    }
+}`,
+    flaws: [['Billing.Order? Order', 'The kitchen holds the whole class of the other context. When billing changes its order, the kitchen has to be compiled and tested again.'], ['MustHurry', 'A tax code decides how fast somebody cooks. It works until the tax office changes the codes.']],
+    fine: [['Guid OrderId', 'Sharing the id is fine. It says which order, and nothing more.'], ['record Order(Guid Id', 'This is the home of the word in billing. The kitchen has its own word: ticket.']],
+    after: 'If the kitchen needs to know that somebody is waiting at the counter, give it its own word for that, such as <code>IsTakeaway</code>, and translate at the border.'
+  },
+  {
+    kind: 'judge', title: 'The patient',
+    task: 'A clinic has one team and one program. The class <code>Patient</code> has 35 fields: treatment, bills, appointments. The doctors, the accountants and the reception each use about ten of them. Do you divide it now?',
+    options: [
+      ['Yes, into three contexts', 'Three groups, three vocabularies, three reasons for change. The class will grow with each wish, and dividing it gets more expensive each year.', 'One small team has to maintain three models and the translations between them.'],
+      ['Not yet, begin with the part that hurts', 'Take out only billing, where rules change most often. You learn how to cut, and you see if the next cut is worth it.', 'For a while, there are two styles, and the rest stays as mixed as it was.']],
+    look: ['You argued with meaning and change, not with the number of fields.', 'You said what all of them would continue to share.', 'You thought about how one team copes with it.'],
+    twist: ['You learn that “patient” at the reception includes people who have only called and never came.', 'Here is a real difference in meaning, and not only in fields. A bill for somebody who has never been there would be a mistake. The reception becomes a stronger candidate for its own context.'],
+    after: 'Thirty-five fields are a hint. The different meaning is the reason.'
   }
 ];

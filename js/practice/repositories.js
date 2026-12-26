@@ -60,5 +60,34 @@ public interface ISatellites
     void Add(Satellite satellite);
 }`,
     after: 'Nothing here says where satellites are stored. That is the point.'
+  },
+  {
+    kind: 'spot', title: 'A repository that knows too much',
+    task: 'The interface belongs to the model of a bicycle rental. <b>Two</b> lines don’t fit a repository in the model. Tap them.',
+    code: `
+public sealed class Rental(Guid id) { public Guid Id { get; } = id; }
+public sealed record MonthlyReportRow(string Month, int Rentals, decimal Revenue);
+
+public interface IRentals
+{
+    Rental? Find(Guid id);
+    void Add(Rental rental);
+    IReadOnlyList<Rental> OverdueOn(DateOnly day);
+    IQueryable<Rental> Query();
+    IReadOnlyList<MonthlyReportRow> MonthlyReport(int year);
+}`,
+    flaws: [['IQueryable<Rental> Query', 'Now each caller writes queries, and some of them will work in memory and fail in the database. The interface promises nothing any more.'], ['MonthlyReport(int year)', 'A report needs no aggregates. It is a read model, and it changes when the accountants want another column.']],
+    fine: [['OverdueOn', 'A question from the language of the rental, and it returns whole aggregates to work with.'], ['Rental? Find', 'It may find nothing, and the type says so.'], ['void Add', 'Like a collection. Good.']],
+    after: 'Three lines remain. A short repository is a good sign.'
+  },
+  {
+    kind: 'judge', title: 'One method for each question?',
+    task: 'After a year, the repository of a travel agency has 23 methods: <code>FindByCustomer</code>, <code>FindByCustomerAndYear</code>, <code>FindOpenByCustomer</code>, and so on. New wishes come each month. What do you do?',
+    options: [
+      ['Look at who asks, and move lists out', 'Many of these methods feed pages that only show something. As queries of their own, they can grow without disturbing the model.', 'You have to check 23 methods, and for some of them the answer isn’t clear.'],
+      ['Combine them with a specification', 'The conditions get names from the business and can be combined. One method takes them all.', 'It is one more idea for everybody to learn, and each condition has to be translatable into SQL.']],
+    look: ['You first asked what the results are used for.', 'You separated “show” from “change”.', 'You didn’t propose a generic repository for everything.'],
+    twist: ['You count: 19 of the 23 are used only by pages. In the other four, a trip is loaded and changed.', 'So the main problem isn’t the number of conditions. The lists have taken the wrong way. Four methods can stay as they are, and nobody needs a specification for them.'],
+    after: 'Count before you design. The answer is often in the list of callers.'
   }
 ];

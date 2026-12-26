@@ -47,5 +47,80 @@ public sealed class Payment
       ['Write one test for each refused change', 'You know the doors. Say it so that a computer can check it.'],
       ['Write the checks into the root', 'The tests are red.']],
     after: 'The second question saves you the most work: rules that may be late don’t make the aggregate larger.'
+  },
+  {
+    kind: 'spot', title: 'The forgotten door',
+    task: 'The invariant of a lift: the load is never more than the maximum. <b>One</b> method can break it. Tap the line that does it.',
+    code: `
+public sealed class Lift
+{
+    private readonly List<int> _loads = [];
+    public int MaxKg { get; private set; }
+    public int LoadKg => _loads.Sum();
+
+    public Lift(int maxKg)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxKg);
+        MaxKg = maxKg;
+    }
+
+    public void Enter(int kg)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kg);
+        if (LoadKg + kg > MaxKg) throw new InvalidOperationException("Too heavy.");
+        _loads.Add(kg);
+    }
+
+    public void Leave(int kg) => _loads.Remove(kg);
+    public void ReduceMaximum(int maxKg) => MaxKg = Math.Min(MaxKg, maxKg);
+}`,
+    flaws: [['ReduceMaximum', 'With 600 kg inside and a new maximum of 500, the rule is broken, although nobody has entered. An invariant with two numbers can be broken from both sides.']],
+    fine: [['void Leave', 'Taking something out can’t make the load too large. If the weight isn’t in the list, nothing happens.'], ['_loads.Add(kg)', 'The check above has looked at the sum with the new weight.'], ['LoadKg => _loads.Sum()', 'It is calculated and not stored, so it can’t contradict the list.'], ['MaxKg = maxKg;', 'The lift is still empty in the constructor.']],
+    after: 'Don’t ask “Where is it checked?”. Ask: “Which changes could break it?” Then look at all of them.'
+  },
+  {
+    kind: 'write', title: 'A rule with two sides',
+    task: 'A workshop has places. The invariant: never more participants than places. Write <code>public sealed class Workshop(int places)</code> with <code>Places</code> and <code>Participants</code>, both <code>int</code> and only readable for others. <code>Register()</code> adds one participant. <code>ChangePlaces(int places)</code> sets a new number. Both throw an <code>InvalidOperationException</code> if the rule would be broken.',
+    start: `public sealed class Workshop(int places)
+{
+
+}
+`,
+    checks: [
+      ['others can only read <code>Places</code>', /public int Places\{get;private set;\}=places;/, 'write <code>public int Places { get; private set; } = places;</code>'],
+      ['others can only read <code>Participants</code>', /public int Participants\{get;private set;\}/, 'write <code>public int Participants { get; private set; }</code>'],
+      ['<code>Register</code> refuses when it is full', /void Register\(\)[\s\S]*?(Participants>=Places|Participants==Places|Participants\+1>Places|Places<=Participants)[\s\S]*?throw new InvalidOperationException/, 'before adding: <code>if (Participants &gt;= Places) throw …</code>'],
+      ['<code>Register</code> adds one', /Participants(\+\+|\+=1|=Participants\+1)/, '<code>Participants++;</code>'],
+      ['<code>ChangePlaces</code> refuses too few places', /void ChangePlaces\(int places\)[\s\S]*?(places<Participants|Participants>places)[\s\S]*?throw new InvalidOperationException/, 'the other side of the rule: <code>if (places &lt; Participants) throw …</code>'],
+      ['<code>ChangePlaces</code> sets the number', /void ChangePlaces[\s\S]*?Places=places;/, 'at the end: <code>Places = places;</code>']],
+    solution: `
+public sealed class Workshop(int places)
+{
+    public int Places { get; private set; } = places;
+    public int Participants { get; private set; }
+
+    public void Register()
+    {
+        if (Participants >= Places) throw new InvalidOperationException("The workshop is full.");
+        Participants++;
+    }
+
+    public void ChangePlaces(int places)
+    {
+        if (places < Participants) throw new InvalidOperationException("More people have registered than that.");
+        Places = places;
+    }
+}`,
+    after: 'Many people think of the first check, and few think of the second. A negative number of places is refused as well, because participants are never fewer than zero. Only the constructor would still accept it: could you close that door, too?'
+  },
+  {
+    kind: 'judge', title: 'Always true, or almost always?',
+    task: 'A blood bank says: “There are always at least 20 units of O negative in stock.” Is this an invariant of the aggregate <code>Stock</code>?',
+    options: [
+      ['Yes, the stock refuses to go lower', 'They said “always”. Whoever takes a unit when there are 20 left has to be stopped, or the word means nothing.', 'At night, somebody needs the twentieth unit for an accident. The software says no.'],
+      ['No, it is a goal with an alarm', 'Taking blood must stay possible. When the number falls below 20, an event is raised and somebody orders more.', 'If nobody reacts to the alarm, the reserve melts away, and the software has watched.']],
+    look: ['You asked what should happen when it is broken.', 'You didn’t take the word “always” literally at once.', 'You found a rule that really is always true, such as “never less than zero”.'],
+    twist: ['The doctor on duty says: “Below 20, I have to approve each unit myself.”', 'This is a new rule, and a strict one: below 20, no unit without an approval. The stock may go down, and it can refuse whoever has no approval. The real invariant was hidden behind the first sentence.'],
+    after: 'Experts say “always” for rules, goals and habits. The question “And if not?” separates them.'
   }
 ];

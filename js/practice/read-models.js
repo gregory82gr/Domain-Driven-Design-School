@@ -58,5 +58,45 @@ public static class ReportBoard
             .ToList();
 }`,
     after: 'The number of days is calculated for the view. Nobody has to store it, and tomorrow it is still right.'
+  },
+  {
+    kind: 'spot', title: 'A page that wants too much',
+    task: 'A page shows a list of overdue invoices. <b>Two</b> lines take the way over the model although nothing is being changed, or change something although only a list is wanted. Tap them.',
+    code: `
+public sealed class Invoice(string number, decimal amount, DateOnly dueOn)
+{
+    public string Number { get; } = number;
+    public decimal Amount { get; } = amount;
+    public DateOnly DueOn { get; } = dueOn;
+    public bool ReminderSent { get; private set; }
+    public void MarkReminded() => ReminderSent = true;
+}
+
+public sealed record OverdueRow(string Number, decimal Amount);
+public interface IInvoices { Invoice LoadComplete(string number); }
+
+public sealed class OverduePage(IQueryable<OverdueRow> rows, IInvoices invoices)
+{
+    public List<OverdueRow> Show()
+    {
+        var page = rows.OrderBy(r => r.Number).Take(50).ToList();
+        var complete = page.Select(r => invoices.LoadComplete(r.Number)).ToList();
+        complete.ForEach(i => i.MarkReminded());
+        return page;
+    }
+}`,
+    flaws: [['invoices.LoadComplete(r.Number)', 'Fifty whole aggregates are loaded one by one, although the rows already have everything that the page shows.'], ['i.MarkReminded()', 'Somebody looks at a list, and 50 invoices count as reminded. Reading should change nothing.']],
+    fine: [['Take(50).ToList()', 'A query that goes around the model and returns exactly what the page needs. Good.'], ['record OverdueRow', 'A read model: small and in the shape of the page.'], ['void MarkReminded', 'The method is fine. It is only called in the wrong place.']],
+    after: 'Without the two lines, the page needs no <code>IInvoices</code> at all. Reminding is a use case of its own.'
+  },
+  {
+    kind: 'judge', title: 'The number is a little old',
+    task: 'A dashboard of a call center shows how many calls are waiting. The query takes 2 seconds and runs for 80 people every 5 seconds. Somebody proposes a table that a job fills every 30 seconds. Do you agree?',
+    options: [
+      ['Yes, a table of its own', 'The query runs twice a minute instead of a thousand times. All 80 see the same number, and the rest of the system can breathe.', 'The number is up to 30 seconds old. If the job stops, it stays wrong and looks right.'],
+      ['First make the query faster', 'Perhaps one index is missing. Then the number stays exact, and there is no job that somebody has to watch.', 'Perhaps you search for three days and gain half a second.']],
+    look: ['You asked what people do with the number.', 'You wanted to show how old it is.', 'You tried or named the cheapest step first.'],
+    twist: ['You learn: when more than 20 calls are waiting, the program automatically calls in extra staff. It reads the same table.', 'For people, 30 seconds were fine. For a decision that costs money, the program should check the number again at the source. The same read model has two readers with different needs.'],
+    after: 'Read models are for looking. When something is decided, ask the owner of the fact.'
   }
 ];

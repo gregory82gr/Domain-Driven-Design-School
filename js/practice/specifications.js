@@ -56,5 +56,38 @@ public sealed class StaleAlarm(DateTimeOffset now)
         !alarm.IsAcknowledged && now - alarm.RaisedAt > TimeSpan.FromHours(24);
 }`,
     after: 'Is an alarm stale after exactly 24 hours? Your code says no. Did an operator say so too?'
+  },
+  {
+    kind: 'spot', title: 'Two truths about “urgent”',
+    task: 'In a hospital workshop, a repair is urgent if the device is in use on a ward and has waited for more than 4 hours. <b>One</b> line says something else. Tap it.',
+    code: `
+public sealed record Repair(bool OnWard, DateTimeOffset ReportedAt);
+
+public sealed class UrgentRepair(DateTimeOffset now)
+{
+    public bool IsMetBy(Repair r) => r.OnWard && now - r.ReportedAt > TimeSpan.FromHours(4);
+}
+
+public static class Board
+{
+    public static int CountUrgent(IEnumerable<Repair> all, DateTimeOffset now) =>
+        all.Count(new UrgentRepair(now).IsMetBy);
+
+    public static IEnumerable<Repair> UrgentFirst(IEnumerable<Repair> all, DateTimeOffset now) =>
+        all.OrderByDescending(r => r.OnWard && now - r.ReportedAt >= TimeSpan.FromHours(3));
+}`,
+    flaws: [['OrderByDescending', 'The list has its own idea of urgent: 3 hours instead of 4. The counter says 5, and 7 are marked at the top.']],
+    fine: [['IsMetBy(Repair r) =>', 'This is the definition, and it says what the workshop says.'], ['all.Count(new UrgentRepair', 'The counter uses the named condition. This is how it should be.']],
+    after: 'With <code>OrderByDescending(new UrgentRepair(now).IsMetBy)</code>, both agree, today and after the next change.'
+  },
+  {
+    kind: 'judge', title: 'A class for one condition?',
+    task: 'In a program for a marina, “may leave the harbor” means: fees paid, wind below 7, and radio tested. It is used in one method. A colleague wants to write a specification <code>MayLeaveHarbor</code>. Do you?',
+    options: [
+      ['Yes, it has a name', 'The harbor master says the sentence every day. With a class, the rule can be found and tested alone.', 'One use, one class, one more file. A private method with the same name does it as well.'],
+      ['No, a method is enough', 'A property <code>MayLeave(wind)</code> on the boat says the same. If a second use comes, you can still take it out.', 'The second use often comes as a copy, because the next developer doesn’t find the method.']],
+    look: ['The condition has a name in both cases.', 'You asked about a second use: search, list, combination.', 'You looked at where the wind comes from.'],
+    twist: ['The harbor master wants a list each morning: all boats that may leave today.', 'Now the condition checks one boat <em>and</em> searches for many. This is the second use, and for the search the database may have to understand it. The specification begins to pay off.'],
+    after: 'The name is the main thing. If it lives in a method or in a class is a question of how often you need it.'
   }
 ];

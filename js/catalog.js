@@ -4,7 +4,7 @@
    Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
-DDD.appInfo = { version: '1.10.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
+DDD.appInfo = { version: '1.11.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {

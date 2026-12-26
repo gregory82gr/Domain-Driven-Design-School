@@ -44,5 +44,28 @@ public class PlantUnit(int id, string name)
 }`,
     hints: ['the name may only change through <code>Rename</code>.', 'when is renaming forbidden?', 'how do you refuse?', 'after this call, the unit is retired.'],
     after: 'One rule, one method. <code>Location</code> stayed as it was, because nobody has a rule about it.'
+  },
+  {
+    kind: 'spot', title: 'DDD for show',
+    task: 'A team describes its program for the list of meeting rooms: name, floor, number of seats. <b>Two</b> sentences show effort that nothing in the problem asks for. Tap them.',
+    lines: [
+      'The office changes a room about twice a year.',
+      'RoomRenamed is published as an event. Nobody listens to it yet.',
+      'We asked the office if two rooms may have the same name. They may not.',
+      'Room is an aggregate with a repository, a factory and a specification.',
+      'The page is a simple form with a table behind it.'],
+    flaws: [['Nobody listens', 'An event without a listener is a cost without a benefit. It can be added on the day when somebody needs it.'], ['a factory and a specification', 'Three patterns for three fields. They protect no rule, and each new colleague has to read them.']],
+    fine: [['may not', 'A good question to an expert. Finding a rule is never too much, even in a small program.'], ['simple form', 'This is the right size for the problem.']],
+    after: 'Asking about the rule was the DDD in this story. The patterns were decoration.'
+  },
+  {
+    kind: 'judge', title: 'A small program with one difficult corner',
+    task: 'A sports club wants software: members, courts, a newsletter, and the fees. The fees are difficult: families, students, half years, honorary members, and exceptions that only the treasurer knows. You are two developers. How much DDD?',
+    options: [
+      ['Only for the fees', 'The rules are there and nowhere else. A small model with tests for the fees, and simple forms for the rest: the effort goes where the difficulty is.', 'There are two styles in one small program. You need a visible border, or the simple style will creep into the fees.'],
+      ['None, and good functions instead', 'Two developers, one club. A pure function that calculates a fee, with thirty tests, is easy to understand. Nobody has to learn a method.', 'If fees get a history, corrections and refunds, one function won’t be enough, and the rules will look for other places.']],
+    look: ['You looked at the rules and not at the number of screens.', 'You planned to talk with the treasurer in both cases.', 'You said what would make you change your mind.'],
+    twist: ['The treasurer wants to correct fees of last year and see why each amount was what it was.', 'Now a fee isn’t only a number that is calculated. It has a life, a reason and a correction. This speaks for a small model with a <code>Fee</code> that can explain itself.'],
+    after: 'Both answers talk with the expert and test the rules. That part isn’t optional. The rest is.'
   }
 ];

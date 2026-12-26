@@ -27,6 +27,7 @@ window.DDD = window.DDD || {};
       case 'origins': return ['figures', 'umlkit', 'lesson', 'origins'];
       case 'hidden': return ['figures', 'dead-ends'];
       case 'questions': return ['sources'];
+      case 'exercises': return ['practice'];
       case 'help': return ['help'];
       case 'about': return ['help', 'glossary'];
       case 'glossary': case 'index': return ['glossary'];

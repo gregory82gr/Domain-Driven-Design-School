@@ -44,5 +44,34 @@ public class IncidentReport(string incidentId)
 }`,
     hints: ['everybody may read it, but only this class may set it.', 'refuse when the two ids are <em>different</em>.', 'which type belongs to Incident Analysis?', 'which part of the verdict answers \u201Cwhat started it?\u201D'],
     after: 'The report has no idea what a hypothesis is, and it doesn\u2019t need to.'
+  },
+  {
+    kind: 'spot', title: 'The shared record',
+    task: 'A hospital wants one record of a stay for everybody. The code compiles and all tests are green. Tap the <b>one</b> member where two meanings have been squeezed into one.',
+    code: `
+public sealed record StayId(Guid Value);
+
+public sealed class Stay(StayId id, DateOnly arrivedOn)
+{
+    public StayId Id { get; } = id;
+    public DateOnly ArrivedOn { get; } = arrivedOn;
+    public string? Ward { get; set; }
+
+    // doctors: the patient is healthy enough; accounting: the bill is paid
+    public bool IsFinished { get; set; }
+}`,
+    flaws: [['bool IsFinished', 'Two departments ask two different questions and get one answer. If accounting sets it to true, a doctor believes that the patient may go home.']],
+    fine: [['ArrivedOn', 'The day of arrival is the same fact for everybody. One context owns it, and the others may copy it.'], ['StayId Id', 'The id is exactly what both sides should share.'], ['string? Ward', 'It may be empty for a while. That isn’t beautiful, but it has one meaning.']],
+    after: 'The comment gives it away. If you need “for these it means …, for those it means …”, you have found two models.'
+  },
+  {
+    kind: 'judge', title: 'One number for the board',
+    task: 'Sales reports 1,240 customers, and support reports 1,410. The board wants one number by Friday. Sales counts whoever has a contract. Support counts whoever may call, including people with a trial version. What do you propose?',
+    options: [
+      ['Two numbers with two names', 'Both are right. “Customers with a contract” and “people we support” each answer a question, and nobody has to give up the own work.', 'The board asked for one number. Somebody has to explain why there are two, and explain it well.'],
+      ['One official definition', 'A company needs a number that can be compared from year to year. For the report, one definition wins, and it is written down.', 'If the definition moves from the report into the programs, one department loses the number that it works with.']],
+    look: ['You asked which question the board wants to answer.', 'You kept the report apart from the models in the programs.', 'You gave each number a name that explains it.'],
+    twist: ['You learn that 60 people with a contract are missing in the support system.', 'This is no second meaning. By its own definition, support should know them. So there are two meanings <em>and</em> a mistake, and each needs its own answer.'],
+    after: 'Before you repair a difference, ask if it is one question with a wrong answer, or two questions.'
   }
 ];

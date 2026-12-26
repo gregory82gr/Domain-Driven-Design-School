@@ -38,5 +38,39 @@ public static class [[SafeMode]]
 }`,
     hints: ['the word of the engineers.', 'the unit is in the name of the method.', 'not the bare number: the limit has a name.'],
     after: 'Now there is one place to discuss. The limits here are invented. The next question to the engineers: how does the satellite get out of safe mode again?'
+  },
+  {
+    kind: 'spot', title: 'The model and the code',
+    task: 'The experts of a ferry company say: “A <em>crossing</em> is full when its <em>deck</em> has no meters left. Then we open the <em>waiting list</em>.” In <b>two</b> lines, the code tells another story. Tap them.',
+    code: `
+public sealed class Crossing(int deckMeters)
+{
+    private readonly List<string> _waitingList = [];
+    private int _usedMeters;
+
+    public bool IsFull => _usedMeters >= deckMeters;
+    public int Status { get; private set; }
+
+    public void Board(string plate, int meters)
+    {
+        if (_usedMeters + meters > deckMeters) { _waitingList.Add(plate); Status = 3; return; }
+        _usedMeters += meters;
+    }
+
+    public void ProcessData2(string plate) => _waitingList.Remove(plate);
+}`,
+    flaws: [['public int Status', 'What is a status 3? No expert can say it. The code has a word that doesn’t exist in the conversation.'], ['ProcessData2', 'Somebody leaves the waiting list. That has a name in the language of the ferry, and the code hides it.']],
+    fine: [['IsFull', 'Exactly the sentence of the experts: full when no meters are left.'], ['_waitingList = []', 'The word of the experts, in the code.'], ['void Board', 'Vehicles board a ferry. An expert would recognize it.']],
+    after: 'Test it by reading aloud: “The crossing processes data two.” Nobody at the harbor talks like this.'
+  },
+  {
+    kind: 'judge', title: 'The model of the architect',
+    task: 'An architect has drawn a model for the insurance of ships. It took three months and it is good. While programming, the team finds out that one central idea, the “voyage”, doesn’t work for ships that stay in port. The architect is in another project now. What does the team do?',
+    options: [
+      ['Change the model themselves', 'The code has shown something that the drawing couldn’t. If only the drawing keeps the old idea, there are two models from now on.', 'The team may not know why the voyage was there. A good reason could be lost.'],
+      ['Work around it and ask for a review', 'The model was agreed with many people. A special case for ships in port is quickly written, and the architect can decide with an overview.', 'The special case stays, as they usually do. The next person learns the model from the code and finds two of them.']],
+    look: ['You wanted to know the reason behind the old idea.', 'You took the new case to an expert, not only to the architect.', 'In the end, there is one model and not two.'],
+    twist: ['An expert says: “We never insure voyages. We insure periods. A voyage is only the usual reason for one.”', 'This is the missing word. It explains both cases, and the special case disappears. Now changing the model is less work than keeping the workaround.'],
+    after: 'Whoever programs meets the cases that a drawing leaves out. That is why modelers should touch the code.'
   }
 ];
