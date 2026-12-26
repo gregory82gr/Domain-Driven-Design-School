@@ -318,7 +318,7 @@ public sealed class PayPeriod(Month month)
         'Several maps can hold. Say what would make you choose the other one.',
         'Teams, traffic across the borders and the price belong to the decision.'
       ],
-      next: 'own-system'
+      next: 'vague-request'
     },
     quiz: [
       { q: 'Personnel and payroll contradict each other about who is an employee. What do you do first?', options: ['Ask the director for a decision', 'Take the older of the two definitions', 'Ask what each of them decides with the word', 'Add a second flag to the table'], answer: 2, explain: 'Different decisions with different rules point to two meanings. Then both definitions may stay, each in its own context.' },

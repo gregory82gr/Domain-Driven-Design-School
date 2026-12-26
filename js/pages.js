@@ -53,6 +53,7 @@ DDD.pageFiles = {
   "whole-on-one-page": {"section":"whole","src":"lessons/whole-on-one-page","practice":true},
   "design-smells": {"section":"whole","src":"lessons/design-smells","practice":true},
   "messy-system": {"section":"whole","src":"lessons/messy-system","practice":true},
+  "vague-request": {"section":"whole","src":"lessons/vague-request","practice":true},
   "own-system": {"section":"whole","src":"lessons/own-system","practice":true},
   "lab-nexus": {"section":"labs","src":"labs/nexus"},
   "nexus-1": {"section":"labs","src":"labs/nexus"},
@@ -71,7 +72,7 @@ DDD.pageFiles = {
   "bank-5": {"section":"labs","src":"labs/bank-5"},
   "bank-6": {"section":"labs","src":"labs/bank-6"}
 };
-DDD.time = {"lessons":17,"sprints":[48,63]}; // hours
+DDD.time = {"lessons":18,"sprints":[48,63]}; // hours
 [
   {"id":"how-we-got-here","section":"why","kind":"lesson","name":"How we got here","category":"Foundations","tagline":"Five questions that people asked about programs, one after the other. The last one leads to DDD.","quizCount":4,"stub":true},
   {"id":"not-a-luxury","section":"why","kind":"lesson","name":"Why DDD is not a luxury","category":"Foundations","tagline":"Every program contains an understanding of its domain. The only question is if somebody has checked it.","quizCount":5,"stub":true},
@@ -125,6 +126,7 @@ DDD.time = {"lessons":17,"sprints":[48,63]}; // hours
   {"id":"whole-on-one-page","section":"whole","kind":"lesson","name":"The whole on one page","category":"From the pieces to the picture","tagline":"You know the pieces. Follow one word down to the last line of code, and one pain back up to its cause.","quizCount":6,"stub":true},
   {"id":"design-smells","section":"whole","kind":"lesson","name":"Design smells","category":"From the pieces to the picture","tagline":"Seven ways in which a design tells you that something is wrong, and how to find out what it is.","quizCount":9,"stub":true},
   {"id":"messy-system","section":"whole","kind":"lesson","name":"Draw the map yourself","category":"Your turn","tagline":"Five people, one table with 84 columns and no map. Find the borders on your own, then compare.","quizCount":7,"stub":true},
+  {"id":"vague-request","section":"whole","kind":"lesson","name":"From a vague wish to a proposal","category":"Your turn","tagline":"A client, two sentences and a fashionable word. What do you think about first, what next, and what do you propose?","quizCount":8,"stub":true},
   {"id":"own-system","section":"whole","kind":"lesson","name":"A sheet for your own system","category":"Your turn","tagline":"Nine questions on one page, in the order in which an architect asks them. This time, the example is yours.","quizCount":5,"stub":true},
   {"id":"lab-nexus","section":"labs","kind":"labproject","name":"NEXUS-1: the project","category":"Project","tagline":"Eight sprints: from a static class that anybody can change to separate contexts that work together and lose nothing.","quizCount":0,"stub":true},
   {"id":"nexus-1","section":"labs","kind":"sprint","name":"Sprint 1: A net before the trapeze","category":"Project","tagline":"Make the code testable without changing what it does, not even its bugs.","quizCount":0,"stub":true},

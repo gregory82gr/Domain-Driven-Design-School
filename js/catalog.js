@@ -4,7 +4,7 @@
    Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
-DDD.appInfo = { version: '1.9.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
+DDD.appInfo = { version: '1.10.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {
@@ -117,7 +117,7 @@ DDD.sections = [
   {
     // Not part of the list of DDD concepts (#/concepts): these lessons bring the concepts together, and their names are our own.
     id: 'whole', title: 'Seeing the whole', nav: 'Whole', subtitle: 'From the pieces to your own system', color: 'amber', synthesis: true,
-    blurb: 'You know the concepts. Now practice what architects do with them: see how one decision runs through all the levels, read the smells of a design, find borders alone, and look at your own system.',
+    blurb: 'You know the concepts. Now practice what architects do with them: see how one decision runs through all the levels, read the smells of a design, find borders alone, turn a vague wish into a proposal, and look at your own system.',
     groups: [
       { name: 'From the pieces to the picture', patterns: [
         ['whole-on-one-page', 'The whole on one page', 'How one decision runs down to the code, and how to follow a pain back up to its cause.', 'What does \u201Cclosed\u201D mean?', { 'Conway\u2019s law': 'conways-law' }],
@@ -125,6 +125,7 @@ DDD.sections = [
       ] },
       { name: 'Your turn', patterns: [
         ['messy-system', 'Draw the map yourself', 'How to find the borders alone, from interviews, tables and teams, and to compare two maps that both hold.', 'Payroll on a ferry', { 'Implicit concept': 'implicit-concept' }],
+        ['vague-request', 'From a vague wish to a proposal', 'What to think about, and in which order, when a client brings two sentences and a fashionable word.', '\u201CSeats on an airplane, with microservices\u201D'],
         ['own-system', 'A sheet for your own system', 'Nine questions about your own system, in the order in which an architect asks them.', 'One page, nine questions']
       ] }
     ]
