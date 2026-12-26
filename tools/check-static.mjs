@@ -95,6 +95,13 @@ for (const [proj, dir] of Object.entries(projects)) {
   }
   const routed = new Set(DDD.originGroups.flatMap(g => g.entries.flatMap(e => [e.page, ...(e.also || [])])));
   for (const id of Object.keys(DDD.companions)) if (!routed.has(id)) fail(`the companion ${id} is missing on #/origins`);
+  // Hidden questions: each belongs to one lesson and one group, and the wrong turn is neither the first thought nor the last.
+  for (const d of DDD.deadEnds) {
+    if (!order.includes(d.page) || DDD.deadEnds.some(x => x !== d && (x.page === d.page || x.id === d.id))) fail(`the hidden question ${d.id} needs a lesson and an id of its own`);
+    if (!DDD.deadEndGroups.some(g => g[0] === d.group)) fail(`the hidden question ${d.id} is in no group`);
+    if (!(d.turn > 0 && d.turn < d.steps.length - 1)) fail(`the hidden question ${d.id} turns at the first or the last thought`);
+  }
+  for (const n of [1, 2, 3]) if (DDD.deadEnds.filter(d => d.turn === n).length > DDD.deadEnds.length / 2) fail(`too many hidden questions turn at thought ${n + 1}: the place gives the answer away`);
   for (const s of Object.values(DDD.movedSections)) if (!DDD.sections.some(x => x.id === s)) fail(`an old section moved to ${s}, which does not exist`);
   for (const d of DDD.distinctions || []) for (const id of d.pages) if (!DDD.patterns[id]) fail(`the pair ${d.id} names ${id}, which does not exist`);
 

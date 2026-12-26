@@ -5,7 +5,7 @@ window.DDD = window.DDD || {};
 
 (function () {
   /* Shared files, in the order they must run (names are paths under js/, without .js). */
-  const PAGE = ['glossary', 'distinctions', 'figures', 'umlkit', 'sources', 'pictures'];
+  const PAGE = ['glossary', 'distinctions', 'figures', 'umlkit', 'sources', 'pictures', 'dead-ends'];
   const SHARED = [...PAGE, 'lesson', 'theory', 'origins', 'help', 'labs', 'labs/overview', 'practice'];
 
   function pageFiles(id) {
@@ -25,6 +25,7 @@ window.DDD = window.DDD || {};
       case 'section': return ['figures', 'umlkit', 'lesson', 'theory', ...(r.section === 'labs' ? ['labs/overview'] : [])];
       case 'distinctions': return ['distinctions'];
       case 'origins': return ['figures', 'umlkit', 'lesson', 'origins'];
+      case 'hidden': return ['figures', 'dead-ends'];
       case 'questions': return ['sources'];
       case 'help': return ['help'];
       case 'about': return ['help', 'glossary'];
