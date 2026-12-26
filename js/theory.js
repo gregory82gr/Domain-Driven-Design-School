@@ -30,7 +30,8 @@ window.DDD = window.DDD || {};
   <li><b>Let the model keep the rules.</b> A rule lives in one place, in the object it protects, so that nobody can forget it.</li>
 </ol>
 <p>None of the three needs a framework. In this school you do them in plain C#.</p>
-<p>Is this a luxury for teams with much time? No, where rules are many or mistakes are expensive. The first lesson, <a href="#/why/not-a-luxury">Why DDD is not a luxury</a>, separates what a project can\u2019t skip from what it may leave out.</p>`
+<p>Is this a luxury for teams with much time? No, where rules are many or mistakes are expensive. The lesson <a href="#/why/not-a-luxury">Why DDD is not a luxury</a> separates what a project can\u2019t skip from what it may leave out.</p>
+<p>New to all of this? Begin with <a href="#/why/how-we-got-here">How we got here</a>. It is short, it uses one small example, and you can read this overview afterwards.</p>`
       },
       {
         title: 'The three parts of this school',
@@ -146,10 +147,13 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
 <tr><th><b>2003</b></th><td data-label="Who and what"><b>Eric Evans</b>, <em>Domain-Driven Design</em></td><td data-label="What DDD uses today">ubiquitous language, bounded context, aggregate, core domain, and one approach that connects everything</td></tr>
 <tr><th>2003</th><td data-label="Who and what"><b>Gregor Hohpe and Bobby Woolf</b>, <em>Enterprise Integration Patterns</em></td><td data-label="What DDD uses today">process manager and idempotent receiver (companions)</td></tr>
 <tr><th>2005</th><td data-label="Who and what"><b>Alistair Cockburn</b>: ports and adapters. <b>Martin Fowler</b>: event sourcing</td><td data-label="What DDD uses today"><a href="#/technical/solution-structure">architecture</a>, <a href="#/technical/event-sourcing">event sourcing</a> (companion)</td></tr>
+<tr><th>2008</th><td data-label="Who and what"><b>Jeffrey Palermo</b> describes the <a href="https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/" target="_blank" rel="noopener">onion architecture</a></td><td data-label="What DDD uses today"><a href="#/technical/architecture-styles">architecture</a> (companion)</td></tr>
 <tr><th>2011, 2013</th><td data-label="Who and what"><b>Vaughn Vernon</b>: <a href="https://www.dddcommunity.org/library/vernon_2011/" target="_blank" rel="noopener"><em>Effective Aggregate Design</em></a>, then <em>Implementing Domain-Driven Design</em></td><td data-label="What DDD uses today"><a href="#/tactical/aggregate-size">small aggregates</a></td></tr>
+<tr><th>2012</th><td data-label="Who and what"><b>Robert C. Martin</b> brings several styles together as <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" target="_blank" rel="noopener">clean architecture</a></td><td data-label="What DDD uses today"><a href="#/technical/architecture-styles">architecture</a> (companion)</td></tr>
 <tr><th>2013</th><td data-label="Who and what"><b>Alberto Brandolini</b> <a href="https://ziobrando.blogspot.com/2013/11/introducing-event-storming.html" target="_blank" rel="noopener">introduces event storming</a></td><td data-label="What DDD uses today"><a href="#/strategic/event-storming">event storming</a> (companion)</td></tr>
 <tr><th>2014</th><td data-label="Who and what"><b>James Lewis and Martin Fowler</b> describe microservices</td><td data-label="What DDD uses today">many new readers for bounded contexts</td></tr>
 <tr><th>2015</th><td data-label="Who and what"><b>Eric Evans</b>, <a href="https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf" target="_blank" rel="noopener"><em>DDD Reference</em></a></td><td data-label="What DDD uses today">a short list of all patterns, now with domain events</td></tr>
+<tr><th>2018</th><td data-label="Who and what"><b>Jimmy Bogard</b> describes <a href="https://jimmybogard.com/vertical-slice-architecture/" target="_blank" rel="noopener">vertical slices</a></td><td data-label="What DDD uses today"><a href="#/technical/architecture-styles">architecture</a> (companion)</td></tr>
 </tbody></table></div>
 <p><b>So what did Evans add?</b> The older ideas mostly ask how to build a program <b>correctly</b>. He put another question in front: <b>what does the business mean?</b> An invariant is the best example. The word comes from the theory of programs. In DDD, the experts tell you the rule, and the rule tells you where the border of an aggregate lies.</p>
 <p class="muted small">This is a selection, not a complete history. Under the titles of many lessons, you find a line about the origin of the concept.</p>`

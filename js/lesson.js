@@ -80,6 +80,7 @@ window.DDD = window.DDD || {};
         h('div', { class: 'chips lesson-meta' }, h('span', { class: 'chip' }, `About ${p.minutes} minutes`), h('span', { class: 'chip' }, `${L.concepts.length} ideas`)),
         h('h2', null, 'Why this matters'),
         h('div', { html: L.why }),
+        DDD.pictures[p.id] ? h('div', { class: 'lesson-picture' }, DDD.figureEl(DDD.pictures[p.id])) : null,
         h('h3', null, 'In this lesson'),
         h('ol', { class: 'lesson-toc' }, ...L.concepts.map((c, i) => h('li', null, h('a', { href: '#', onclick: jump(`${p.id}-c${i + 1}`) }, c.title)))),
         L.before && L.before.length ? h('p', { class: 'muted small' }, 'Read first: ', ...L.before.flatMap((id, i) => [i ? ', ' : '', link(id)])) : null),

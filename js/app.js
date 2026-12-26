@@ -275,7 +275,7 @@
         h('h1', null, 'Learn DDD by ', h('span', { class: 'grad' }, 'repairing a system that contradicts itself')),
         h('p', { class: 'lead' }, 'NEXUS-1 is a demonstrator of a power plant console. Two of its screens name two different causes for the same incident. You will find out why, give every word one meaning, and move the rules into C# code that can\u2019t be talked out of them.'),
         h('div', { class: 'hero-actions' },
-          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/not-a-luxury' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
+          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DDD.patterns[lastId].section}/${lastId}` : '#/why/how-we-got-here' }, lastId ? `Continue: ${DDD.patterns[lastId].name}` : 'Start with lesson 1'),
           h('a', { class: 'btn btn-lg', href: '#/why' }, 'OOD and DDD: what each is for'),
           h('a', { class: 'btn btn-lg', href: '#/distinctions' }, 'Fine distinctions'),
           h('a', { class: 'btn btn-lg', href: '#/labs' }, 'C# projects'),

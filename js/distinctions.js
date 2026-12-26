@@ -240,6 +240,17 @@ DDD.distinctions = [
       ['\u201CThis must be reported within 30 days\u201D, decided by Compliance', 'isA', 'It is a conclusion of its own rules, so Compliance owns it.']]
   },
   {
+    id: 'slice-context', cat: 'boundary', a: 'Vertical slice', b: 'Bounded context', pages: ['architecture-styles'],
+    ask: 'Is it one request, or a border of meaning?',
+    isA: 'All the code of one request, such as \u201Cclose a case\u201D.',
+    isB: 'A border in which every word has one meaning. It contains many requests.',
+    cost: 'If each slice counts as a context, one rule gets five homes, and they soon disagree.',
+    cases: [
+      ['The folder <code>CloseCase</code> with command, handler and query', 'isA', 'One request, from the input to the data.'],
+      ['Everything in which \u201Cclosed\u201D means \u201Cwith a verdict\u201D', 'isB', 'One meaning holds here, for many requests.'],
+      ['\u201CThe new field needed a change in one folder only\u201D', 'isA', 'That is the advantage of a slice: it holds what changes together.']]
+  },
+  {
     id: 'port-adapter', cat: 'boundary', a: 'Port', b: 'Adapter', pages: ['solution-structure'],
     ask: 'Does it say what is needed, or how it is done?',
     isA: 'An interface in the words of the model.',

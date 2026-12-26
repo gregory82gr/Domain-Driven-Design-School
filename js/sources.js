@@ -33,7 +33,10 @@ window.DDD = window.DDD || {};
   const review = web('Özkan, Babur and van den Brand', 'Domain-Driven Design in Software Development: A Systematic Literature Review', 'arXiv 2310.01905, version 4 of 2025', 'https://arxiv.org/abs/2310.01905v4', 'What has been studied about DDD, and how little was measured.');
   const brooks = web('Frederick Brooks', 'No Silver Bullet', 'Computer 20(4), 1987, pp. 10–19', 'https://www.rbvi.ucsf.edu/Outreach/pc204/NoSilverBullet.html', 'Essential and accidental difficulties, from the original.');
 
+  const cockburn = web('Alistair Cockburn', 'Hexagonal Architecture', 2005, 'https://alistaircockburn.com/Articles/Hexagonal-Architecture', 'The page of the author about his original article.');
+
   DDD.sources = {
+    'how-we-got-here': [parnas, meyer, evans('p. 2 and 3, Bounded Context and Ubiquitous Language', 'The fifth question, answered in two pages.')],
     'not-a-luxury': [curtis, review],
     'two-truths': [evans('p. 2, Bounded Context', 'The definition, in half a page.'), fowlerContext],
     'scattered-rules': [domainModel, script, anemic],
@@ -64,7 +67,14 @@ window.DDD = window.DDD || {};
     specifications: [web('Eric Evans and Martin Fowler', 'Specifications', 'paper', 'https://martinfowler.com/apsupp/spec.pdf', 'Three uses: selecting, validating, and building to order.')],
     modules: [evans('p. 15, Modules', 'Modules that tell the story of the system.'), parnas],
     'supple-design': [evans('p. 19 to 27, Supple Design', 'One page for each of the habits.')],
-    'solution-structure': [evans('p. 10, Layered Architecture', 'The version of Evans.'), web('Alistair Cockburn', 'Hexagonal Architecture', 2005, 'https://alistaircockburn.com/Articles/Hexagonal-Architecture', 'The page of the author about his original article.')],
+    'solution-structure': [evans('p. 10, Layered Architecture', 'The version of Evans.'), cockburn],
+    'architecture-styles': [
+      web('Juan Manuel Garrido de Paz', 'Interview with Alistair Cockburn', 'on the origin of the hexagon', 'https://jmgarridopaz.github.io/content/interviewalistair.html', 'Drawn in 1994, published in 2005, in his own words.'), cockburn,
+      web('Jeffrey Palermo', 'The Onion Architecture, part 1', 2008, 'https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/', 'The database is not the center.'),
+      web('Jeffrey Palermo', 'Onion Architecture, part 4: After Four Years', 2013, 'https://jeffreypalermo.com/2013/08/onion-architecture-part-4-after-four-years/', 'How it relates to DDD, in one sentence.'),
+      web('Robert C. Martin', 'The Clean Architecture', 2012, 'https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html', 'His five sources and the dependency rule.'),
+      web('Jimmy Bogard', 'Vertical Slice Architecture', 2018, 'https://jimmybogard.com/vertical-slice-architecture/', 'Why his team left the onion, and when slices are not for you.'),
+      evans('p. 10, Layered Architecture', 'Isolate the model. He names hexagonal architecture as a good alternative.')],
     'application-services': [web('Martin Fowler', 'Service Layer', 'catalog of his book of 2002', 'https://martinfowler.com/eaaCatalog/serviceLayer.html', 'A related pattern. Careful: his version may also contain business logic.'), evans('p. 10, Layered Architecture', 'Where the application layer has its place.')],
     'ef-core': [web('Microsoft', 'Owned entity types', 'EF Core documentation', 'https://learn.microsoft.com/en-us/ef/core/modeling/owned-entities', 'Why owned types are close to an aggregate, and when a complex type fits a value object better.')],
     concurrency: [lock, web('Microsoft', 'Handling concurrency conflicts', 'EF Core documentation', 'https://learn.microsoft.com/en-us/ef/core/saving/concurrency', 'The token, the exception, and three ways to go on.')],

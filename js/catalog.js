@@ -4,7 +4,7 @@
    Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
-DDD.appInfo = { version: '1.5.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
+DDD.appInfo = { version: '1.6.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {
@@ -12,6 +12,7 @@ DDD.sections = [
     blurb: 'What Domain-Driven Design is for, how it differs from object-oriented design, and when you are better off without it.',
     groups: [
       { name: 'Foundations', patterns: [
+        ['how-we-got-here', 'How we got here', 'Five questions about programs, from the first list of steps to Domain-Driven Design. A slow beginning.', 'Anna pays by card'],
         ['not-a-luxury', 'Why DDD is not a luxury', 'What a project can\u2019t skip, what it may leave out, and what is really known about it.', '\u201CWhen we have time\u201D', { 'Domain-Driven Design': 'ddd' }],
         ['two-truths', 'DDD in one example', 'Why two correct programs can contradict each other, and what a bounded context is.', 'One incident, two truths', { 'Domain': 'domain' }],
         ['scattered-rules', 'Domain model', 'How business rules end up in screens, jobs and queries, and what a domain model is.', 'Rules with no home', { 'Rich model': 'rich-model', 'Business rule': 'business-rule', 'Transaction script': 'transaction-script' }],
@@ -83,6 +84,7 @@ DDD.sections = [
     groups: [
       { name: 'Architecture', patterns: [
         ['solution-structure', 'Layers, ports and adapters', 'How to keep the model free of frameworks, and let a test guard it.', 'Projects and dependencies', { 'Layered architecture': 'layered-architecture', 'Hexagonal architecture': 'hexagonal-architecture', 'Dependency inversion': 'dependency-inversion' }],
+        ['architecture-styles', 'Hexagonal, onion, clean, vertical slices', 'Where the famous drawings come from, what each one makes cheap, and how they fit DDD.', 'Which drawing is right?', { 'Onion architecture': 'onion-architecture', 'Clean architecture': 'clean-architecture', 'Vertical slice architecture': 'vertical-slice' }],
         ['application-services', 'Application services', 'How to run a use case without deciding business rules in it.', '', { 'Use case': 'use-case' }]
       ] },
       { name: 'Persistence', patterns: [
@@ -147,6 +149,7 @@ DDD.movedSections = { application: 'technical', contexts: 'technical', evolving:
 /* Lessons about patterns that DDD systems often use but that are not part of DDD as Eric Evans described it: where they come from. */
 DDD.companions = {
   'event-storming': 'A workshop by Alberto Brandolini. It grew up in the DDD community, after the book of Eric Evans.',
+  'architecture-styles': 'Alistair Cockburn drew the hexagon in 1994 and published it in 2005. Onion comes from Jeffrey Palermo (2008), clean from Robert C. Martin (2012), vertical slices from Jimmy Bogard (2018). None of them was derived from DDD.',
   concurrency: 'A pattern for databases in general. Martin Fowler\u2019s book on enterprise applications (2002) calls it Optimistic Offline Lock.',
   'read-models': 'CQRS became known through Greg Young. It builds on Bertrand Meyer\u2019s separation of commands and queries.',
   'integration-events': 'A pattern for messages between systems. What DDD adds is the question which words may cross the border.',

@@ -5,7 +5,7 @@ window.DDD = window.DDD || {};
 
 (function () {
   /* Shared files, in the order they must run (names are paths under js/, without .js). */
-  const PAGE = ['glossary', 'distinctions', 'figures', 'umlkit', 'sources'];
+  const PAGE = ['glossary', 'distinctions', 'figures', 'umlkit', 'sources', 'pictures'];
   const SHARED = [...PAGE, 'lesson', 'theory', 'help', 'labs', 'labs/overview', 'practice'];
 
   function pageFiles(id) {

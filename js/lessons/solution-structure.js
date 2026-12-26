@@ -80,7 +80,7 @@
           picture: '<p>A wall socket doesn’t know which lamp you will plug in. It only defines the shape of the plug, and every lamp has to fit.</p>',
           see: { figure: rings },
           name: `<p>The model defines an <b>interface</b> with its own words: <code>ICaseRepository.Find(id)</code>. The database project implements it. At run time the call goes from the model to the database, and in the code the arrow points the other way.</p>
-<p>These interfaces are called <dfn>ports</dfn>, and their implementations <dfn>adapters</dfn>. The whole arrangement is known as <b>hexagonal</b>, <b>onion</b> or <b>clean architecture</b>. The drawings differ, and the rule is the same: references point to the model.</p>`
+<p>These interfaces are called <dfn>ports</dfn>, and their implementations <dfn>adapters</dfn>. The whole arrangement is known as <b>hexagonal</b>, <b>onion</b> or <b>clean architecture</b>. The drawings differ, and the rule is the same: references point to the model. The <a href="#/technical/architecture-styles">next lesson</a> tells where they come from, and what vertical slices are.</p>`
         },
         {
           title: 'What belongs where?',
@@ -141,7 +141,7 @@ public static class ArchitectureCheck
         'Start with two projects and divide when there is a reason.',
         'Let the compiler and a small test guard the borders.'
       ],
-      next: 'application-services'
+      next: 'architecture-styles'
     },
     quiz: [
       { q: 'Project A has a reference to project B. Who feels a change in the other one?', options: ['B feels changes in A, and A feels none', 'A feels changes in B', 'Both feel each change of the other one', 'Nobody, because they are separate projects'], answer: 1, explain: 'A can’t be built without B. That is why the model shouldn’t refer to the database.' },
