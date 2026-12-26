@@ -294,7 +294,7 @@
           h('li', null, h('a', { href: '#/distinctions' }, 'tell apart ideas'), ' that look alike,'),
           h('li', null, 'know ', h('a', { href: '#/origins' }, 'where each idea comes from'), ', and what is not DDD at all,'),
           h('li', null, 'notice ', h('a', { href: '#/hidden-questions' }, 'where a reasonable thought goes wrong'), ','),
-          h('li', null, 'look for the cause behind a symptom, as a good doctor does.')),
+          h('li', null, 'look for ', h('a', { href: '#/whole/design-smells' }, 'the cause behind a symptom'), ', as a good doctor does.')),
         h('p', null, 'Together they are a kind of judgment, and even experienced people sometimes lack it.'),
         h('p', null, h('b', null, 'This is the aim, and not a result.'), ' Whether the school achieves it is not known yet.')),
       h('div', { class: 'card news-card c-cyan' },
