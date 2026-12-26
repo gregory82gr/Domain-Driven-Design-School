@@ -4,7 +4,7 @@
    Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
-DDD.appInfo = { version: '1.6.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
+DDD.appInfo = { version: '1.7.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {
@@ -162,20 +162,34 @@ DDD.companions = {
   'context-to-service': 'A style for running software, described by James Lewis and Martin Fowler in 2014. A bounded context can become a service, and it doesn\u2019t have to.'
 };
 
-/* Where some concepts of DDD itself have their roots. Shown under the title of the lesson. Years are checked against sources;
-   the table is in the overview of Why DDD ("Where the ideas come from"). */
+/* Where the concepts of DDD itself have their roots: [kind, text]. 'new' is an idea of DDD, 'older' was there before and was taken up by DDD.
+   Shown under the title of the lesson; the page #/origins (js/origins.js) shows all of them with their routes. Years are checked against sources. */
 DDD.origins = {
-  'model-driven-design': 'Eric Evans, 2003. The idea that a program is a model of a part of the world is as old as Simula (1967).',
-  'scattered-rules': 'Martin Fowler described Domain Model and Transaction Script as patterns in 2002. Evans built his whole approach on the first one in 2003.',
-  'bounded-contexts': 'Eric Evans, 2003. This is one of the ideas that DDD really added.',
-  'value-objects': 'Fowler listed Value Object as a pattern in 2002. Evans made it a building block of the model in 2003.',
-  invariants: 'Older than DDD: Hoare\u2019s rules for data (1972) and Meyer\u2019s Design by Contract (from 1986). Evans uses them to draw the border of an aggregate.',
-  'domain-events': 'Not in Evans\u2019s book of 2003 as a pattern. He added it to his DDD Reference later.',
-  repositories: 'In Fowler\u2019s book of 2002 and in Evans\u2019s book of 2003. For Evans, there is one for each aggregate that needs it.',
-  modules: 'David Parnas asked in 1972 how to divide a program into modules. DDD adds that their names belong to the language of the domain.',
-  'supple-design': 'Evans, 2003. Assertions come from Design by Contract, and questions without side effects from Meyer\u2019s separation of commands and queries.',
-  'solution-structure': 'Evans describes a layered architecture. Ports and adapters come from Alistair Cockburn (2005).'
+  'model-driven-design': ['new', 'Eric Evans, 2003. The idea that a program is a model of a part of the world is as old as Simula (1967).'],
+  'scattered-rules': ['older', 'Martin Fowler described Domain Model and Transaction Script as patterns in 2002. Evans built his whole approach on the first one in 2003.'],
+  'ubiquitous-language': ['new', 'Eric Evans, 2003. DDD puts the common language in the center.'],
+  subdomains: ['new', 'Eric Evans, 2003: core domain and generic subdomains.'],
+  distillation: ['new', 'Eric Evans, 2003.'],
+  'bounded-contexts': ['new', 'Eric Evans, 2003. This is one of the ideas that DDD really added.'],
+  'context-map': ['new', 'Eric Evans, 2003.'],
+  'context-relationships': ['new', 'Eric Evans, 2003. He added Partnership later.'],
+  'anti-corruption-layer': ['new', 'Eric Evans, 2003. It often uses older patterns inside, such as adapters.'],
+  'large-scale-structure': ['new', 'Eric Evans, 2003.'],
+  'value-objects': ['older', 'Fowler listed Value Object as a pattern in 2002. Evans made it a building block of the model in 2003.'],
+  entities: ['older', 'Data models have followed things by a key for a long time. DDD asks first what exactly stays the same.'],
+  'root-cause-case': ['new', 'Eric Evans, 2003. The rules inside, the invariants, are an older idea.'],
+  invariants: ['older', 'Hoare\u2019s rules for data (1972) and Meyer\u2019s Design by Contract (from 1986). Evans uses them to draw the border of an aggregate.'],
+  'aggregate-roots': ['new', 'Eric Evans, 2003.'],
+  'aggregate-size': ['new', 'Evans, 2003, and the advice to keep them small from Vaughn Vernon (2011).'],
+  'domain-events': ['new', 'Not in Evans\u2019s book of 2003 as a pattern. He added it to his DDD Reference later.'],
+  factories: ['older', 'Factories are among the design patterns of Gamma, Helm, Johnson and Vlissides (1994). DDD uses them to create whole aggregates.'],
+  repositories: ['older', 'In Fowler\u2019s book of 2002 and in Evans\u2019s book of 2003. For Evans, there is one for each aggregate that needs it.'],
+  specifications: ['older', 'From a common paper of Evans and Fowler, before the DDD book.'],
+  modules: ['older', 'David Parnas asked in 1972 how to divide a program into modules. DDD adds that their names belong to the language of the domain.'],
+  'supple-design': ['new', 'Evans, 2003, with older parts: assertions come from Design by Contract, and questions without side effects from Meyer\u2019s separation of commands and queries.'],
+  'solution-structure': ['older', 'Layers are older than DDD, and Evans uses them to isolate the model. Ports and adapters come from Alistair Cockburn (2005) and stand beside DDD.']
 };
+DDD.originNames = { new: 'From DDD', older: 'Older, taken up by DDD', beside: 'Companion' };
 
 DDD.findCatalogEntry = function (id) {
   for (const s of DDD.sections)

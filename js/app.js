@@ -64,6 +64,7 @@
     sidebar.innerHTML = '';
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'),
       h('a', { class: 'side-link home' + (route.view === 'concepts' ? ' active' : ''), href: '#/concepts' }, 'All DDD concepts'),
+      h('a', { class: 'side-link home' + (route.view === 'origins' ? ' active' : ''), href: '#/origins' }, 'From DDD or not?'),
       h('a', { class: 'side-link home' + (route.view === 'critical' ? ' active' : ''), href: '#/critical' }, 'DDD in critical systems'),
       h('a', { class: 'side-link home' + (route.view === 'distinctions' ? ' active' : ''), href: '#/distinctions' }, 'Fine distinctions'),
       h('a', { class: 'side-link home' + (route.view === 'questions' ? ' active' : ''), href: '#/questions' }, 'Open questions'));
@@ -146,6 +147,7 @@
     if (parts[0] === 'index') return { view: 'index' };
     if (parts[0] === 'concepts') return { view: 'concepts' };
     if (parts[0] === 'history') return { view: 'section', section: 'why', anchor: 'th-where-the-ideas-come-from' };
+    if (parts[0] === 'origins') return { view: 'origins' };
     if (parts[0] === 'critical') return { view: 'critical' };
     if (parts[0] === 'questions') return { view: 'questions' };
     if (parts[0] === 'distinctions') return { view: 'distinctions', anchor: parts[1] || null };
@@ -167,7 +169,7 @@
   function pageTitle(r) {
     const sec = DDD.sections.find(s => s.id === r.section);
     const name = r.view === 'pattern' ? `${DDD.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'test' ? `${sec.title} mixed test`
-      : { index: 'Index', concepts: 'All DDD concepts', critical: 'DDD in critical systems', questions: 'Open questions', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+      : { index: 'Index', concepts: 'All DDD concepts', origins: 'From DDD or not?', critical: 'DDD in critical systems', questions: 'Open questions', distinctions: 'Fine distinctions', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'DDD School';
   }
 
@@ -227,6 +229,7 @@
     else if (r.view === 'index') DDD.search.viewIndex(main, { isDone });
     else if (r.view === 'concepts') viewConcepts();
     else if (r.view === 'critical') viewCritical();
+    else if (r.view === 'origins') viewOrigins();
     else if (r.view === 'questions') viewQuestions();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DDD.patterns[r.pattern], r.tab);
@@ -314,12 +317,39 @@
   const feature = (icon, title, text) => h('div', { class: 'feature' }, h('div', { class: 'feature-icon', 'aria-hidden': 'true' }, icon), h('h3', null, title), h('p', null, text));
 
   /* Every established term of DDD, by part and chapter, with the lesson that explains it. */
+  /* From DDD, older, or a companion: the same three marks everywhere. They lead to the page that explains them. */
+  const originPill = kind => h('a', { class: 'pill origin-' + kind, href: '#/origins', title: 'From DDD or not?' }, DDD.originNames[kind]);
+
+  /* What comes from DDD, what is older and what only stands beside it (js/origins.js). */
+  function viewOrigins() {
+    const lesson = id => { const c = DDD.findCatalogEntry(id); return h('a', { href: `#/${c.section.id}/${id}` }, c.name); };
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'From DDD or not?')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'From DDD or not?'),
+        h('p', { class: 'lead' }, 'Clean architecture, event sourcing, repositories, sagas: which of them are DDD? Many people aren\u2019t sure. Here is a clear answer for each one, with the route that the idea has taken.')),
+      h('section', { class: 'panel prose' }, h('h2', null, 'The short answer'),
+        h('ul', null, ...DDD.originGroups.map(g => h('li', null, originPill(g.kind), ' ', g.lead))),
+        DDD.figureEl(DDD.originFigure()),
+        h('p', null, h('b', null, 'A quick test. '), 'Ask two questions. Was it there before 2003? Then DDD didn\u2019t invent it. Can you leave it out and still work on language, borders and rules with the experts? Then it stands beside DDD.')),
+      ...DDD.originGroups.map(g => h('section', { class: 'panel prose routes', id: 'origins-' + g.kind }, h('h2', null, g.title), h('p', { class: 'muted' }, g.lead),
+        ...g.entries.map(e => h('article', { class: 'route-item' }, h('h3', null, e.name, e.near ? h('span', { class: 'pill companion' }, 'from the DDD community') : null),
+          h('ol', { class: 'route' }, ...e.route.map(([when, what]) => h('li', null, h('b', null, when), h('span', null, what)))),
+          h('p', null, e.say), h('p', { class: 'small muted' }, 'Lesson: ', ...[e.page, ...(e.also || [])].flatMap((id, i) => [i ? ', ' : '', lesson(id)])))))),
+      h('section', { class: 'panel prose' }, h('h2', null, 'Try it yourself'), DDD.widgets.orSort()),
+      h('section', { class: 'panel prose' }, h('h2', null, 'Why it matters'),
+        h('ul', null,
+          h('li', null, h('b', null, 'You don\u2019t buy more than you need. '), 'A team that believes that event sourcing is DDD will either build too much, or reject DDD because event sourcing is too expensive.'),
+          h('li', null, h('b', null, 'You notice what is missing. '), 'Folders with the names of an onion and an outbox can stand around a model that no expert would recognize.'),
+          h('li', null, h('b', null, 'You find the right source. '), 'For a saga, read about messages and databases. For a bounded context, read Evans.')),
+        h('p', { class: 'muted small' }, 'The borders between the three groups are our judgment. The years and names are not: they are in the ', h('a', { href: '#/history' }, 'history'), ' and in the sources at the end of each lesson. The three terms that Evans himself marks as new since his book are Domain Events, Partnership and Big Ball of Mud, and the last one comes from an article by Brian Foote and Joseph Yoder.')));
+  }
+
   function viewConcepts() {
     main.append(
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'All DDD concepts')),
       h('header', { class: 'pattern-head' }, h('h1', null, 'All DDD concepts'),
         h('p', { class: 'lead' }, 'The standard terms, by the part of design they belong to. A name in bold is a lesson. The words under it are explained in the glossary.'),
-        h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/technical' }, 'Where each one comes from'), '. The ideas of DDD itself have a ', h('a', { href: '#/history' }, 'history'), ' too.')),
+        h('p', { class: 'muted' }, h('span', { class: 'pill companion' }, 'Companion'), ' marks a pattern that DDD systems often use but that comes from somewhere else. ', h('a', { href: '#/origins' }, 'From DDD or not?'), ' shows the route of every idea.')),
       ...DDD.sections.filter(s => s.id !== 'labs').map(sec => h('section', { class: 'panel concepts c-' + sec.color },
         h('h2', null, h('a', { href: '#/' + sec.id }, sec.title)), h('p', { class: 'muted' }, sec.subtitle),
         h('div', { class: 'concept-grid' }, ...sec.groups.map(g => h('div', null, h('h3', null, g.name),
@@ -453,7 +483,7 @@
     if (r.section === 'labs') return 'labs';
     if (r.view === 'test') return 'quiz';
     if (r.view === 'pattern') return { practice: 'practice', quiz: 'quiz' }[r.tab] || 'learn';
-    if (r.view === 'section' || r.view === 'concepts' || r.view === 'critical' || r.view === 'questions') return 'organize';
+    if (r.view === 'section' || r.view === 'concepts' || r.view === 'origins' || r.view === 'critical' || r.view === 'questions') return 'organize';
     if (r.view === 'index') return 'search';
     if (r.view === 'glossary' || r.view === 'distinctions') return r.view;
     return 'start';
@@ -630,8 +660,8 @@
         cat.story ? h('p', { class: 'story' }, cat.story) : null,
         h('p', { class: 'lead' }, p.tagline),
         cat.intent.replace(/\.$/, '') === p.tagline.replace(/\.$/, '') ? null : h('p', { class: 'intent' }, h('b', null, p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : 'You will learn: '), cat.intent),
-        DDD.companions[p.id] ? h('p', { class: 'origin small' }, h('span', { class: 'pill companion' }, 'Companion'), ' ', DDD.companions[p.id])
-          : DDD.origins[p.id] ? h('p', { class: 'origin small' }, h('b', null, 'Where it comes from: '), DDD.origins[p.id], ' ', h('a', { href: '#/history' }, 'The whole history')) : null),
+        DDD.companions[p.id] ? h('p', { class: 'origin small' }, originPill('beside'), ' ', DDD.companions[p.id])
+          : DDD.origins[p.id] ? h('p', { class: 'origin small' }, originPill(DDD.origins[p.id][0]), ' ', DDD.origins[p.id][1]) : null),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
