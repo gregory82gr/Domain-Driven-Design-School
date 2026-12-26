@@ -135,10 +135,10 @@ public sealed class CaseBoard(CaseDb db)
       sprint: 'nexus-5'
     },
     quiz: [
-      { q: 'What does a read model contain?', options: ['All rules of the aggregate', 'Exactly the data that a view shows', 'The history of all changes', 'The connection to the database'], answer: 1, explain: 'No rules and no methods. It is made for one view.' },
-      { q: 'What is the core of CQRS?', options: ['Two databases', 'Storing events instead of states', 'Different ways for changing and for reading', 'A special library'], answer: 2, explain: 'Commands go through the model, and queries take a shorter way. All the rest is optional.' },
-      { q: 'A list shows a case as open. A user clicks “close”. What must happen?', options: ['Nothing, the list was right', 'The list closes the case itself', 'The list is locked while it is open', 'The aggregate is loaded and checks again'], answer: 3, explain: 'The list may be old by now. Only the aggregate decides.' },
-      { q: 'The aggregate gets a property ColorOnBoard for the start page. Good idea?', options: ['No, that belongs to the view', 'Yes, then it is all in one place', 'Yes, if it is read-only', 'No, colors can’t be stored'], answer: 0, explain: 'No engineer would discuss it as a part of an investigation. The read model or the page decides on colors.' },
+      { q: 'What does a read model contain?', options: ['All the rules and methods of the aggregate', 'Exactly the data that a view shows', 'The history of all changes', 'The connection to the database'], answer: 1, explain: 'No rules and no methods. It is made for one view.' },
+      { q: 'What is the core of CQRS?', options: ['Two databases', 'Storing the events instead of the current states', 'Different ways for changing and for reading', 'A special library'], answer: 2, explain: 'Commands go through the model, and queries take a shorter way. All the rest is optional.' },
+      { q: 'A list shows a case as open. A user clicks “close”. What must happen?', options: ['Nothing, the list was right', 'The list closes the case itself', 'The list is locked for others while it is open', 'The aggregate is loaded and checks again'], answer: 3, explain: 'The list may be old by now. Only the aggregate decides.' },
+      { q: 'The aggregate gets a property ColorOnBoard for the start page. Good idea?', options: ['No, that belongs to the view', 'Yes, then it is all in one place', 'Yes, if the property is read-only', 'No, colors can’t be stored in a table'], answer: 0, explain: 'No engineer would discuss it as a part of an investigation. The read model or the page decides on colors.' },
       { q: 'When are separate tables for reading worth their price?', options: ['Always, from the first day', 'When normal queries are too slow', 'Whenever you use DDD', 'Never'], answer: 1, explain: 'They cost delay and repair work. First try a good projection and an index.' }
     ]
   });

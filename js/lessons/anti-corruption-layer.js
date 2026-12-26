@@ -173,10 +173,10 @@ public sealed class OldAlarmTranslator(IReadOnlyDictionary<string, string> tagNa
     },
     quiz: [
       { q: 'What does an anti-corruption layer protect?', options: ['The network against attacks', 'Your model against foreign meanings', 'The old system against changes', 'The database against wrong SQL'], answer: 1, explain: 'It translates, so that your model keeps its own words.' },
-      { q: 'A row has a pressure without a unit. What does the layer do?', options: ['Puts it aside and reports it', 'Assumes bar, as always', 'Stores 0', 'Passes on the plain number'], answer: 0, explain: 'A guess can’t be recognized later. Quarantine keeps the original and tells somebody.' },
-      { q: 'Who writes and owns the layer?', options: ['The upstream team', 'A central integration team', 'The vendor of the old system', 'The team whose model is protected'], answer: 3, explain: 'Only this team knows which words it needs inside. The other side doesn’t even have to know about it.' },
+      { q: 'A row has a pressure without a unit. What does the layer do?', options: ['Puts it aside and reports it', 'Assumes bar, as in all the other rows', 'Stores 0 and goes on with the next row', 'Passes on the plain number without a comment'], answer: 0, explain: 'A guess can’t be recognized later. Quarantine keeps the original and tells somebody.' },
+      { q: 'Who writes and owns the layer?', options: ['The upstream team', 'A central team for all the integrations', 'The vendor who delivered the old system', 'The team whose model is protected'], answer: 3, explain: 'Only this team knows which words it needs inside. The other side doesn’t even have to know about it.' },
       { q: 'An adapter returns the old field PRIO as an int. Is this an anti-corruption layer?', options: ['Yes, it adapts the interface', 'Yes, if it has tests', 'No, the foreign meaning still gets in', 'No, because it isn’t a separate service'], answer: 2, explain: 'The shape fits, but everybody behind it must know what 7 means.' },
-      { q: 'How do you keep the translation easy to test?', options: ['With a copy of the old system', 'By separating it from fetching', 'By testing only in production', 'With a mock for each field'], answer: 1, explain: 'Then it is a function: a row in, our type or a problem out. No network is needed.' }
+      { q: 'How do you keep the translation easy to test?', options: ['With a complete copy of the old system', 'By separating it from fetching', 'By testing only in production, with real rows', 'With a mock for each field of the old system'], answer: 1, explain: 'Then it is a function: a row in, our type or a problem out. No network is needed.' }
     ]
   });
 })();

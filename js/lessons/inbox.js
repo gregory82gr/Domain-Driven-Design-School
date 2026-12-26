@@ -170,9 +170,9 @@ public sealed class ReportStarter(ReportDb db)
     quiz: [
       { q: 'Which operation is idempotent?', options: ['Add 1 to the counter', 'Send a mail', 'Set the status to “closed”', 'Append a line to the log'], answer: 2, explain: 'If it is already closed, nothing changes. The others do something again each time.' },
       { q: 'A known message arrives again. What does the receiver answer?', options: ['“All right”', '“Error: duplicate”', 'Nothing', '“Please send it later”'], answer: 0, explain: 'From the sender’s point of view it has been handled. Everything else would lead to more repetitions.' },
-      { q: 'Why must the note and the effect be saved together?', options: ['It is faster', 'The message is shorter then', 'The sender requires it', 'Otherwise a power cut separates them'], answer: 3, explain: 'Then the effect is either missing forever or happens twice.' },
+      { q: 'Why must the note and the effect be saved together?', options: ['It is faster than two separate transactions', 'The message is shorter then', 'The sender waits until both of them are saved', 'Otherwise a power cut separates them'], answer: 3, explain: 'Then the effect is either missing forever or happens twice.' },
       { q: 'How do you recognize that it is the same message?', options: ['By the same content', 'By its id', 'By the time of arrival', 'By the name of the sender'], answer: 1, explain: 'It stays the same for each attempt. Equal content can be two different facts.' },
-      { q: 'Outbox plus inbox gives you …', options: ['delivery exactly once', 'faster messages', 'an effect that happens once', 'messages without an order'], answer: 2, explain: 'The message may travel several times. Only one of them has an effect.' }
+      { q: 'Outbox plus inbox gives you …', options: ['delivery of each message exactly once', 'faster messages', 'an effect that happens once', 'messages that need no order'], answer: 2, explain: 'The message may travel several times. Only one of them has an effect.' }
     ]
   });
 })();

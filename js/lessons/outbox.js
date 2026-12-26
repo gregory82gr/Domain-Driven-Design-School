@@ -149,11 +149,11 @@ public sealed class OutboxRelay(DbContext db, Func<OutboxRow, CancellationToken,
       next: 'inbox'
     },
     quiz: [
-      { q: 'What does an outbox solve?', options: ['Messages arrive faster', 'A change is saved, but its message is lost', 'Messages arrive only once', 'The receiver understands old messages'], answer: 1, explain: 'Both are saved in one transaction. After that, the relay can try as often as necessary.' },
-      { q: 'Where is the outbox table?', options: ['In the message broker', 'At the receiver', 'In a central database for all contexts', 'In the same database as the change'], answer: 3, explain: 'Only then can one transaction cover both.' },
-      { q: 'The relay sends a message, and the power fails before it can make a note. What happens?', options: ['The message is sent again', 'The message is lost', 'The change is undone', 'The receiver sends it back'], answer: 0, explain: 'At least once. That is why each message has an id that never changes.' },
-      { q: 'Why does the relay stop after a failure instead of sending the next message?', options: ['To save electricity', 'Because the table is locked', 'So that no message overtakes another', 'Because the id would change'], answer: 2, explain: '“Report submitted” before “cause established” would surprise some receivers. Stopping keeps the order.' },
-      { q: 'What should you monitor in an outbox?', options: ['The number of messages sent so far', 'The age of the oldest waiting message', 'The size of the largest message', 'How often the table is read'], answer: 1, explain: 'If the relay stands still, nothing fails visibly. Only the age tells you.' }
+      { q: 'What does an outbox solve?', options: ['Messages arrive faster', 'A change is saved, but its message is lost', 'Messages arrive only once', 'The receiver can’t understand an old message'], answer: 1, explain: 'Both are saved in one transaction. After that, the relay can try as often as necessary.' },
+      { q: 'Where is the outbox table?', options: ['In the message broker, next to the queue', 'At the receiver, in the same table as the inbox', 'In a central database for all contexts', 'In the same database as the change'], answer: 3, explain: 'Only then can one transaction cover both.' },
+      { q: 'The relay sends a message, and the power fails before it can make a note. What happens?', options: ['The message is sent again', 'The message is lost, but the note is kept', 'The change is undone together with it', 'The receiver sends it back'], answer: 0, explain: 'At least once. That is why each message has an id that never changes.' },
+      { q: 'Why does the relay stop after a failure instead of sending the next message?', options: ['To give the network some time to recover', 'Because the table is locked by the failure', 'So that no message overtakes another', 'Because the id would change'], answer: 2, explain: '“Report submitted” before “cause established” would surprise some receivers. Stopping keeps the order.' },
+      { q: 'What should you monitor in an outbox?', options: ['The number of messages that were sent so far', 'The age of the oldest waiting message', 'The size of the largest message', 'How often the table is read'], answer: 1, explain: 'If the relay stands still, nothing fails visibly. Only the age tells you.' }
     ]
   });
 })();

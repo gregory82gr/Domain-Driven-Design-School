@@ -162,11 +162,11 @@ public sealed class CauseRanking
       next: 'distillation'
     },
     quiz: [
-      { q: 'What makes a subdomain core?', options: ['Many tables refer to it', 'We want to be better at it than others', 'It was written first', 'It would be dangerous if it failed'], answer: 1, explain: 'Tables, age and danger are other questions. Core is about what makes you special.' },
+      { q: 'What makes a subdomain core?', options: ['Many tables and screens refer to it each day', 'We want to be better at it than others', 'It was written first', 'It would be dangerous for people if it failed'], answer: 1, explain: 'Tables, age and danger are other questions. Core is about what makes you special.' },
       { q: 'The login must never fail. What follows?', options: ['It is core, so we build it ourselves', 'It is supporting, so a trainee can do it', 'It is critical, so use a proven product', 'It is generic, so quality doesn’t matter'], answer: 2, explain: 'Critical and core are independent. For something critical that isn’t special to you, tested products are the best choice.' },
       { q: 'How should a supporting subdomain usually be built?', options: ['Simple and clean', 'With the richest model', 'Without any tests', 'By a different company'], answer: 0, explain: 'It has to work well, but the most careful modeling is reserved for the core.' },
       { q: 'Where do you find subdomains?', options: ['In the menu of the application', 'In the database schema', 'In the list of services', 'In the business and its activities'], answer: 3, explain: 'They exist without software. Menus and tables often mix several of them.' },
-      { q: 'Your company starts to sell its scheduling system to others. What may change?', options: ['Scheduling can become core', 'Nothing, a subdomain never changes its kind', 'Scheduling becomes generic', 'All parts become core'], answer: 0, explain: 'The purpose changed, so the classification changes. That is why the decision should have a date.' }
+      { q: 'Your company starts to sell its scheduling system to others. What may change?', options: ['Scheduling can become core', 'Nothing, a subdomain never changes its kind', 'Scheduling becomes a generic part', 'All parts of the company become core'], answer: 0, explain: 'The purpose changed, so the classification changes. That is why the decision should have a date.' }
     ]
   });
 })();

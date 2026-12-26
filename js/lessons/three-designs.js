@@ -175,11 +175,11 @@ namespace Satellite.Infrastructure
       next: 'model-driven-design'
     },
     quiz: [
-      { q: '“For the auditors, a closed case is one with a sent report.” Which kind of design is it about?', options: ['Strategic: a word has another meaning there', 'Tactical: a case needs a new field', 'Technical: a report must be sent', 'None, it is only a detail'], answer: 0, explain: 'Closed means something else for the auditors. You have found a possible border.' },
+      { q: '“For the auditors, a closed case is one with a sent report.” Which kind of design is it about?', options: ['Strategic: a word has another meaning there', 'Tactical: a case needs a new field for the report', 'Technical: a report must be sent', 'None, it is only a detail'], answer: 0, explain: 'Closed means something else for the auditors. You have found a possible border.' },
       { q: 'You replace the database. What should change?', options: ['The meaning of the words', 'The rules of the aggregates', 'All three kinds of design', 'Only the technical part'], answer: 3, explain: 'If rules or meanings change with the database, they are in the wrong place.' },
       { q: '“An account may not go below its agreed limit.” What is it?', options: ['Strategic', 'Tactical', 'Technical', 'All three in the same way'], answer: 1, explain: 'A rule inside one model. An object has to guard it.' },
       { q: 'What is true about the name “technical design”?', options: ['Evans uses it for the second half of his book', 'It is an international standard', 'This school uses it for the program around the model', 'It is another word for tactical design'], answer: 2, explain: 'Strategic and tactical are the established halves. The third name is ours, so explain it when you use it elsewhere.' },
-      { q: 'A team has aggregates and a queue, and argues every week about what “customer” means. What is missing?', options: ['A larger aggregate', 'Strategic design', 'A faster queue', 'Event sourcing'], answer: 1, explain: 'The question is about meaning. Neither tactical nor technical patterns can answer it.' }
+      { q: 'A team has aggregates and a queue, and argues every week about what “customer” means. What is missing?', options: ['A larger aggregate', 'Strategic design', 'A faster queue between the teams', 'Event sourcing for the customers'], answer: 1, explain: 'The question is about meaning. Neither tactical nor technical patterns can answer it.' }
     ]
   });
 })();

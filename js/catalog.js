@@ -4,7 +4,7 @@
    Terms are other standard words that the lesson explains: { word: glossary id }. A group is a chapter of the menu. */
 window.DDD = window.DDD || {};
 
-DDD.appInfo = { version: '1.4.2', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
+DDD.appInfo = { version: '1.5.0', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/Domain-Driven-Design-School' };
 
 DDD.sections = [
   {
@@ -181,3 +181,6 @@ DDD.findCatalogEntry = function (id) {
         if (p[0] === id) return { section: s, group: g, id: p[0], name: p[1], intent: p[2], story: p[3] || '', terms: p[4] || {} };
   return null;
 };
+
+/* How long the school takes, in one sentence. DDD.time is calculated by tools/build-pages.mjs from the estimates of the pages. */
+DDD.timeText = () => `Reading all the lessons takes about ${DDD.time.lessons} hours, plus practice and quizzes. All the sprints together take about ${DDD.time.sprints.join(' to ')} hours.`;

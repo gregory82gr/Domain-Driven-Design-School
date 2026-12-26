@@ -65,6 +65,7 @@ DDD.pageFiles = {
   "bank-5": {"section":"labs","src":"labs/bank-5"},
   "bank-6": {"section":"labs","src":"labs/bank-6"}
 };
+DDD.time = {"lessons":15,"sprints":[48,63]}; // hours
 [
   {"id":"not-a-luxury","section":"why","kind":"lesson","name":"Why DDD is not a luxury","category":"Foundations","tagline":"Every program contains an understanding of its domain. The only question is if somebody has checked it.","quizCount":5,"stub":true},
   {"id":"two-truths","section":"why","kind":"lesson","name":"DDD in one example","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},

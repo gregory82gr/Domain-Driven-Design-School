@@ -159,9 +159,9 @@ public sealed class An_alarm_flood
     },
     quiz: [
       { q: 'You reorganize the inside of a class, and the behavior stays the same. 40 tests turn red. What is the reason?', options: ['The tests check how instead of what', 'There are too few tests', 'The class has too many rules', 'The tests are too fast'], answer: 0, explain: 'They repeat the structure of the code. Tests about promises would have stayed green.' },
-      { q: 'What does a test of an aggregate need?', options: ['A database in a container', 'A mock for each value object', 'Only the aggregate itself', 'A running web server'], answer: 2, explain: 'Create, ask, check. This is one of the rewards for a model without dependencies.' },
-      { q: 'Which name is best?', options: ['Test_Close_3', 'CloseWithVerdict_ReturnsVoid', 'ShouldWork', 'A_closed_case_takes_no_evidence'], answer: 3, explain: 'When it is red, you immediately know which promise was broken.' },
-      { q: 'What is the advantage of a fake such as CasesInMemory over a mock?', options: ['It checks every call', 'It behaves like the real one, only simpler', 'It is faster than the model', 'It replaces tests with the database'], answer: 1, explain: 'The test can look at the result instead of the calls. Tests with the database are still necessary.' },
+      { q: 'What does a test of an aggregate need?', options: ['A database that runs in a container', 'A mock for each value object', 'Only the aggregate itself', 'A web server that is already running'], answer: 2, explain: 'Create, ask, check. This is one of the rewards for a model without dependencies.' },
+      { q: 'Which name is best?', options: ['Test_Close_3', 'CloseWithVerdict_ValidInput_ReturnsVoid', 'ShouldWork', 'A_closed_case_takes_no_evidence'], answer: 3, explain: 'When it is red, you immediately know which promise was broken.' },
+      { q: 'What is the advantage of a fake such as CasesInMemory over a mock?', options: ['It checks every call', 'It behaves like the real one, only simpler', 'It is faster than the model', 'It replaces all the tests with a real database'], answer: 1, explain: 'The test can look at the result instead of the calls. Tests with the database are still necessary.' },
       { q: 'All tests are green. What do you know?', options: ['The program has no errors', 'The experts are satisfied', 'The checked examples hold', 'The model is right'], answer: 2, explain: 'This is a lot and still not everything. Forgotten rules have no tests.' }
     ]
   });

@@ -167,11 +167,11 @@ public static class Ranking
       next: 'modular-monolith'
     },
     quiz: [
-      { q: 'Where do you begin with a model in an old system?', options: ['With the ugliest code', 'With the core that hurts and often changes', 'With the login, because everybody needs it', 'With the smallest class'], answer: 1, explain: 'That is where a better model pays off soonest. Ugly code that nobody touches can wait.' },
-      { q: 'What does a characterization test hold on to?', options: ['What the experts wish for', 'What the code should do', 'What the code does today', 'How fast the code is'], answer: 2, explain: 'Even if it is wrong. You want to notice each change, and then decide on it consciously.' },
-      { q: 'What is the greatest advantage of growing around the old system?', options: ['You can stop at any time and keep the profit', 'You need no tests', 'The old system can be switched off at once', 'The database stays the same forever'], answer: 0, explain: 'Each step is in use. A big rewrite brings something only at the very end, if it gets there.' },
-      { q: 'In a shadow run, old and new give different results. What now?', options: ['The new model is wrong', 'The old system is wrong', 'Use the average', 'Find out why, with the experts'], answer: 3, explain: 'Sometimes the new one is wrong, and sometimes you have just found an error that is 15 years old.' },
-      { q: 'What keeps the old words out of the new model?', options: ['A new programming language', 'An anti-corruption layer', 'A second database', 'A longer code review'], answer: 1, explain: 'The new model asks in its own words, and the layer translates.' }
+      { q: 'Where do you begin with a model in an old system?', options: ['With the ugliest code', 'With the core that hurts and often changes', 'With the login, because everybody needs it each day', 'With the smallest class'], answer: 1, explain: 'That is where a better model pays off soonest. Ugly code that nobody touches can wait.' },
+      { q: 'What does a characterization test hold on to?', options: ['What the experts wish for', 'What the code should do for the user', 'What the code does today', 'How fast the code is on this machine'], answer: 2, explain: 'Even if it is wrong. You want to notice each change, and then decide on it consciously.' },
+      { q: 'What is the greatest advantage of growing around the old system?', options: ['You can stop at any time and keep the profit', 'You need no tests', 'The old system can be switched off on the very first day', 'The database stays the same forever'], answer: 0, explain: 'Each step is in use. A big rewrite brings something only at the very end, if it gets there.' },
+      { q: 'In a shadow run, old and new give different results. What now?', options: ['The new model is wrong, so repair it at once', 'The old system is wrong', 'Use the average until the difference is gone', 'Find out why, with the experts'], answer: 3, explain: 'Sometimes the new one is wrong, and sometimes you have just found an error that is 15 years old.' },
+      { q: 'What keeps the old words out of the new model?', options: ['A new programming language', 'An anti-corruption layer', 'A second database for the new model', 'A longer code review by the old team'], answer: 1, explain: 'The new model asks in its own words, and the layer translates.' }
     ]
   });
 })();

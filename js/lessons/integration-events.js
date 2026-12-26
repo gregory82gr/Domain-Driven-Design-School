@@ -147,11 +147,11 @@ public static class Publisher
       next: 'outbox'
     },
     quiz: [
-      { q: 'Why shouldn’t Compliance listen directly to the domain event of Diagnostics?', options: ['Domain events are too slow', 'Diagnostics could no longer change it freely', 'Domain events can’t be stored', 'Compliance isn’t allowed to know the time'], answer: 1, explain: 'What others use is a contract. Inside, the model should stay free to change.' },
+      { q: 'Why shouldn’t Compliance listen directly to the domain event of Diagnostics?', options: ['Domain events are too slow', 'Diagnostics could no longer change it freely', 'Domain events can’t be stored or sent over a network', 'Compliance isn’t allowed to know the time'], answer: 1, explain: 'What others use is a contract. Inside, the model should stay free to change.' },
       { q: 'Which type is good in an integration event?', options: ['RootCauseCase', 'ConfidenceScore', 'string', 'NexusDb'], answer: 2, explain: 'Simple values. The receiver doesn’t have your classes and shouldn’t need them.' },
-      { q: 'A message is called StartComplianceDeadline. What is it really?', options: ['A command for one receiver', 'A good integration event', 'A query', 'A domain event of Compliance'], answer: 0, explain: 'It says what somebody should do. As an event, it would state the fact: CauseEstablished.' },
-      { q: 'Compliance is down for an hour. An engineer closes a case. With integration events, what happens?', options: ['The case can’t be closed', 'The deadline begins an hour too late', 'The message is thrown away', 'The case closes, and the message waits'], answer: 3, explain: 'And because the time of the fact is in the message, the deadline is still counted correctly.' },
-      { q: 'Who decides which events leave a context?', options: ['The receivers', 'The context that publishes them', 'The message broker', 'Everything goes out automatically'], answer: 1, explain: 'With a small translation that lets through only what was chosen on purpose.' }
+      { q: 'A message is called StartComplianceDeadline. What is it really?', options: ['A command for one receiver', 'A good integration event with a clear name', 'A query about the deadline of Compliance', 'A domain event of Compliance'], answer: 0, explain: 'It says what somebody should do. As an event, it would state the fact: CauseEstablished.' },
+      { q: 'Compliance is down for an hour. An engineer closes a case. With integration events, what happens?', options: ['The case can’t be closed', 'The case closes, and the message is thrown away', 'The message is thrown away', 'The case closes, and the message waits'], answer: 3, explain: 'And because the time of the fact is in the message, the deadline is still counted correctly.' },
+      { q: 'Who decides which events leave a context?', options: ['The receivers, because they need the data', 'The context that publishes them', 'The team that looks after the message broker', 'Everything goes out automatically'], answer: 1, explain: 'With a small translation that lets through only what was chosen on purpose.' }
     ]
   });
 })();

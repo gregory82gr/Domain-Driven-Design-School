@@ -993,3 +993,11 @@ label.range { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center
 .crit-item { border-top: 1px solid var(--line, #d5d9e2); }
 .crit-item > summary { padding: .65rem 0; font-weight: 600; cursor: pointer; }
 .panel.concepts + .panel.concepts, .critical + .panel.concepts { margin-top: 16px; }
+
+/* Open questions and sources (js/sources.js) */
+.debate { border-left: 5px solid #7c3aed; }
+.debate .reveal-body > ul, .source-list { padding-left: 20px; }
+.source-list li { margin: 6px 0; overflow-wrap: anywhere; }
+.debate-from { margin: 6px 0 22px; }
+.debate .two-col { margin-bottom: 14px; }
+.panel + .debate { margin-top: 16px; }
