@@ -269,7 +269,7 @@ namespace Accounting                                      // here, the question 
         'Never merge two meanings in order to remove a repetition.',
         'Smells seldom come alone. Look for the illness behind the group, and not for a cure for each symptom.'
       ],
-      next: 'messy-system'
+      next: 'agreements'
     },
     quiz: [
       { q: 'You change the text of an invoice, and the export of the time sheets breaks. Which smell is it?', options: ['Rigidity', 'Fragility', 'Viscosity', 'Opacity'], answer: 1, explain: 'It broke in a place that has nothing to do with the change. With rigidity you would have seen the work before.' },
