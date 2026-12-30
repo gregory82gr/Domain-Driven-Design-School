@@ -6,11 +6,11 @@ An offline-ready web app that teaches **Domain-Driven Design in C#** with one ex
 
 **Why it exists:** DDD is a way of thinking and not a catalog of patterns. The school aims to train the judgment behind it: to tell similar ideas apart, to know where each one comes from, to notice where a reasonable thought goes wrong, and to look for the cause behind a symptom. That is the aim. Whether the school achieves it is not known yet.
 
-54 lessons in five parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
+55 lessons in five parts and two C# projects: NEXUS-1 in eight sprints and Alcyone Bank in six.
 
 | Part | What you get |
 | --- | --- |
-| **Overviews** | How object-oriented design and DDD differ and what each is for, when not to use DDD, and what is known about DDD in critical systems, with sources and limits |
+| **Overviews** | How object-oriented design and DDD differ and what each is for (a lesson goes deeper), when not to use DDD, and what is known about DDD in critical systems, with sources and limits |
 | **Lessons** | Five parts: why DDD, strategic design, tactical design, technical design, and seeing the whole. The chapters of the menu are the established concepts of DDD, checked against Eric Evans's [DDD Reference](https://www.domainlanguage.com/ddd/reference/). Patterns that come from elsewhere, such as outbox, inbox, sagas, CQRS and event sourcing, are marked as companions. Every idea three times: picture it, see it, name it. Then practice and a quiz. A box in every lesson says what the idea offers in critical systems, and where its limits are. Each lesson ends with its sources |
 | **Practice** | A ladder of five levels in every lesson: recognize, complete, write, find the flaw in code that compiles, and judge a case without one right answer. One page shows all exercises by level |
 | **Open questions** | Thirteen design questions with two positions that can both be defended, each with its sources |

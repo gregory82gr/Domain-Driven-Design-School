@@ -43,6 +43,11 @@ window.DDD = window.DDD || {};
     'not-a-luxury': [curtis, review],
     'two-truths': [evans('p. 2, Bounded Context', 'The definition, in half a page.'), fowlerContext],
     'scattered-rules': [domainModel, script, anemic],
+    'ood-and-ddd': [
+      web('Kent Beck and Ward Cunningham', 'A Laboratory For Teaching Object-Oriented Thinking', 'OOPSLA 1989', 'https://c2.com/doc/oopsla89/paper.html', 'Class names as a vocabulary for discussing a design, 14 years before DDD.'),
+      web('Rebecca Wirfs-Brock and Brian Wilkerson', 'Object-Oriented Design: A Responsibility-Driven Approach', 'OOPSLA 1989', 'https://wirfs-brock.com/rebecca/papers/oodesign-a-responsibility-driven-approach/', 'OOD at its best: first the responsibilities, and only later the data.'),
+      martin('chapter on the Single-Responsibility Principle', 'A responsibility is a reason to change.'),
+      evans('p. 2 and 3, Bounded Context and Ubiquitous Language, and p. 16, Aggregates', 'What DDD adds: borders of meaning, and rules that draw the border of a group.')],
     'three-designs': [evans('p. 1, p. 9 and p. 28', 'The introductions to the building blocks and to context mapping. The name “technical design” isn’t in there: it is ours.')],
     'model-driven-design': [evans('p. 5 to 8', 'Continuous Integration, Model-Driven Design, Hands-on Modelers, Refactoring Toward Deeper Insight.')],
     'when-ddd': [brooks, script],

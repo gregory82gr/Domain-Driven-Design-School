@@ -151,7 +151,7 @@ public sealed class Investigation
         'A domain model is ideas together with their rules, not a set of tables.',
         'One place decides. Others may help, but they are not responsible.'
       ],
-      next: 'three-designs'
+      next: 'ood-and-ddd'
     },
     quiz: [
       { q: 'Why is it so hard to find all the copies of a business rule?', options: ['Because C# has no search for rules', 'Because they don’t look alike', 'Because they are always in the database', 'Because the rules are kept secret by experts'], answer: 1, explain: 'One copy is an if, another is SQL, a third uses a different field name. They share knowledge, not text.' },

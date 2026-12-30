@@ -29,7 +29,7 @@ DDD.help = [
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
   <li><b>Parts</b>: Why DDD, then strategic, tactical and technical design, then the C# projects. The chapters in the menu have the established names of DDD. The sidebar (the \u2630 button on phones) and the bar at the bottom lead to them.</li>
-  <li><b>Overview</b>: the first page of a section explains its big ideas. The one of <a href="#/why">Why DDD</a> compares DDD with object-oriented design.</li>
+  <li><b>Overview</b>: the first page of a section explains its big ideas. The one of <a href="#/why">Why DDD</a> compares DDD with object-oriented design, and <a href="#/why/ood-and-ddd">a lesson</a> goes through it with examples.</li>
   <li><b>All DDD concepts</b>: <a href="#/concepts">every standard term</a> on one page, with its lesson or its entry in the glossary.</li>
   <li><b>Companion</b>: this mark means that a pattern, such as outbox or saga, is often used with DDD but comes from <a href="#/technical">somewhere else</a>.</li>
   <li><b>Fine distinctions</b>: <a href="#/distinctions">pairs of concepts</a> that are easy to confuse. The ones that belong to a lesson also appear inside it.</li>

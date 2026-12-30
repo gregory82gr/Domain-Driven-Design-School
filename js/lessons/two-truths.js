@@ -176,7 +176,7 @@ namespace Nexus.IncidentAnalysis
 }`,
       codeNote: 'There is no property called <code>PrimaryCause</code> any more. Inside one program this direct translation is fine. Between separate programs, the verdict would travel as a message; technical design shows how.',
       myths: [
-        ['\u201CGood object-oriented design would have prevented this.\u201D', 'OOD helps you build each class well. Here both classes were built well. What was missing is a conversation about a word. <a href="#/why">OOD and DDD, side by side</a>.'],
+        ['\u201CGood object-oriented design would have prevented this.\u201D', 'OOD helps you build each class well. Here both classes were built well. What was missing is a conversation about a word. <a href="#/why/ood-and-ddd">OOD and DDD, side by side</a>.'],
         ['\u201CTwo models of one thing are duplication.\u201D', 'Duplication is one piece of <b>knowledge</b> in two places. Damage and origin are two pieces of knowledge that happened to share a name.'],
         ['\u201CEvery bounded context is a microservice.\u201D', 'A context is about meaning, a service is about deployment. Start with projects in one program, and split later if you have a reason.'],
         ['\u201CUbiquitous language means one dictionary for the company.\u201D', 'It is ubiquitous inside one context: in the talk, the tests and the code of one team.']

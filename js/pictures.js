@@ -17,6 +17,10 @@ window.DDD = window.DDD || {};
       B(190, 26, 130, 54, 'c-green', 'Somebody asks', 'one hour') + B(190, 130, 130, 54, 'c-rose', 'Nobody asks', 'the code decides') +
       arrow(320, 53, 360, 53) + arrow(320, 157, 360, 157) + B(364, 26, 102, 54, 'c-green', 'a meaning', 'checked') + B(364, 130, 102, 54, 'c-rose', 'a guess', 'unnoticed'),
       'Both ways lead to a program with a meaning. Only one of them has been checked.'),
+    'ood-and-ddd': pic(230, 'Two questions about one class',
+      B(14, 26, 150, 60, 'c-violet', 'DDD asks', 'the right thing?') + B(14, 140, 150, 60, 'c-blue', 'OOD asks', 'built well?') + B(296, 76, 170, 76, 'c-green', 'Account', 'right, and well built') +
+      arrow(164, 56, 292, 100) + arrow(164, 170, 292, 128),
+      'You can answer either question with yes and the other one with no. A good class needs two times yes.'),
     'three-designs': pic(250, 'Meaning, rules, and what is around them',
       frame(14, 14, 214, 140, 'c-violet', 'Payments') + frame(252, 14, 214, 140, 'c-violet', 'Accounting') +
       B(44, 52, 154, 54, 'c-green', 'Account', 'never below zero') + B(282, 52, 154, 54, 'c-green', 'Entry', 'both sides are equal') + small(121, 136, 'a meaning ends here') + small(359, 136, 'another one begins') +
