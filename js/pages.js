@@ -5,6 +5,7 @@ DDD.pageFiles = {
   "not-a-luxury": {"section":"why","src":"lessons/not-a-luxury","practice":[1,1,2,4,5]},
   "two-truths": {"section":"why","src":"lessons/two-truths","practice":[1,1,2,4,5]},
   "scattered-rules": {"section":"why","src":"lessons/scattered-rules","practice":[1,1,3,4,5]},
+  "ood-and-ddd": {"section":"why","src":"lessons/ood-and-ddd","practice":[1,1,2,3,4,5]},
   "three-designs": {"section":"why","src":"lessons/three-designs","practice":[1,1,2,4,5]},
   "model-driven-design": {"section":"why","src":"lessons/model-driven-design","practice":[1,1,2,4,5]},
   "when-ddd": {"section":"why","src":"lessons/when-ddd","practice":[1,1,2,4,5]},
@@ -72,12 +73,13 @@ DDD.pageFiles = {
   "bank-5": {"section":"labs","src":"labs/bank-5"},
   "bank-6": {"section":"labs","src":"labs/bank-6"}
 };
-DDD.time = {"lessons":18,"sprints":[48,63]}; // hours
+DDD.time = {"lessons":19,"sprints":[48,63]}; // hours
 [
   {"id":"how-we-got-here","section":"why","kind":"lesson","name":"How we got here","category":"Foundations","tagline":"Five questions that people asked about programs, one after the other. The last one leads to DDD.","quizCount":4,"stub":true},
   {"id":"not-a-luxury","section":"why","kind":"lesson","name":"Why DDD is not a luxury","category":"Foundations","tagline":"Every program contains an understanding of its domain. The only question is if somebody has checked it.","quizCount":5,"stub":true},
   {"id":"two-truths","section":"why","kind":"lesson","name":"DDD in one example","category":"Foundations","tagline":"Two screens of one system name two different causes. Find out why, and why better classes won’t repair it.","quizCount":6,"stub":true},
   {"id":"scattered-rules","section":"why","kind":"lesson","name":"Domain model","category":"Foundations","tagline":"One business rule, five copies, one change. Find out what a domain model really is and what it saves you.","quizCount":5,"stub":true},
+  {"id":"ood-and-ddd","section":"why","kind":"lesson","name":"Object-oriented design and DDD","category":"Foundations","tagline":"“But I do this already.” What good object-oriented design gives you, what it can’t tell you, and what DDD adds.","quizCount":6,"stub":true},
   {"id":"three-designs","section":"why","kind":"lesson","name":"Strategic, tactical and technical design","category":"Foundations","tagline":"What does it mean? Which rule must hold? How does it run? Three questions, three kinds of work, and trouble when they are mixed up.","quizCount":5,"stub":true},
   {"id":"model-driven-design","section":"why","kind":"lesson","name":"Model-driven design","category":"Foundations","tagline":"The model that you talk about and the code that runs are the same thing. If they drift apart, one of them is a fairy tale.","quizCount":5,"stub":true},
   {"id":"when-ddd","section":"why","kind":"lesson","name":"When to use DDD","category":"Foundations","tagline":"DDD has a price. Learn to recognize software that is better served by something simpler, before you pay it.","quizCount":5,"stub":true},

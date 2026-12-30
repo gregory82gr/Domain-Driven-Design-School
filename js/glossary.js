@@ -138,7 +138,7 @@ DDD.glossary = [
   { id: 'deployment-unit', term: 'Deployment unit', cat: 'between', def: 'What is built, delivered and started as a whole. It says nothing about the borders inside.', see: ['microservice', 'bounded-context'], patterns: ['context-to-service'] },
 
   /* ---------- Design and C# ---------- */
-  { id: 'ood', term: 'Object-oriented design (OOD)', cat: 'code', def: 'The craft of arranging code in objects with clear responsibilities, so that it is easy to change. It tells you <b>how</b> to build good classes. [[ddd|DDD]] helps you decide <b>which</b> ones, and what they mean.', see: ['ddd', 'encapsulation'], patterns: ['nexus-1'] },
+  { id: 'ood', term: 'Object-oriented design (OOD)', cat: 'code', def: 'The craft of arranging code in objects with clear responsibilities, so that it is easy to change. It tells you <b>how</b> to build good classes. [[ddd|DDD]] helps you decide <b>which</b> ones, and what they mean.', see: ['ddd', 'encapsulation'], patterns: ['ood-and-ddd', 'nexus-1'] },
   { id: 'encapsulation', term: 'Encapsulation', cat: 'code', def: 'Data and the rules that protect it are kept together, and nobody can go around the rules.', see: ['ood', 'aggregate', 'rich-model'], patterns: ['root-cause-case', 'nexus-3'] },
   { id: 'primitive-obsession', term: 'Primitive obsession', cat: 'code', def: 'Using strings and numbers for ideas that have a meaning and rules of their own. A [[value-object]] is the cure.', see: ['value-object'], patterns: ['value-objects', 'nexus-2'] },
   { id: 'immutable', term: 'Immutable', cat: 'code', def: 'Can\u2019t change after it was created. If you need another value, you create another object.', see: ['value-object', 'record'], patterns: ['value-objects', 'nexus-2'] },

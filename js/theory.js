@@ -59,24 +59,21 @@ window.DDD = window.DDD || {};
 <tr><th>Typical tools</th><td data-label="Object-oriented design">Encapsulation, polymorphism, SOLID, design patterns</td><td data-label="Domain-Driven Design">Shared language, bounded contexts, value objects, entities, aggregates, domain events</td></tr>
 <tr><th>A good result</th><td data-label="Object-oriented design">You change one part, and the rest doesn\u2019t notice</td><td data-label="Domain-Driven Design">An expert reads the names and the tests and says: yes, this is how it works</td></tr>
 <tr><th>Useful for</th><td data-label="Object-oriented design">All object-oriented software: a game, a compiler, a driver, a DDD model</td><td data-label="Domain-Driven Design">Software with many business rules, words that people argue about, and a long life</td></tr>
-</tbody></table></div>`
+</tbody></table></div>
+<p class="muted small">The table shows the center of each one. The border isn\u2019t sharp: good object-oriented designers have looked for the right words since the 1980s.</p>`
       },
       {
         title: 'The same rule, two ways of thinking',
-        html: `<p>The rule: <em>an investigation can\u2019t be closed without evidence.</em> Here is a class that follows good object-oriented advice. Its data is private, and it depends on an interface:</p>
+        html: `<p>The rule: <em>an investigation can\u2019t be closed without evidence.</em> Here is a class with <b>good</b> object-oriented design. Its data is hidden, and nobody can go around the rule:</p>
 ${code(`
-public sealed class CaseCloser(ICaseRepository cases, ICloseValidator validator)
+public void Close(string cause)
 {
-    public void Close(string id, string cause)
-    {
-        var item = cases.Find(id);
-        if (!validator.CanClose(item)) throw new InvalidOperationException("Validation failed");
-        item.SetStatus("Closed");
-        item.SetResult(cause);
-        cases.Save(item);
-    }
+    if (IsClosed) throw new InvalidOperationException("Already closed.");
+    if (_evidence.Count == 0) throw new InvalidOperationException("Evidence is missing.");
+    Cause = cause;
+    IsClosed = true;
 }`)}
-<p>It is tidy, and you can test it. But another class can still call <code>SetStatus("Closed")</code>. And if you show it to an engineer, they recognize nothing. DDD asks who owns the rule, and what the experts call this moment:</p>
+<p>There is nothing to repair here. What could DDD add? A question to Ioanna, the diagnosis engineer: \u201CWhat happens when you close a case?\u201D She says: \u201CWe don\u2019t just close it. An engineer signs a <b>verdict</b>. And the cause must be one of the <b>hypotheses</b> that we have examined.\u201D</p>
 ${code(`
 public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issuedAt)
 {
@@ -85,7 +82,8 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
     // ... the cause must be one of the hypotheses, and somebody must sign
     Verdict = new Verdict(cause, hypothesis.Confidence, issuedBy, issuedAt);
 }`)}
-<p>Look closely: the second version is <b>also object-oriented</b>. It even uses encapsulation better. DDD didn\u2019t bring a new technique. It brought the question that told us <b>what</b> to encapsulate: the case together with its evidence and its verdict, under a name that engineers use.</p>`
+<p>Both classes are built equally well, and both are object-oriented. The second one <b>knows more</b>: two rules and two words that were missing, and nobody could have seen in the code that they were missing. DDD didn\u2019t bring a new technique. It brought the conversation that told us <b>what</b> to build.</p>
+<p>The lesson <a href="#/why/ood-and-ddd">Object-oriented design and DDD</a> goes on from here: a perfect class with the wrong meaning, correct objects that are wrong together, a job for which OOD is enough, and DDD without objects.</p>`
       },
       {
         title: 'They work together',
@@ -99,8 +97,8 @@ public void CloseWithVerdict(string cause, string issuedBy, DateTimeOffset issue
             arrow(240, 248, 240, 276) +
             box('ood', 20, 278, 440, 46, 'c-blue', 'OOD: clean classes that do it'),
           parts: {
-            talk: ['Conversation', 'OOD doesn\u2019t say much about this step. For DDD it is where the work begins, and you return to it all the time.'],
-            strategic: ['Strategic design', 'Which models do we need? OOD has no tool for this, because it works inside one model.'],
+            talk: ['Conversation', 'Good object-oriented designers talk with experts, too. DDD makes it the center: here the work begins, and you return to it all the time.'],
+            strategic: ['Strategic design', 'Which models do we need? OOD helps you inside one model. It has no name for the border between two meanings.'],
             tactical: ['Tactical design', 'Value objects, entities and aggregates. Here DDD and OOD overlap: an aggregate is encapsulation for a group of objects.'],
             ood: ['OOD', 'Small classes, clear dependencies, replaceable parts. Without it, a good model becomes code that nobody dares to touch.']
           },

@@ -16,7 +16,7 @@ DDD.distinctionGroups = [
 DDD.distinctions = [
   /* ---------- the big picture ---------- */
   {
-    id: 'ood-ddd', cat: 'big', a: 'Object-oriented design', b: 'Domain-Driven Design', pages: ['scattered-rules'],
+    id: 'ood-ddd', cat: 'big', a: 'Object-oriented design', b: 'Domain-Driven Design', pages: ['ood-and-ddd', 'scattered-rules'],
     ask: 'Is the question about the shape of the code, or about what the business means?',
     isA: 'Decides how to divide code into objects: who does what, who knows whom, what is hidden.',
     isB: 'Decides what the software has to say about the business: which words, which rules, and where each meaning holds.',

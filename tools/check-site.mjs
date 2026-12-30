@@ -91,7 +91,7 @@ if (stubs.length) problems.push(`no file registers ${stubs.join(', ')}`);
 // Search: well-known words must lead to their page, Ctrl+K must work, and the index must be complete.
 problems.push(...await page.evaluate(() => {
   const out = [];
-  const expect = { agregate: '#/tactical/root-cause-case', 'primitive obsession': '#/tactical/value-objects', 'bounded context': '#/strategic/bounded-contexts', invariant: '#/tactical/invariants', 'aggregate root': '#/tactical/aggregate-roots', saga: '#/technical/process-manager', 'entity or value object': '#/distinctions/entity-value', 'object-oriented design': '#/distinctions/ood-ddd' };
+  const expect = { agregate: '#/tactical/root-cause-case', 'primitive obsession': '#/tactical/value-objects', 'bounded context': '#/strategic/bounded-contexts', invariant: '#/tactical/invariants', 'aggregate root': '#/tactical/aggregate-roots', saga: '#/technical/process-manager', 'entity or value object': '#/distinctions/entity-value', 'object-oriented design': '#/why/ood-and-ddd' };
   for (const [q, href] of Object.entries(expect)) {
     const top = DDD.search.query(q).list.slice(0, 3).map(r => r.e.href);
     if (!top.includes(href)) out.push(`searching "${q}" does not put ${href} in the first three results (${top.join(', ')})`);
