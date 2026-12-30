@@ -82,7 +82,7 @@ DDD.distinctions = [
       ['A new mail library changes 60 files', 'isA', 'Everything depends on the library directly.']]
   },
   {
-    id: 'repetition-needless', cat: 'big', a: 'Needless repetition', b: 'Two things that look alike', pages: ['design-smells'],
+    id: 'repetition-needless', cat: 'big', a: 'Needless repetition', b: 'Two things that look alike', pages: ['design-smells', 'agreements'],
     ask: 'If one of them changes, must the other one change too, for the same reason?',
     isA: 'One piece of knowledge in several places. Give it one home.',
     isB: 'Two pieces of knowledge that have the same form today. Leave them apart.',
@@ -611,7 +611,7 @@ DDD.distinctions = [
       ['After 15 minutes you are logged out', 'isA', 'It protects an open screen.']]
   },
   {
-    id: 'same-moment-think-time', cat: 'rules', a: 'Collision when saving', b: 'Outdated decision', pages: ['concurrency'],
+    id: 'same-moment-think-time', cat: 'rules', a: 'Collision when saving', b: 'Outdated decision', pages: ['concurrency', 'agreements'],
     ask: 'Milliseconds between two programs, or minutes in front of a screen?',
     isA: 'Two requests load and save at the same moment. The database notices.',
     isB: 'A person decides based on an old picture. Only the version on the screen shows it.',
@@ -619,6 +619,39 @@ DDD.distinctions = [
     cases: [
       ['Two servers save the same case within 5 ms', 'isA', 'The second one finds another version.'],
       ['Petros signs after lunch what he read before lunch', 'isB', 'The program loads the new version and is happy.']]
+  },
+  {
+    id: 'revision-version', cat: 'rules', a: 'Revision of the terms', b: 'Version for saving', pages: ['agreements'],
+    ask: 'Would you say this number to the person who has to agree?',
+    isA: 'A word of the domain. It grows when the content changes that somebody can say yes to.',
+    isB: 'A technical number or token. It changes with every save, so that no save overwrites another one.',
+    cost: 'If you use one for both, a saved yes makes the other yes invalid. Or a changed price passes without a new question.',
+    cases: [
+      ['“I accept offer number 3”', 'isA', 'A person says it, and means a certain content.'],
+      ['The column <code>RowVersion</code> in SQL Server', 'isB', 'It also changes when only a note was saved.'],
+      ['The director signs, and the number grows by one', 'isB', 'The terms are the same as before, so their revision would not have moved.']]
+  },
+  {
+    id: 'agreed-done', cat: 'rules', a: 'Agreed', b: 'Carried out', pages: ['agreements'],
+    ask: 'Has everybody said yes, or has everybody got what was promised?',
+    isA: 'The parties want the same. From now on there is a promise.',
+    isB: 'The thing, the money or the work has really changed hands.',
+    cost: 'With one state for both, your program says “sold” while the thing is no longer there, and there is no word for what happens then.',
+    cases: [
+      ['Both players have tapped “Accept”', 'isA', 'The sword is still in the inventory of the first one.'],
+      ['The supplier confirms the order', 'isA', 'Forty pumps are promised. The storeroom is still empty.'],
+      ['The keys of the house are handed over', 'isB', 'The contract was signed weeks ago.']]
+  },
+  {
+    id: 'ecs-ddd-entity', cat: 'model', a: 'DDD entity', b: 'Entity in a game engine', pages: ['agreements'],
+    ask: 'Does it know its rules, or is it a number to which data is attached?',
+    isA: 'Something with an identity in the business, together with the rules about it.',
+    isB: 'In an Entity Component System such as Unity’s: only an id. The data is in components, and the behavior is in systems.',
+    cost: 'You bring rules into the part that must be fast, or you build the swaps of the players out of loose data that nobody protects.',
+    cases: [
+      ['An arrow with position and speed, one of 3,000', 'isB', 'A system moves all of them. No arrow decides anything.'],
+      ['A swap between two players, with offers and acceptances', 'isA', 'It refuses a yes to old offers.'],
+      ['“Everything in our game is an entity.”', 'isB', 'A sentence from the engine. It says nothing about the rules of your game.']]
   },
   {
     id: 'fake-mock', cat: 'rules', a: 'Fake', b: 'Mock', pages: ['testing'],

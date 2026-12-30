@@ -88,6 +88,10 @@ window.DDD = window.DDD || {};
       B(14, 20, 140, 54, 'c-rose', 'rigid', 'takes three weeks') + B(170, 20, 140, 54, 'c-rose', 'fragile', 'breaks elsewhere') + B(326, 20, 140, 54, 'c-rose', 'opaque', 'nobody gets it') +
       arrow(220, 150, 96, 80) + arrow(240, 150, 240, 80) + arrow(260, 150, 384, 80) + B(120, 154, 240, 60, 'c-violet', 'one class, two meanings', 'the cause, seldom visible'),
       'You notice what is above. The cure begins below.'),
+    agreements: pic(206, 'A yes belongs to something',
+      B(14, 24, 130, 54, 'c-violet', 'Daphne', 'says yes') + arrow(144, 51, 186, 51) + B(190, 24, 130, 54, 'c-green', 'Offers no. 3', 'sword for 500') +
+      B(364, 128, 102, 54, 'c-amber', 'Nikos', 'types 50') + arrow(364, 155, 324, 155) + B(190, 128, 130, 54, 'c-rose', 'Offers no. 4', 'sword for 50') + arrow(255, 78, 255, 124) + arrow(104, 78, 186, 142, { dash: 1 }) + cross(140, 106),
+      'Her yes was for number 3. It doesn’t move on to number 4 by itself.'),
     'messy-system': pic(250, 'One word, five people',
       B(170, 98, 140, 54, 'c-amber', '“employee”', '84 columns') + B(14, 14, 140, 50, 'c-green', 'Eleni', 'has a contract') + B(326, 14, 140, 50, 'c-green', 'Markos', 'must be paid') + B(14, 100, 130, 50, 'c-green', 'Despina', 'can sail') + B(336, 100, 130, 50, 'c-green', 'Stavros', 'is a member') + B(170, 186, 140, 50, 'c-green', 'Katerina', 'was on board') +
       arrow(124, 66, 184, 96) + arrow(356, 66, 296, 96) + arrow(144, 125, 168, 125) + arrow(336, 125, 312, 125) + arrow(240, 186, 240, 154),
